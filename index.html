@@ -196,7 +196,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 
 <header class="top">
-  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.6.5</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
+  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.6.6</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
   <div class="projbar">
     <span class="proj" id="projName" title="Proyecto actual"></span>
     <button class="btn sm" id="b-new" title="Empezar un proyecto vacío">Nuevo</button>
@@ -256,7 +256,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 <script>
 'use strict';
-const APP_VERSION='1.6.5';
+const APP_VERSION='1.6.6';
 /* =====================================================================
    WORKER: lectura de ficheros (MAT v5/v7, UNV 58/58b, WAV), filtrado,
    RMS por bloques, tendencia, CPA y espectros de Welch.
@@ -267,11 +267,12 @@ const store=new Map();
 const post=(m,tr)=>self.postMessage(m,tr||[]);
 self.onmessage=async(e)=>{const m=e.data;try{
   if(m.cmd==='load'){
-    const buf=await m.file.arrayBuffer();
-    const chans=await parseAny(buf,m.file.name,p=>post({id:m.id,progress:p}));
+    const hs=latin1(new Uint8Array(await m.file.slice(0,2048).arrayBuffer()));let chans;
+    if(!hs.startsWith('MATLAB')&&!hs.startsWith('RIFF')&&/^\s*-1\s*$/m.test(hs))chans=await parseUNVFile(m.file,p=>post({id:m.id,progress:p}));
+    else{const buf=await m.file.arrayBuffer();chans=await parseAny(buf,m.file.name,p=>post({id:m.id,progress:p}));}
     if(!chans.length) throw new Error('No se han encontrado canales de datos (vectores numéricos) en el fichero.');
     store.set(m.passId,{chans,cache:null});
-    post({id:m.id,ok:true,meta:chans.map((c,i)=>({key:i,label:c.label,unit:c.unit||'',fs:c.fs||0,n:c.data.length,rms:rmsOf(c.data),start:c.start||null}))});
+    post({id:m.id,ok:true,meta:chans.map((c,i)=>({key:i,label:c.label,unit:c.unit||'',fs:c.fs||0,n:c.data.length,nDecl:c.nDecl||0,rms:rmsOf(c.data),start:c.start||null}))});
   }else if(m.cmd==='synth'){
     const chans=synth(m); store.set(m.passId,{chans,cache:null});
     post({id:m.id,ok:true,meta:chans.map((c,i)=>({key:i,label:c.label,unit:c.unit,fs:c.fs,n:c.data.length,rms:rmsOf(c.data),start:c.start||null}))});
@@ -418,6 +419,71 @@ function parseNumsBytes(u8,a,b,n){
     }else i++;
   }
   return c<n?out.subarray(0,c):out;
+}
+
+/* ---------- UNV por trozos (sin cargar el fichero entero en memoria) ---------- */
+const CHUNK=8*1024*1024;
+function Scan(file){this.f=file;this.size=file.size;this.base=0;this.buf=new Uint8Array(0);this.bpos=0}
+Scan.prototype.eof=function(){return this.base+this.buf.length>=this.size};
+Scan.prototype.off=function(){return this.base+this.bpos};
+Scan.prototype.jump=function(o){this.base=o;this.buf=new Uint8Array(0);this.bpos=0};
+Scan.prototype.more=async function(){const st=this.base+this.buf.length;if(st>=this.size)return false;
+  const add=new Uint8Array(await this.f.slice(st,Math.min(this.size,st+CHUNK)).arrayBuffer());const rest=this.buf.subarray(this.bpos);
+  const nb=new Uint8Array(rest.length+add.length);nb.set(rest);nb.set(add,rest.length);this.base+=this.bpos;this.buf=nb;this.bpos=0;return true};
+Scan.prototype.line=async function(){for(;;){const i=this.buf.indexOf(10,this.bpos);
+  if(i>=0){const s=latin1(this.buf.subarray(this.bpos,i)).replace(/\r$/,'');this.bpos=i+1;return s}
+  if(!(await this.more())){if(this.bpos>=this.buf.length)return null;const s=latin1(this.buf.subarray(this.bpos)).replace(/\r$/,'');this.bpos=this.buf.length;return s}}};
+function parseInto(u8,a,b,out,c,n){let i=a;
+  while(i<b&&c<n){let ch=u8[i];
+    if(ch===45||ch===43||ch===46||(ch>=48&&ch<=57)){
+      let neg=false;if(ch===45||ch===43){neg=ch===45;i++;}
+      let v=0,dig=0,fr=0;while(i<b&&(ch=u8[i])>=48&&ch<=57){v=v*10+(ch-48);i++;dig++}
+      if(i<b&&u8[i]===46){i++;while(i<b&&(ch=u8[i])>=48&&ch<=57){v=v*10+(ch-48);i++;fr++;dig++}}
+      if(!dig){i++;continue}
+      let e=0;ch=u8[i];if(i<b&&(ch===69||ch===101||ch===68||ch===100)){i++;let en=false;ch=u8[i];if(ch===45||ch===43){en=ch===45;i++}while(i<b&&(ch=u8[i])>=48&&ch<=57){e=e*10+(ch-48);i++}if(en)e=-e;}
+      e-=fr;if(e>0)v*=e<=40?P10[e]:Math.pow(10,e);else if(e<0)v/=(-e<=40?P10[-e]:Math.pow(10,-e));
+      out[c++]=neg?-v:v;
+    }else i++;}
+  return c}
+async function asciiVals(sc,nv,progress){const out=new Float32Array(nv);let c=0;
+  for(;;){const b=sc.buf;let i=sc.bpos;const eof=sc.eof();const end=eof?b.length:b.lastIndexOf(10)+1;
+    if(end<=i){if(!(await sc.more()))break;continue}
+    while(i<end&&c<nv){let e=b.indexOf(10,i);if(e<0||e>=end)e=end;
+      if(e-i<=9&&latin1(b.subarray(i,e)).trim()==='-1'){sc.bpos=i;return c<nv?out.subarray(0,c):out}
+      c=parseInto(b,i,e,out,c,nv);i=Math.min(e+1,end)}
+    sc.bpos=i;progress(sc.off()/sc.size);
+    if(c>=nv||(eof&&i>=b.length))break;
+    if(!(await sc.more()))break}
+  return c<nv?out.subarray(0,c):out}
+async function parseUNVFile(file,progress){
+  const sc=new Scan(file),out=[];let marker=false;
+  for(;;){
+    if(!marker){const l=await sc.line();if(l===null)break;if(l.trim()!=='-1')continue}
+    marker=false;
+    let h=await sc.line();while(h!==null&&h.trim()==='-1')h=await sc.line();if(h===null)break;
+    const ht=h.trim().split(/\s+/);const id=ht[0].toLowerCase();
+    if(!/^\d+b?$/.test(id))continue;
+    if(id!=='58'&&id!=='58b'){for(;;){const z=await sc.line();if(z===null||z.trim()==='-1')break}marker=true;continue}
+    const hd=[];for(let k=0;k<11;k++)hd.push((await sc.line())||'');
+    const r7=hd[6];let ot=parseInt(r7.slice(0,10)),n=parseInt(r7.slice(10,20)),even=parseInt(r7.slice(20,30)),dx=ff(r7.slice(43,56));
+    if(![ot,n,even,dx].every(Number.isFinite)){const t=r7.trim().split(/\s+/);ot=+t[0];n=+t[1];even=+t[2];dx=ff(t[4]);}
+    const cplx=ot===5||ot===6,dbl=ot===4||ot===6;const per=(cplx?2:1)+(even?0:1);const nv=n*per;let vals;
+    if(id==='58b'){
+      const le=(+ht[1]||1)===1,nb=+ht[4]||0,bs=dbl?8:4,o=sc.off(),len=Math.min(nb||nv*bs,sc.size-o);
+      const dv=new DataView(await file.slice(o,o+len).arrayBuffer());const mm=Math.floor(len/bs);vals=new Float32Array(Math.min(nv,mm));
+      for(let i=0;i<vals.length;i++)vals[i]=dbl?dv.getFloat64(i*8,le):dv.getFloat32(i*4,le);
+      sc.jump(o+len);
+    }else vals=await asciiVals(sc,nv,progress);
+    let y;if(per===1)y=vals;else{const mm=Math.floor(vals.length/per);y=new Float32Array(mm);const o=even?0:1;for(let i=0;i<mm;i++)y[i]=vals[i*per+o];if(!even&&mm>1)dx=vals[per]-vals[0];}
+    const r6=hd[5].trim().split(/\s+/);const ok=x=>x&&!/^none$/i.test(x)&&!/^[-+]?\d+$/.test(x);
+    let label=[(hd[5].slice(31,41)||'').trim(),r6.length>=5?r6[4]:'',hd[0].trim(),hd[1].trim(),hd[2].trim()].find(ok)||('Canal '+(out.length+1));
+    if(r6.length>=7&&r6[5]!=='0'&&/^\d+$/.test(r6[5]))label+=' · nodo '+r6[5]+(r6[6]&&r6[6]!=='0'?' dir '+r6[6]:'');
+    let start=null;for(let k=0;k<5&&!start;k++)start=parseDateStr(hd[k]);
+    let unit=(hd[8].slice(47,67)||'').trim();if(!unit){const t=hd[8].trim().split(/\s+/);unit=t.length>4?t[t.length-1]:'';}
+    let fsv=dx>0?1/dx:0;if(fsv>0&&Math.abs(fsv-Math.round(fsv))<1e-6*fsv)fsv=Math.round(fsv);
+    out.push({label,unit,fs:fsv,data:y,start,nDecl:n});progress(sc.off()/sc.size);
+  }
+  return out;
 }
 
 /* ---------- UNV / UFF dataset 58 y 58b ---------- */
@@ -721,7 +787,7 @@ async function touchLoaded(id){loaded=loaded.filter(x=>x!==id);loaded.push(id);
 function applyMeta(p,meta){
   const prev=p.chans;p.meta=meta;
   p.chans=meta.map((c,i)=>{if(prev[i])return prev[i];const t=template&&template[i];
-    return t?{...t,fs:c.fs||0}:{use:true,depth:S.depth0,factor:1,fs:c.fs||0};});
+    return t?{...t,use:(t.label&&t.label!==c.label)?true:t.use,fs:c.fs||0}:{use:true,depth:S.depth0,factor:1,fs:c.fs||0};});
   p.chans.forEach((c,i)=>{if(!fin(c.fs)||c.fs<=0)c.fs=meta[i].fs||0});
   if(p.syncMode==null){p.syncMode=meta.some(m=>m.start)?'file':'none';if(p.syncMode==='file'&&p.cpaMode==='auto')p.cpaMode='gps';}
 }
@@ -1214,7 +1280,7 @@ function bindDetail(p){
     const g=guessFromName(f.name);if(fin(g.speed)&&!fin(p.speed))p.speed=g.speed;if(g.side)p.side=g.side;
     if(/^Pasada( \d+)?$/.test(p.name))p.name=f.name.replace(/\.[^.]+$/,'');
     $('#sig-name').textContent=f.name+' · leyendo…';$('#sigprog').hidden=false;
-    try{await ensureLoaded(p,x=>{$('#sigprog i').style.width=(x*100).toFixed(0)+'%'});toast('Señal cargada: '+p.meta.length+' canal(es)');}
+    try{await ensureLoaded(p,x=>{$('#sigprog i').style.width=(x*100).toFixed(0)+'%'});{const off=p.chans.map((c,i)=>c.use?'':p.meta[i].label).filter(Boolean),sh=p.meta.filter(m=>m.nDecl&&m.n<m.nDecl).map(m=>m.label);toast(`Señal cargada: ${p.meta.length} canal${p.meta.length===1?'':'es'} (${p.meta.map(m=>m.label).join(', ')})${off.length?'. Sin marcar: '+off.join(', '):''}${sh.length?'. Incompletos (el fichero tiene menos muestras de las que dice la cabecera): '+sh.join(', '):''}`,7000)};}
     catch(e){p.err=e.message;toast(e.message,6000)}
     renderList();renderDetail();};
   on('f-sig','change',e=>{if(e.target.files[0])sigFile(e.target.files[0])});
@@ -1305,7 +1371,7 @@ function updChans(){
   box.querySelectorAll('[data-ch]').forEach(inp=>inp.addEventListener('change',async e=>{
     const i=+inp.dataset.ch,f=inp.dataset.f,c=p.chans[i];
     if(f==='use')c.use=inp.checked;else{const v=parseFloat(inp.value);if(!fin(v))return;c[f]=v;}
-    template=p.chans.map(c=>({use:c.use,depth:c.depth,factor:c.factor,bgCh:c.bgCh}));LS.set('urn.template',template);
+    template=p.chans.map((c,i)=>({use:c.use,depth:c.depth,factor:c.factor,bgCh:c.bgCh,label:p.meta&&p.meta[i]?p.meta[i].label:''}));LS.set('urn.template',template);
     if(f==='fs'&&loaded.includes(p.id)){await call({cmd:'setfs',passId:p.id,key:i,fs:c.fs});updChans();}
     updProcInfo();updResults();renderList();}));
 }
