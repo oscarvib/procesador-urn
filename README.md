@@ -2,7 +2,7 @@
 
 # Procesador URN
 
-**Versión 1.6.4**
+**Versión 1.6.5**
 
 Herramienta web (un único `index.html`, sin instalación) para procesar medidas de **ruido radiado al agua (URN)** en pruebas de mar y obtener el **nivel de fuente a 1 m** por tercios de octava.
 
@@ -86,6 +86,7 @@ Los ficheros `.mat` en formato v7.3 (HDF5) no se pueden leer: guárdalos con `sa
 
 ## Historial de versiones
 
+- **1.6.5**: el mapa de la pestaña Propagación puede mostrar la presión recibida (SPL = SL − TL, en dB re 1 µPa y en Pa en los hidrófonos) para un nivel de fuente escrito o tomado de la pasada procesada.
 - **1.6.4**: la herramienta se puede guardar como archivo .html para usarla sin internet sin depender de la caché del navegador; el indicador de la cabecera muestra si existe la copia para uso sin conexión.
 - **1.6.3**: zoom vertical con la rueda (y desplazamiento con Mayús + rueda) en la gráfica de N/TL por frecuencia, con botón Auto.
 - **1.6.2**: en la pestaña Propagación, la ventana DWL puede seguir a Ajustes o definirse por longitud fija, por ángulo ± desde el CPA o por duración a la velocidad del barco; se muestra la longitud, el ángulo y la duración resultantes.

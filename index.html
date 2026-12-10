@@ -196,7 +196,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 
 <header class="top">
-  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.6.4</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
+  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.6.5</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
   <div class="projbar">
     <span class="proj" id="projName" title="Proyecto actual"></span>
     <button class="btn sm" id="b-new" title="Empezar un proyecto vacío">Nuevo</button>
@@ -256,7 +256,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 <script>
 'use strict';
-const APP_VERSION='1.6.4';
+const APP_VERSION='1.6.5';
 /* =====================================================================
    WORKER: lectura de ficheros (MAT v5/v7, UNV 58/58b, WAV), filtrado,
    RMS por bloques, tendencia, CPA y espectros de Welch.
@@ -597,7 +597,7 @@ const log10=Math.log10;
 /* =====================================================================
    Ajustes
    ===================================================================== */
-const DEF={Nmode:'lin',Nmodel:null,prop:{dcpa:50,L:90,draft:3,zsAuto:true,zs:2.1,hyds:'20, 40',bottom:'sand',H:100,cb:1650,rhob:1.9,ab:0.8,Hs:0.5,walls:[],mapFc:50,mapMode:'TL',rcorr:true,fmax:10000,ref:'rnl',cmap:'jet',avz:2,avd:0,avs:0,chartQ:'N',dwlMode:'settings',ang:30,T:20,v:7},dwlMode:'m',dwl:90,dwlAng:30,block:0.1,trendWin:10,hp:200,dfT:1,N1:11,f1:10,N2:20,f2:100,zs:0,
+const DEF={Nmode:'lin',Nmodel:null,prop:{dcpa:50,L:90,draft:3,zsAuto:true,zs:2.1,hyds:'20, 40',bottom:'sand',H:100,cb:1650,rhob:1.9,ab:0.8,Hs:0.5,walls:[],mapFc:50,mapMode:'TL',rcorr:true,fmax:10000,ref:'rnl',cmap:'jet',slMap:150,avz:2,avd:0,avs:0,chartQ:'N',dwlMode:'settings',ang:30,T:20,v:7},dwlMode:'m',dwl:90,dwlAng:30,block:0.1,trendWin:10,hp:200,dfT:1,N1:11,f1:10,N2:20,f2:100,zs:0,
   showLim:true,lim:'R',tzMode:'madrid',tzH:2,lang:'en',fmin:10,fmax:50000,ymin:50,ymax:170,symin:100,symax:160,snr:3,bg0:0,bg1:5,keep:2,depth0:40};
 let S=Object.assign({},DEF,LS.get('urn.settings',{}));S.prop=Object.assign({},DEF.prop,S.prop||{});
 if(!LS.get('urn.settings',{}).lim)S.lim=S.showLim===false?'none':'R';
@@ -1626,7 +1626,11 @@ function propBottom(){const q=PS();if(q.bottom==='none')return null;if(q.bottom=
 function propWalls(){const q=PS();return(q.walls||[]).map(w=>({t:w.t,pos:w.t==='y'?(w.side==='beyond'?(+q.dcpa||0)+(+w.d||0):-(+w.d||0)):(w.side==='astern'?-(+w.d||0):(+w.d||0)),R:w.mat==='custom'?Math.min(1,Math.max(0,+w.R||0)):WALLMAT[w.mat].R}))}
 function propEnv(){const q=PS(),B=propBottom();return{bottom:B,H:B?Math.max(1,+q.H||100):Infinity,sig:Math.max(0,(+q.Hs||0)/4),walls:propWalls(),cw:CW}}
 function propBands(){return BANDS.filter(b=>b.fc>=9&&b.fc<=Math.min(20500,(+PS().fmax||10000)*1.12))}
-let propRes=null,propMap=null,propGen=0,propT=0,nChart=null,propRO=null;const propRange={TL:null,N:null};let propSelF=null;
+let propRes=null,propMap=null,propGen=0,propT=0,nChart=null,propRO=null;const propRange={TL:null,N:null,P:null};
+function mapMode(){const m=PS().mapMode;return m==='N'||m==='P'?m:'TL'}
+function mapData(M,mode){if(mode==='N')return M.NN;if(mode==='P'){const sl=+PS().slMap||0;if(!M._P||M._Psl!==sl){M._Psl=sl;M._P=M.TL.map(t=>sl-t)}return M._P}return M.TL}
+const paOf=spl=>1e-6*10**(spl/20);
+const fmtPa=v=>v>=100?v.toFixed(0):v>=1?v.toFixed(2):v>=0.01?v.toFixed(3):v.toExponential(1);let propSelF=null;
 function propErr(){const q=PS(),hy=propHyds(),zs=propZs();
   if(!(+q.dcpa>1))return'Indica una distancia en el CPA mayor de 1 m.';if(!hy.length)return'Indica la profundidad de al menos un hidrófono.';
   if(!(zs>0))return'La profundidad de la fuente debe ser mayor que 0 (indica el calado).';
@@ -1757,7 +1761,7 @@ function renderPropResults(err){
       <div class="note">Rueda: zoom vertical alrededor del valor que señalas · Mayús + rueda: desplazar en vertical · arrastrar en horizontal: zoom en frecuencia · Auto o doble clic: escala automática.</div></div>
   </section>
   <section class="blk"><h2>Campo acústico en la sección del CPA<span class="aside">
-      <select id="n-mapmode" class="limsel" aria-label="Magnitud del mapa"><option value="TL" ${PS().mapMode==='TL'?'selected':''}>Pérdida TL (dB)</option><option value="N" ${PS().mapMode==='N'?'selected':''}>${PS().ref==='sl'?'N = TL / log r':'N (nivel radiado)'}</option></select>
+      <select id="n-mapmode" class="limsel" aria-label="Magnitud del mapa"><option value="TL" ${PS().mapMode==='TL'?'selected':''}>Pérdida TL (dB)</option><option value="N" ${PS().mapMode==='N'?'selected':''}>${PS().ref==='sl'?'N = TL / log r':'N (nivel radiado)'}</option><option value="P" ${PS().mapMode==='P'?'selected':''}>Presión recibida (dB re 1 µPa)</option></select>
       <button class="btn sm" id="n-copym">Copiar imagen</button></span></h2>
     <div class="fslrow"><span class="fsl-l">Banda</span><span class="unit">${nomOf(fc[0])} Hz</span>
       <input type="range" id="n-mapfc" min="0" max="${fc.length-1}" step="1" value="${fc.reduce((bi,f,i)=>Math.abs(Math.log(f/(+PS().mapFc||50)))<Math.abs(Math.log(fc[bi]/(+PS().mapFc||50)))?i:bi,0)}" aria-label="Banda de tercio de octava para el mapa">
@@ -1767,6 +1771,8 @@ function renderPropResults(err){
       <label class="fld" style="flex-direction:row;align-items:center;gap:6px">Escala<select id="n-cmap" class="limsel"><option value="jet" ${PS().cmap!=='viridis'?'selected':''}>Jet</option><option value="viridis" ${PS().cmap==='viridis'?'selected':''}>Viridis</option></select></label>
       <label class="fld" style="flex-direction:row;align-items:center;gap:6px">de<input type="number" id="n-cmin" step="1" style="width:72px">a<input type="number" id="n-cmax" step="1" style="width:72px"><span class="unit" id="n-cunit">dB</span></label>
       <button class="btn sm" id="n-cauto" title="Escala automática (también con doble clic en el mapa)">Auto</button></div>
+    <div class="ctool" id="n-slrow" ${PS().mapMode==='P'?'':'hidden'}><label class="fld" style="flex-direction:row;align-items:center;gap:6px">Nivel de fuente en la banda<input type="number" id="n-sl" step="1" value="${PS().slMap??150}" style="width:80px"><span class="unit">dB re 1 µPa @ 1 m</span></label>
+      <button class="btn sm" id="n-slpass" title="Usa el nivel de fuente medido en la pasada seleccionada, en la banda del mapa">Del procesado</button><span class="note" id="n-slsrc" style="margin-right:auto"></span></div>
     <div class="mapwrap" id="n-map" style="cursor:ns-resize"><canvas></canvas></div>
     <div class="note">Rueda del ratón sobre el mapa o la barra de color: zoom en la escala de niveles alrededor del valor que señalas · Mayús + rueda: desplazar la escala · doble clic: escala automática.</div>
     <div class="note">Plano vertical que pasa por el barco en el CPA y por el hidrófono. Tercio de octava promediado en energía (6 frecuencias); la fuente es puntual a la profundidad indicada.</div>
@@ -1794,9 +1800,15 @@ function renderPropResults(err){
       propSelF=f;if(nChart&&nChart.d){nChart.d.vlines=[{x:f,color:'ink2',w:1.5,dash:[3,3]}];nChart.draw()}};
     sl.addEventListener('input',()=>{showF();clearTimeout(slT);slT=setTimeout(()=>{PS().mapFc=fc[+sl.value];saveS();runMap(propGen)},250)});
     showF();}
-  $('#n-mapmode').onchange=e=>{PS().mapMode=e.target.value;saveS();drawPropMap()};
+  $('#n-mapmode').onchange=e=>{PS().mapMode=e.target.value;saveS();$('#n-slrow').hidden=PS().mapMode!=='P';drawPropMap()};
+  $('#n-sl').onchange=e=>{const v=parseFloat(e.target.value);if(fin(v)){PS().slMap=v;saveS();propRange.P=null;$('#n-slsrc').textContent='';drawPropMap()}};
+  $('#n-slpass').onclick=()=>{const p=cur(),M=propMap;if(!M){toast('El mapa aún no está calculado');return}
+    if(!p||!p.res){toast('Procesa primero una pasada para tomar su nivel de fuente');return}const L=levels(p);if(!L){toast('A la pasada le falta d_CPA');return}
+    let best=null;for(const r of L.rows){if(!fin(r.sa))continue;if(!best||Math.abs(Math.log(r.fc/M.fc))<Math.abs(Math.log(best.fc/M.fc)))best=r}
+    if(!best||Math.abs(Math.log(best.fc/M.fc))>0.12){toast('La pasada no tiene nivel en esa banda');return}
+    PS().slMap=+best.sa.toFixed(1);saveS();propRange.P=null;$('#n-sl').value=PS().slMap;$('#n-slsrc').textContent=`SL de «${p.name}» a ${nomOf(best.fc)} Hz`;drawPropMap()};
   $('#n-cmap').onchange=e=>{PS().cmap=e.target.value;saveS();drawPropMap()};
-  const mode=()=>PS().mapMode==='N'?'N':'TL';
+  const mode=()=>mapMode();
   const setR=()=>{const a=parseFloat($('#n-cmin').value),b=parseFloat($('#n-cmax').value);if(fin(a)&&fin(b)&&b>a){propRange[mode()]=[a,b];drawPropMap()}};
   $('#n-cmin').onchange=setR;$('#n-cmax').onchange=setR;
   $('#n-cauto').onclick=()=>{propRange[mode()]=null;drawPropMap()};
@@ -1805,7 +1817,7 @@ function renderPropResults(err){
   mw.addEventListener('wheel',e=>{const M=propMap;if(!M||!M.geo)return;e.preventDefault();const g=M.geo,rc=mw.getBoundingClientRect(),x=e.clientX-rc.left,y=e.clientY-rc.top;
     const sp=g.hi-g.lo;let v=(g.lo+g.hi)/2;
     if(x>=g.bx-6&&x<=g.bx+g.bw+40&&y>=g.pt&&y<=g.pt+g.ph)v=g.lo+(1-(y-g.pt)/g.ph)*sp;
-    else if(x>=g.pl&&x<=g.pl+g.pw&&y>=g.pt&&y<=g.pt+g.ph){const ix=Math.round((x-g.pl)/g.pw*(M.nx-1)),iz=Math.round((y-g.pt)/g.ph*(M.nz-1)),d=(g.mode==='N'?M.NN:M.TL)[iz*M.nx+ix];if(fin(d))v=Math.min(g.hi,Math.max(g.lo,d))}
+    else if(x>=g.pl&&x<=g.pl+g.pw&&y>=g.pt&&y<=g.pt+g.ph){const ix=Math.round((x-g.pl)/g.pw*(M.nx-1)),iz=Math.round((y-g.pt)/g.ph*(M.nz-1)),d=mapData(M,g.mode)[iz*M.nx+ix];if(fin(d))v=Math.min(g.hi,Math.max(g.lo,d))}
     let lo,hi;const dir=Math.sign(e.deltaY)||1;
     if(e.shiftKey){const sh=sp*0.06*dir;lo=g.lo+sh;hi=g.hi+sh}
     else{const f=dir<0?0.85:1/0.85;lo=v-(v-g.lo)*f;hi=v+(g.hi-v)*f;if(hi-lo<0.5){const c=(lo+hi)/2;lo=c-0.25;hi=c+0.25}}
@@ -1858,7 +1870,7 @@ function cmap(t){if(PS().cmap!=='viridis'){t=Math.min(1,Math.max(0,t));const cl=
 function drawPropMap(){const w=$('#n-map');if(!w||!propMap)return;const cv=w.querySelector('canvas');const r=w.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
   cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);cv.style.width=r.width+'px';cv.style.height=r.height+'px';const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);drawMapTo(c,r.width,r.height,livePal())}
 function drawMapTo(c,W,H,P){
-  const M=propMap,mode=PS().mapMode==='N'?'N':'TL',data=mode==='N'?M.NN:M.TL;
+  const M=propMap,mode=mapMode(),sl=+PS().slMap||0,data=mapData(M,mode);
   const cs=getComputedStyle(document.documentElement),sed=P===EXPORT_PAL?'#c8b48c':cs.getPropertyValue('--c-sed').trim(),sedl=P===EXPORT_PAL?'#8a7350':cs.getPropertyValue('--c-sedline').trim(),wallc=P===EXPORT_PAL?'#3b4a52':cs.getPropertyValue('--c-wall').trim();
   c.fillStyle=P.plotbg;c.fillRect(0,0,W,H);
   const pl=58,pr=86,pt=34,pb=44,pw=W-pl-pr,ph=H-pt-pb;if(pw<50||ph<50)return;
@@ -1880,14 +1892,14 @@ function drawMapTo(c,W,H,P){
   // hidrófonos
   M.hyds.forEach(z=>{const x=X(M.dcpa),y=Y(z);c.fillStyle='#ffffff';c.strokeStyle='#111111';c.lineWidth=1.5;c.beginPath();c.moveTo(x,y-6);c.lineTo(x+6,y);c.lineTo(x,y+6);c.lineTo(x-6,y);c.closePath();c.fill();c.stroke();
     const ix=Math.round(M.dcpa/M.Dmax*(M.nx-1)),iz=Math.round(z/M.Zmax*(M.nz-1)),v=data[iz*M.nx+ix];
-    if(fin(v)){const tx=(mode==='N'?'N ':'TL ')+v.toFixed(1);c.font=FONT(12,700);c.textAlign='left';const tw=c.measureText(tx).width;c.fillStyle='rgba(0,0,0,.55)';c.fillRect(x+9,y-9,tw+8,18);c.fillStyle='#ffffff';c.fillText(tx,x+13,y+4)}});
+    if(fin(v)){const tx=mode==='P'?`SPL ${v.toFixed(1)} dB · ${fmtPa(paOf(v))} Pa`:(mode==='N'?'N ':'TL ')+v.toFixed(1);c.font=FONT(12,700);c.textAlign='left';const tw=c.measureText(tx).width;c.fillStyle='rgba(0,0,0,.55)';c.fillRect(x+9,y-9,tw+8,18);c.fillStyle='#ffffff';c.fillText(tx,x+13,y+4)}});
   // barra de color
   const bx=pl+pw+16,bw=14;if(P!==EXPORT_PAL){M.geo={pl,pt,pw,ph,bx,bw,lo,hi,mode};const a=$('#n-cmin'),b=$('#n-cmax');if(a&&document.activeElement!==a)a.value=+lo.toFixed(1);if(b&&document.activeElement!==b)b.value=+hi.toFixed(1);const u=$('#n-cunit');if(u)u.textContent=mode==='N'?'':'dB';}for(let i=0;i<ph;i++){const u=1-i/ph,col=cmap(mode==='TL'?1-u:u);c.fillStyle=`rgb(${col[0]|0},${col[1]|0},${col[2]|0})`;c.fillRect(bx,pt+i,bw,1.5)}
   c.strokeStyle=P.ink2;c.strokeRect(bx+.5,pt+.5,bw,ph);const bt=linTicks(lo,hi,5);c.fillStyle=P.ink2;c.textAlign='left';c.font=FONT(12);
   for(const v of bt.t){if(v<lo||v>hi)continue;const y=pt+(1-(v-lo)/(hi-lo))*ph;c.fillText(fmtTick(v,bt.st),bx+bw+4,y+4)}
-  c.save();c.translate(W-14,pt+ph/2);c.rotate(Math.PI/2);c.textAlign='center';c.font=FONT(12,600);c.fillStyle=P.ink;c.fillText(mode==='N'?'N':'TL (dB)',0,0);c.restore();
+  c.save();c.translate(W-14,pt+ph/2);c.rotate(Math.PI/2);c.textAlign='center';c.font=FONT(12,600);c.fillStyle=P.ink;c.fillText(mode==='N'?'N':mode==='P'?'SPL (dB re 1 µPa)':'TL (dB)',0,0);c.restore();
   c.fillStyle=P.ink;c.textAlign='center';c.font=FONT(15,700);
-  c.fillText(`${mode==='N'?(PS().ref==='sl'?'N = TL/log r':(S.lang==='es'?'N · NIVEL RADIADO':'N · RADIATED NOISE LEVEL')):(S.lang==='es'?'PÉRDIDA DE TRANSMISIÓN':'TRANSMISSION LOSS')} · ${nomOf(M.fc)} Hz`,pl+pw/2,20);
+  c.fillText(`${mode==='P'?(S.lang==='es'?`PRESIÓN RECIBIDA · SL ${fmt(sl,1)} dB re 1 µPa @ 1 m`:`RECEIVED PRESSURE · SL ${fmt(sl,1)} dB re 1 µPa @ 1 m`):mode==='N'?(PS().ref==='sl'?'N = TL/log r':(S.lang==='es'?'N · NIVEL RADIADO':'N · RADIATED NOISE LEVEL')):(S.lang==='es'?'PÉRDIDA DE TRANSMISIÓN':'TRANSMISSION LOSS')} · ${nomOf(M.fc)} Hz`,pl+pw/2,20);
   c.font=FONT(13,600);c.fillText(S.lang==='es'?'Distancia horizontal desde el barco (m)':'Horizontal distance from ship (m)',pl+pw/2,H-8);
   c.save();c.translate(16,pt+ph/2);c.rotate(-Math.PI/2);c.fillText(S.lang==='es'?'Profundidad (m)':'Depth (m)',0,0);c.restore();
 }
