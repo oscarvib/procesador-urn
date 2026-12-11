@@ -218,7 +218,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 
 <header class="top">
-  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.8.2</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
+  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.8.3</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
   <div class="projbar">
     <span class="proj" id="projName" title="Proyecto actual"></span>
     <button class="btn sm" id="b-new" title="Empezar un proyecto vacío">Nuevo</button>
@@ -278,7 +278,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 <script>
 'use strict';
-const APP_VERSION='1.8.2';
+const APP_VERSION='1.8.3';
 /* =====================================================================
    WORKER: lectura de ficheros (MAT v5/v7, UNV 58/58b, WAV), filtrado,
    RMS por bloques, tendencia, CPA y espectros de Welch.
@@ -2171,7 +2171,7 @@ function openReport(){
   <div class="note">Se incluyen las <b>${sel.length}</b> pasadas marcadas en el Resumen${sel.length?': '+sel.map(p=>esc(p.name)).join(', '):''}. Los datos se guardan con el proyecto. Las gráficas usan el idioma de los rótulos de Ajustes (${S.lang==='es'?'español':'inglés'}); el texto del informe va en inglés.</div>
   ${stale.length?`<div class="warn">${stale.length} pasada(s) desfasada(s): ${stale.map(p=>esc(p.name)).join(', ')}. Procésalas antes para que el informe refleje los ajustes actuales.</div>`:''}
   <div class="rp-form">${REP_F.map(([g,fs])=>`<fieldset><legend>${esc(g)}</legend>${fs.map(([k,l,,t])=>t==='ta'?`<label class="ta">${esc(l)}<textarea data-r="${k}" rows="${k==='equip'?8:4}">${esc(r[k])}</textarea></label>`:`<label>${esc(l)}<input ${k==='repDate'?'type="date"':''} data-r="${k}" value="${esc(r[k])}"></label>`).join('')}</fieldset>`).join('')}
-  <fieldset><legend>Imágenes (opcionales)</legend>${REP_IMG_SLOTS.map(([k,l])=>`<div class="rp-img"><span>${esc(l)}</span><label class="btn sm">Añadir…<input type="file" accept="image/png,image/jpeg" multiple data-ri="${k}" hidden></label><div class="rp-th" id="rpth-${k}"></div></div>`).join('')}</fieldset>
+  <fieldset><legend>Imágenes (opcionales)</legend><div class="rp-img"><span><b>Logo de la empresa</b> (cabecera de todas las páginas y portada; se guarda en este navegador)</span><label class="btn sm">Elegir…<input type="file" accept="image/png,image/jpeg" id="rp-logo" hidden></label><div class="rp-th" id="rpth-logo"></div></div>${REP_IMG_SLOTS.map(([k,l])=>`<div class="rp-img"><span>${esc(l)}</span><label class="btn sm">Añadir…<input type="file" accept="image/png,image/jpeg" multiple data-ri="${k}" hidden></label><div class="rp-th" id="rpth-${k}"></div></div>`).join('')}</fieldset>
   <fieldset><legend>Contenido</legend><label>Tipo de informe<select data-r="kind"><option value="full" ${r.kind!=='res'?'selected':''}>Completo (formato Bureau Veritas)</option><option value="res" ${r.kind==='res'?'selected':''}>Solo resultados (resumen, por velocidad y por pasada)</option></select></label><label class="ck"><input type="checkbox" data-rc="bvFmt" ${r.bvFmt?'checked':''}>Incluir formato de informe de Bureau Veritas (tablas 1–9)</label><label class="ck"><input type="checkbox" data-rc="annex" ${r.annex?'checked':''}>Incluir anexo con las tablas por tercios de octava</label></fieldset></div>`;
   $('#ovl').hidden=false;$('#ov-x').onclick=()=>$('#ovl').hidden=true;
   b.querySelectorAll('[data-r]').forEach(i=>i.addEventListener('change',()=>{S.rep=S.rep||{};S.rep[i.dataset.r]=i.value;saveS()}));
@@ -2179,13 +2179,15 @@ function openReport(){
   const thumbs=k=>{const el=$('#rpth-'+k);el.innerHTML=REPIMG[k].map((m,j)=>`<span class="th"><img src="${m.data}" alt="${esc(m.name)}" title="${esc(m.name)}"><button class="btn sm" data-rx="${k}:${j}" title="Quitar">×</button></span>`).join('');
     el.querySelectorAll('[data-rx]').forEach(x=>x.onclick=()=>{const [kk,jj]=x.dataset.rx.split(':');REPIMG[kk].splice(+jj,1);thumbs(kk)})};
   REP_IMG_SLOTS.forEach(([k])=>thumbs(k));
+  const lthumb=()=>{const el=$('#rpth-logo'),L=S.rep&&S.rep.logo;el.innerHTML=L?`<span class="th"><img src="${L.data}" alt="Logo"><button class="btn sm" id="rp-logo-x" title="Quitar">×</button></span>`:'';if(L)$('#rp-logo-x').onclick=()=>{delete S.rep.logo;saveS();lthumb()}};lthumb();
+  $('#rp-logo').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const m=await loadRepImg(f,800,true);S.rep=S.rep||{};S.rep.logo=m;saveS();lthumb()}catch(_){toast('No se pudo leer el logo')}e.target.value=''};
   b.querySelectorAll('[data-ri]').forEach(i=>i.onchange=async()=>{const k=i.dataset.ri;for(const f of i.files){try{REPIMG[k].push(await loadRepImg(f))}catch(e){toast('No se pudo leer '+f.name)}}i.value='';thumbs(k)});
   $('#rp-go').onclick=async()=>{const bt=$('#rp-go');bt.disabled=true;bt.textContent='Generando…';try{await buildReport()}catch(e){console.error(e);toast('Error al generar el informe: '+e.message,6000)}bt.disabled=false;bt.textContent='Generar Word'};
 }
 const stale_=p=>stale(p);
-function loadRepImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>{const M=1800,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));const w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
-  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,w,h);c.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
-  const png=f.type==='image/png'&&w*h<1.2e6;res({name:f.name,data:cv.toDataURL(png?'image/png':'image/jpeg',0.88),w,h})};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
+function loadRepImg(f,M0,keepPng){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>{const M=M0||1800,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));const w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');if(!(keepPng&&f.type==='image/png')){c.fillStyle='#fff';c.fillRect(0,0,w,h)}c.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
+  const png=f.type==='image/png'&&(keepPng||w*h<1.2e6);res({name:f.name,data:cv.toDataURL(png?'image/png':'image/jpeg',0.88),w,h})};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
 
 /* ---- figuras para el informe: letra grande a tamaño de página ---- */
 function figCanvas(d,W,H,k,view){const ch=Object.create(Chart.prototype);Object.assign(ch,{d,view:view||null,yview:null,opt:{},hov:null,drag:null,pan:null});
@@ -2250,7 +2252,7 @@ function buildDocxFromParts(body,media,hdr,ftr){
   const root=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`;
   const now=new Date().toISOString().replace(/\.\d+Z$/,'Z');
   const core=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>Underwater radiated noise measurement</dc:title><dc:creator>Procesador URN ${APP_VERSION}</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created></cp:coreProperties>`;
-  return zipStore([{name:'[Content_Types].xml',data:ct},{name:'_rels/.rels',data:root},{name:'docProps/core.xml',data:core},{name:'word/document.xml',data:doc},{name:'word/styles.xml',data:styles},{name:'word/settings.xml',data:settings},{name:'word/header1.xml',data:header},{name:'word/footer1.xml',data:footer},{name:'word/_rels/document.xml.rels',data:rels},...media.map(m=>({name:'word/media/'+m.file,data:m.bytes}))],'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}
+  return zipStore([{name:'[Content_Types].xml',data:ct},{name:'_rels/.rels',data:root},{name:'docProps/core.xml',data:core},{name:'word/document.xml',data:doc},{name:'word/styles.xml',data:styles},{name:'word/settings.xml',data:settings},{name:'word/header1.xml',data:header},{name:'word/footer1.xml',data:footer},{name:'word/_rels/document.xml.rels',data:rels},{name:'word/_rels/header1.xml.rels',data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${media.map(m=>`<Relationship Id="${m.rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${m.file}"/>`).join('')}</Relationships>`},...media.map(m=>({name:'word/media/'+m.file,data:m.bytes}))],'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}
 
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const ordSfx=d=>d%10===1&&d!==11?'st':d%10===2&&d!==12?'nd':d%10===3&&d!==13?'rd':'th';
@@ -2272,6 +2274,7 @@ async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
   let figN={};const cap=(ch,txt)=>{figN[ch]=(figN[ch]||0)+1;return wP(`Figure ${ch}.${figN[ch]}.- ${txt}`,{style:'Caption'})};
   let tabN=0;const tcap=txt=>wP(`Table ${++tabN}: ${txt}`,{style:'Caption',keep:true});
   const FW=16.5;// cm de ancho útil para figuras
+  const LOGO=S.rep&&S.rep.logo;const logoRun=async(hcm,maxw)=>{if(!LOGO)return'';let h=hcm,w=hcm*LOGO.w/LOGO.h;if(w>maxw){w=maxw;h=maxw*LOGO.h/LOGO.w}return userImg(LOGO,w,h,'Logo')};
   // fecha y datos generales
   const firstShip=sel.map(p=>poolGet(p.ship)).find(g=>g&&g.date);const tdate=firstShip?enDate(firstShip.date.y,firstShip.date.mo,firstShip.date.d):'';
   const fill=t=>String(t||'').replace(/\{ship\}/g,r.ship||'vessel').replace(/\{yard\}/g,r.yard||'the shipyard').replace(/\{project\}/g,r.project||'').replace(/\{limit\}/g,limName).replace(/\{testdate\}/g,tdate||'the test date').replace(/ \(\)/g,'');
@@ -2285,6 +2288,7 @@ async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
   if(full){
   // ---------- portada ----------
   const cover=[];
+  if(LOGO)cover.push(wP(await logoRun(1.5,6),{raw:true,after:300}));
   cover.push(wTable([[{t:'ADDRESSEE: '+(r.addressee||''),b:true},{t:'DATE: '+(r.repDate?(()=>{const m=/^(\d{4})-(\d{2})/.exec(r.repDate);return m?MONTHS[+m[2]-1].slice(0,3).toUpperCase()+' '+m[1]:r.repDate})():''),b:true,align:'right'}]],[4819,4819],{head:0,sz:10,borders:false}));
   cover.push(wP('',{after:1400}));
   cover.push(wP(r.title||'UNDERWATER RADIATED NOISE MEASUREMENT',{align:'center',b:true,sz:24,color:'1F4E79',after:240}));
@@ -2414,6 +2418,7 @@ async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
   else B.push(wP('[Insert the calibration certificates of the data acquisition system and hydrophones.]',{i:true,color:'808080'}));}
   else{
     // ---------- informe de resultados: cabecera compacta ----------
+    if(LOGO)B.push(wP(await logoRun(1.3,5.5),{raw:true,align:'right',after:120}));
     B.push(wP('UNDERWATER RADIATED NOISE – RESULTS',{b:true,sz:20,color:'1F4E79',after:60}));
     B.push(wP([r.project,r.ship].filter(Boolean).join(' · ')+(r.yard?' · '+r.yard:''),{b:true,sz:13,after:200}));
     const nTx=S.Nmode==='model'&&S.Nmodel?'Propagation model ('+S.Nmodel.desc+')':(S.N1===S.N2?`${S.N1}·log10(r)`:`N·log10(r), N = ${S.N1} → ${S.N2} (${fmtLog(S.f1)}–${fmtLog(S.f2)} Hz)`);
@@ -2437,7 +2442,7 @@ async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
   // ---------- índice (TOC con resultado precalculado) ----------
   if(full){const tocRes=heads.map(([l,t])=>wP(t,{style:'TOC'+l,after:l===1?40:20})).join('');
   B[tocAt]=wP('INDEX',{b:true,sz:13,color:'1F4E79',pb:true,after:200})+`<w:p><w:pPr><w:pStyle w:val="TOC1"/></w:pPr><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-2" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r></w:p>${tocRes}<w:p><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>`;}
-  const hdr=wTable([[{t:(full?(r.title||'UNDERWATER RADIATED NOISE MEASUREMENT'):'URN MEASUREMENT – RESULTS')+(r.ship?' – '+r.ship:''),color:'1F4E79'},{t:[r.project,'Rev. '+(r.rev||'0')].filter(Boolean).join(' · '),align:'right',color:'404040'}]],[6400,3238],{head:0,borders:false,sz:8.5});
+  const hlogo=LOGO?await logoRun(0.8,3.5):'';const hdr=wTable([[...(hlogo?[{raw:`<w:p><w:pPr><w:spacing w:after="0"/></w:pPr>${hlogo}</w:p>`}]:[]),{t:(full?(r.title||'UNDERWATER RADIATED NOISE MEASUREMENT'):'URN MEASUREMENT – RESULTS')+(r.ship?' – '+r.ship:''),color:'1F4E79'},{t:[r.project,'Rev. '+(r.rev||'0')].filter(Boolean).join(' · '),align:'right',color:'404040'}]],hlogo?[1600,5800,2238]:[6400,3238],{head:0,borders:false,sz:8.5});
   const fld=n=>`<w:r><w:rPr><w:sz w:val="17"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:rPr><w:sz w:val="17"/></w:rPr><w:instrText xml:space="preserve"> ${n} </w:instrText></w:r><w:r><w:rPr><w:sz w:val="17"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr><w:sz w:val="17"/></w:rPr><w:t>1</w:t></w:r><w:r><w:rPr><w:sz w:val="17"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>`;
   const ftr=`<w:p><w:pPr><w:jc w:val="right"/></w:pPr>${wR('Page ',{sz:8.5})}${fld('PAGE')}${wR(' of ',{sz:8.5})}${fld('NUMPAGES')}</w:p>`;
   const blob=buildDocxFromParts(B.join(''),media,hdr,ftr);
