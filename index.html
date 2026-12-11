@@ -209,7 +209,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 
 <header class="top">
-  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.6.8</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
+  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.6.9</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
   <div class="projbar">
     <span class="proj" id="projName" title="Proyecto actual"></span>
     <button class="btn sm" id="b-new" title="Empezar un proyecto vacío">Nuevo</button>
@@ -269,7 +269,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 <script>
 'use strict';
-const APP_VERSION='1.6.8';
+const APP_VERSION='1.6.9';
 /* =====================================================================
    WORKER: lectura de ficheros (MAT v5/v7, UNV 58/58b, WAV), filtrado,
    RMS por bloques, tendencia, CPA y espectros de Welch.
@@ -726,7 +726,7 @@ function newPass(o={}){return Object.assign({id:nid(),name:'Pasada',speed:null,s
 /* =====================================================================
    NMEA
    ===================================================================== */
-function parseNMEA(text){let date=null;
+function parseNMEA(text){let date=null,bad=0;const NS=h=>h==='N'||h==='S',EW=h=>h==='E'||h==='W';
   const map=new Map();const get=t=>{const k=Math.round(t*100);let g=map.get(k);if(!g){g={t};map.set(k,g)}return g};
   const ll=(v,h)=>{const x=parseFloat(v);if(!fin(x))return NaN;const d=Math.floor(x/100);let r=d+(x-d*100)/60;if(h==='S'||h==='W')r=-r;return r};
   const hms=s=>{const x=parseFloat(s);const h=Math.floor(x/10000),m=Math.floor(x/100)%100;return h*3600+m*60+(x-h*10000-m*100)};
@@ -734,16 +734,24 @@ function parseNMEA(text){let date=null;
     const i=raw.lastIndexOf('$');if(i<0)continue;const s=raw.slice(i).trim();const st=s.indexOf('*');
     if(st>0){const cs=parseInt(s.slice(st+1,st+3),16);let c=0;for(let k=1;k<st;k++)c^=s.charCodeAt(k);if(c!==cs)continue;}
     const f=(st>0?s.slice(1,st):s.slice(1)).split(',');const ty=f[0].slice(2);
-    if(ty==='GGA'){if(!f[1]||!f[2]||!f[4]||f[6]==='0')continue;const g=get(hms(f[1]));g.lat=ll(f[2],f[3]);g.lon=ll(f[4],f[5]);}
-    else if(ty==='RMC'){if(f[2]!=='A'||!f[1])continue;const g=get(hms(f[1]));if(g.lat==null){g.lat=ll(f[3],f[4]);g.lon=ll(f[5],f[6]);}g.sog=parseFloat(f[7]);g.cog=parseFloat(f[8]);if(!date&&/^\d{6}$/.test(f[9]||''))date={d:+f[9].slice(0,2),mo:+f[9].slice(2,4),y:2000+ +f[9].slice(4,6)};}
+    if(ty==='GGA'){if(!f[1]||!f[2]||!f[4]||f[6]==='0')continue;if(!NS(f[3])||!EW(f[5])){bad++;continue}const g=get(hms(f[1]));g.lat=ll(f[2],f[3]);g.lon=ll(f[4],f[5]);}
+    else if(ty==='RMC'){if(f[2]!=='A'||!f[1])continue;if(!NS(f[4])||!EW(f[6])||f.length<10){bad++;continue}const g=get(hms(f[1]));if(g.lat==null){g.lat=ll(f[3],f[4]);g.lon=ll(f[5],f[6]);}g.sog=parseFloat(f[7]);g.cog=parseFloat(f[8]);if(!date&&/^\d{6}$/.test(f[9]||''))date={d:+f[9].slice(0,2),mo:+f[9].slice(2,4),y:2000+ +f[9].slice(4,6)};}
   }
   const fx=[...map.values()].filter(g=>fin(g.lat)&&fin(g.lon)).sort((a,b)=>a.t-b.t);
   for(let i=1;i<fx.length;i++)if(fx[i].t<fx[i-1].t-43200)fx[i].t+=86400;
-  fx.date=date;return fx;
+  /* fijos imposibles: más de 50 m/s respecto a la mediana de posiciones vecinas (frases cortadas o corruptas) */
+  const R=6371000,D=Math.PI/180,dist=(a,b)=>Math.hypot((b.lon-a.lon)*Math.cos(a.lat*D)*R*D,(b.lat-a.lat)*R*D);
+  const med=a=>{const v=a.slice().sort((x,y)=>x-y);return v[Math.floor(v.length/2)]};
+  let ok=fx;if(fx.length>=5){const keep=[];
+    for(let i=0;i<fx.length;i++){const nb=fx.slice(Math.max(0,i-5),Math.min(fx.length,i+6)).filter((_,j)=>j!==i-Math.max(0,i-5));
+      const ref={lat:med(nb.map(q=>q.lat)),lon:med(nb.map(q=>q.lon)),t:med(nb.map(q=>q.t))};
+      if(dist(ref,fx[i])<=50*Math.max(10,Math.abs(fx[i].t-ref.t))+100)keep.push(fx[i]);else bad++;}
+    ok=keep;}
+  ok.date=date;ok.bad=bad;return ok;
 }
 function addPool(name,role,fixes){
   const sog=fixes.filter(f=>fin(f.sog)).map(f=>f.sog);sog.sort((a,b)=>a-b);
-  const g={id:nid(),name,role,fixes,date:fixes.date||null,t0:fixes.length?fixes[0].t:0,t1:fixes.length?fixes[fixes.length-1].t:0,sog:sog.length?sog[Math.floor(sog.length/2)]:null,...guessFromName(name)};
+  const g={id:nid(),name,role,fixes,date:fixes.date||null,bad:fixes.bad||0,t0:fixes.length?fixes[0].t:0,t1:fixes.length?fixes[fixes.length-1].t:0,sog:sog.length?sog[Math.floor(sog.length/2)]:null,...guessFromName(name)};
   pool.push(g);return g;
 }
 async function loadGPSFile(file,role){
@@ -1334,8 +1342,8 @@ const fmtDur=s=>!fin(s)?'—':s<120?`${s.toFixed(s<10?1:0)} s`:s<7200?`${Math.fl
 const fmtDate=d=>d?`${String(d.d).padStart(2,'0')}/${String(d.mo).padStart(2,'0')}/${d.y}`:'';
 function fileIntervals(p){
   const out=[],sh=poolGet(p.ship),hy=poolGet(p.hyd);
-  if(sh)out.push({k:'ship',lab:'GPS barco',a:sh.t0,b:sh.t1,date:sh.date,n:sh.fixes.length,col:'var(--c-track)'});
-  if(hy)out.push({k:'hyd',lab:'GPS boya',a:hy.t0,b:hy.t1,date:hy.date,n:hy.fixes.length,col:'var(--c-bg)'});
+  if(sh)out.push({k:'ship',lab:'GPS barco',a:sh.t0,b:sh.t1,date:sh.date,bad:sh.bad,n:sh.fixes.length,col:'var(--c-track)'});
+  if(hy)out.push({k:'hyd',lab:'GPS boya',a:hy.t0,b:hy.t1,date:hy.date,bad:hy.bad,n:hy.fixes.length,col:'var(--c-bg)'});
   if(p.meta&&p.meta.length){const i=Math.max(0,p.chans.findIndex(c=>c.use)),m=p.meta[i]||p.meta[0],dur=m.fs?m.n/m.fs:0,trim=+p.trim||0;
     let a=NaN,src='',st=m.start||fileStart(p);
     if(p.syncMode==='manual'&&fin(hmsParse(p.t0Manual))){a=hmsParse(p.t0Manual)+(+p.syncAdj||0);src='hora manual'}
@@ -1348,7 +1356,7 @@ function fileIntervals(p){
 }
 function updTimes(){
   const p=cur();if(!p)return;const iv=fileIntervals(p),by=k=>iv.find(o=>o.k===k);
-  const gtxt=o=>o?`UTC <b>${hmsStr(o.a)}</b> → <b>${hmsStr(o.b)}</b> · ${fmtDur(o.b-o.a)} · ${o.n} posiciones${o.date?' · '+fmtDate(o.date):''}`:'';
+  const gtxt=o=>o?`UTC <b>${hmsStr(o.a)}</b> → <b>${hmsStr(o.b)}</b> · ${fmtDur(o.b-o.a)} · ${o.n} posiciones${o.date?' · '+fmtDate(o.date):''}${o.bad?` · <span class="w">${o.bad} frase${o.bad>1?'s':''} descartada${o.bad>1?'s':''} (cortadas o con posición imposible)</span>`:''}`:'';
   const e1=$('#ft-ship');if(e1)e1.innerHTML=gtxt(by('ship'));const e2=$('#ft-hyd');if(e2)e2.innerHTML=gtxt(by('hyd'));
   const e3=$('#ft-sig');if(e3){const o=by('sig');
     if(!o)e3.innerHTML='';
