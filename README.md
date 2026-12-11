@@ -2,7 +2,7 @@
 
 # Procesador URN
 
-**Versión 1.7.4**
+**Versión 1.7.5**
 
 Herramienta web (un único `index.html`, sin instalación) para procesar medidas de **ruido radiado al agua (URN)** en pruebas de mar y obtener el **nivel de fuente a 1 m** por tercios de octava.
 
@@ -86,6 +86,7 @@ Los ficheros `.mat` en formato v7.3 (HDF5) no se pueden leer: guárdalos con `sa
 
 ## Historial de versiones
 
+- **1.7.5**: el resumen comparativo agrupa las pasadas por velocidad (mismo color para la misma velocidad, redondeada a 0,5 kn) y distingue cada pasada con un símbolo; casilla «Color por velocidad» para volver a un color por pasada.
 - **1.7.4**: con r(t) activada, cambiar la profundidad de un hidrófono marca la pasada como desfasada (la corrección r(t) se calcula al procesar).
 - **1.7.3**: el resumen comparativo muestra el ruido de fondo de cada pasada (llevado a 1 m como la señal) en línea discontinua del mismo color, con una casilla para ocultarlo.
 - **1.7.2**: con GPS sincronizado, el área de la media en el mapa une cada posición del barco con la de la boya en el mismo segundo (cuadrilátero, no triángulo), con rayos intermedios y el tramo de la boya resaltado.
