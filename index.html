@@ -199,6 +199,15 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 #ovl{position:fixed;inset:0;z-index:60;background:rgba(5,12,16,.6);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 #ovl .box{background:var(--panel);border-radius:10px;padding:14px;max-width:min(1200px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px}
 #ovl img{max-width:100%;border:1px solid var(--line)}
+.rp-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px;width:min(1150px,92vw)}
+.rp-form fieldset{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;margin:0}
+.rp-form legend{font-weight:600;font-size:13px;padding:0 4px}
+.rp-form label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--ink2)}
+.rp-form label.ck{flex-direction:row;align-items:center;gap:6px;color:var(--ink)}
+.rp-form input:not([type=checkbox]),.rp-form textarea{font:13px var(--f-sans,inherit);padding:4px 6px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:5px;width:100%;box-sizing:border-box}
+#ovl .rp-form textarea{width:100%;height:auto;font:12.5px var(--f-sans,inherit)}
+.rp-img{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px}.rp-img>span{flex:1 1 100%;color:var(--ink2)}
+.rp-th{display:flex;flex-wrap:wrap;gap:6px}.rp-th .th{position:relative}.rp-th img{height:54px;width:auto;border-radius:4px}.rp-th .th button{position:absolute;top:-6px;right:-6px;padding:0 5px;line-height:16px}
 #ovl textarea{width:min(900px,80vw);height:50vh;font:12px var(--f-mono);background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
 .sum-sel{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
 .sum-sel label{display:flex;gap:5px;align-items:center}
@@ -209,7 +218,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 
 <header class="top">
-  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.7.5</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
+  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.8.0</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
   <div class="projbar">
     <span class="proj" id="projName" title="Proyecto actual"></span>
     <button class="btn sm" id="b-new" title="Empezar un proyecto vacío">Nuevo</button>
@@ -269,7 +278,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 <script>
 'use strict';
-const APP_VERSION='1.7.5';
+const APP_VERSION='1.8.0';
 /* =====================================================================
    WORKER: lectura de ficheros (MAT v5/v7, UNV 58/58b, WAV), filtrado,
    RMS por bloques, tendencia, CPA y espectros de Welch.
@@ -980,7 +989,7 @@ const EXPORT_PAL={plotbg:'#ffffff',ink:'#111111',ink2:'#444444',grid:'#dcdcdc',g
 function livePal(){const cs=getComputedStyle(document.documentElement);const o={};
   for(const k of ['plotbg','ink','ink2','grid','grid2','urn','urnN','bg','bgN','lim','lim2','fit','raw','dwl','fondo','cpa','track'])o[k]=cs.getPropertyValue('--c-'+k).trim();
   o.series=cs.getPropertyValue('--c-series').split(',').map(s=>s.trim());return o}
-const FONT=(px,w=400)=>`${w} ${px}px "Source Sans 3","Segoe UI",system-ui,sans-serif`;
+let FSC=1;const FONT=(px,w=400)=>`${w} ${(px*FSC).toFixed(1)}px "Source Sans 3","Segoe UI",system-ui,sans-serif`;
 function niceStep(span,n){const raw=span/n;const mag=10**Math.floor(log10(raw));const r=raw/mag;return(r<1.5?1:r<3?2:r<7?5:10)*mag}
 function linTicks(a,b,n){const st=niceStep(b-a,n);const t=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+st*1e-9;v+=st)t.push(Math.abs(v)<st*1e-9?0:v);return{t,st}}
 function timeTicks(a,b,n){const steps=[1,2,5,10,15,30,60,120,300,600,900,1800,3600];const raw=(b-a)/n;const st=steps.find(s=>s>=raw)||3600;const t=[];for(let v=Math.ceil(a/st)*st;v<=b;v+=st)t.push(v);return{t,st}}
@@ -1026,15 +1035,15 @@ class Chart{
   exportCanvas(){const r=this.el.getBoundingClientRect();const EW=1100,EH=Math.round(Math.min(900,Math.max(460,EW*r.height/Math.max(1,r.width))));
     const cv=document.createElement('canvas');cv.width=EW*2;cv.height=EH*2;const c=cv.getContext('2d');c.scale(2,2);const v=this.view;this.render(c,EW,EH,EXPORT_PAL,false);this.view=v;return cv}
   render(c,W,H,P,live){
-    const d=this.d;c.save();c.fillStyle=P.plotbg;c.fillRect(0,0,W,H);
+    const d=this.d,K=FSC;c.save();c.fillStyle=P.plotbg;c.fillRect(0,0,W,H);
     if(!d){c.fillStyle=P.ink2;c.font=FONT(14);c.textAlign='center';c.fillText(this.opt.empty||'Sin datos',W/2,H/2);c.restore();return null}
     const col=k=>k==null?P.ink:(P[k]||(typeof k==='number'?P.series[k%P.series.length]:k));
     const leg=[];for(const s of d.series||[])if(s.label)leg.push({k:s.type==='pts'?'pt':s.type==='poly'?'sh':'ln',s});
     for(const s of d.shades||[])if(s.label)leg.push({k:'sh',s});for(const s of d.vlines||[])if(s.label)leg.push({k:'ln',s});
     c.font=FONT(12);const rows=[];let rw=0,row=[];const maxW=W-24;
-    for(const e of leg){const w=26+c.measureText(e.s.label).width+16;if(rw+w>maxW&&row.length){rows.push(row);row=[];rw=0}row.push({...e,w});rw+=w}if(row.length)rows.push(row);
-    const legH=rows.length?rows.length*18+8:0;
-    const has2=(d.series||[]).some(s=>s.axis==='y2');const pl=62,pr=has2?58:18,pt=d.title?34:14,pb=44+legH;const pw=W-pl-pr,ph=H-pt-pb;if(pw<40||ph<30){c.restore();return null}
+    for(const e of leg){const w=(26+16)*K+c.measureText(e.s.label).width;if(rw+w>maxW&&row.length){rows.push(row);row=[];rw=0}row.push({...e,w});rw+=w}if(row.length)rows.push(row);
+    const legH=rows.length?rows.length*18*K+8:0;
+    const has2=(d.series||[]).some(s=>s.axis==='y2');const pl=Math.round(62*K),pr=Math.round((has2?58:18)*K),pt=Math.round((d.title?34:14)*K),pb=Math.round(44*K)+legH;const pw=W-pl-pr,ph=H-pt-pb;if(pw<40||ph<30){c.restore();return null}
     const allX=[],allY=[];
     for(const s of d.series||[]){const xs=s.x||s.lo,ys=s.y;if(!xs)continue;const n=xs.length;const st=Math.max(1,Math.floor(n/4000));
       for(let i=0;i<n;i+=st){const xv=xs[i],yv=ys[i];if(fin(xv)&&fin(yv)&&(!d.xlog||xv>0)){allX.push(xv);if(s.axis!=='y2')allY.push(yv)}}
@@ -1057,11 +1066,11 @@ class Chart{
     if(lx){c.strokeStyle=P.grid2;const tk=[];for(let e=Math.floor(lx0);e<=Math.ceil(lx1);e++)for(let m=1;m<10;m++){const v=m*10**e;if(v<x0||v>x1)continue;
         const px=Math.round(X(v))+.5;c.strokeStyle=m===1?P.grid:P.grid2;c.beginPath();c.moveTo(px,pt);c.lineTo(px,pt+ph);c.stroke();
         if(m===1||(lx1-lx0<1.3&&(m===2||m===5)))tk.push(v);}
-      c.textAlign='center';for(const v of tk)c.fillText(fmtLog(v),X(v),pt+ph+16);}
-    else{xt=d.xtime?timeTicks(x0,x1,Math.max(3,pw/110)):linTicks(x0,x1,Math.max(3,pw/90));c.strokeStyle=P.grid;c.textAlign='center';
-      for(const v of xt.t){const px=Math.round(X(v))+.5;c.beginPath();c.moveTo(px,pt);c.lineTo(px,pt+ph);c.stroke();c.fillText(d.xtime?hmsStr(v):fmtTick(v,xt.st),px,pt+ph+16)}}
-    const yt=linTicks(y0,y1,Math.max(3,ph/45));c.textAlign='right';c.strokeStyle=P.grid;
-    for(const v of yt.t){const py=Math.round(Y(v))+.5;c.beginPath();c.moveTo(pl,py);c.lineTo(pl+pw,py);c.stroke();c.fillText(fmtTick(v,yt.st),pl-6,py+4)}
+      c.textAlign='center';for(const v of tk)c.fillText(fmtLog(v),X(v),pt+ph+16*K);}
+    else{xt=d.xtime?timeTicks(x0,x1,Math.max(3,pw/110/K)):linTicks(x0,x1,Math.max(3,pw/90/K));c.strokeStyle=P.grid;c.textAlign='center';
+      for(const v of xt.t){const px=Math.round(X(v))+.5;c.beginPath();c.moveTo(px,pt);c.lineTo(px,pt+ph);c.stroke();c.fillText(d.xtime?hmsStr(v):fmtTick(v,xt.st),px,pt+ph+16*K)}}
+    const yt=linTicks(y0,y1,Math.max(3,ph/45/K));c.textAlign='right';c.strokeStyle=P.grid;
+    for(const v of yt.t){const py=Math.round(Y(v))+.5;c.beginPath();c.moveTo(pl,py);c.lineTo(pl+pw,py);c.stroke();c.fillText(fmtTick(v,yt.st),pl-6*K,py+4*K)}
     // contenido
     c.save();c.beginPath();c.rect(pl,pt,pw,ph);c.clip();
     for(const s of d.shades||[]){const a=X(Math.max(s.x0,lx?x0:-1e300)),b=X(Math.min(s.x1,x1));c.fillStyle=col(s.color);c.fillRect(a,pt,b-a,ph)}
@@ -1073,21 +1082,21 @@ class Chart{
     c.restore();
     c.strokeStyle=P.ink2;c.lineWidth=1;c.strokeRect(pl+.5,pt+.5,pw,ph);
     c.fillStyle=P.ink;c.textAlign='center';
-    if(d.title){c.font=FONT(15,700);c.fillText(d.title,pl+pw/2,21)}
-    c.font=FONT(13,600);if(d.xlabel)c.fillText(d.xlabel,pl+pw/2,pt+ph+34);
-    if(d.ylabel){c.save();c.translate(16,pt+ph/2);c.rotate(-Math.PI/2);c.fillText(d.ylabel,0,0);c.restore()}
-    if(Y2){const zt=linTicks(z0,z1,Math.max(3,ph/45));const c2=d.y2color?col(d.y2color):P.ink2;c.font=FONT(12);c.textAlign='left';c.fillStyle=c2;c.strokeStyle=c2;
-      for(const v of zt.t){const py=Math.round(Y2(v))+.5;c.beginPath();c.moveTo(pl+pw,py);c.lineTo(pl+pw+4,py);c.stroke();c.fillText(fmtTick(v,zt.st),pl+pw+7,py+4)}
-      if(d.y2label){c.font=FONT(13,600);c.textAlign='center';c.save();c.translate(W-12,pt+ph/2);c.rotate(Math.PI/2);c.fillText(d.y2label,0,0);c.restore()}c.fillStyle=P.ink;}
-    if(d.box&&d.box.length){c.font=FONT(13);const bw=Math.max(...d.box.map(t=>c.measureText(t).width))+16,bh=d.box.length*18+8;
+    if(d.title){c.font=FONT(15,700);c.fillText(d.title,pl+pw/2,21*K)}
+    c.font=FONT(13,600);if(d.xlabel)c.fillText(d.xlabel,pl+pw/2,pt+ph+34*K);
+    if(d.ylabel){c.save();c.translate(16*K,pt+ph/2);c.rotate(-Math.PI/2);c.fillText(d.ylabel,0,0);c.restore()}
+    if(Y2){const zt=linTicks(z0,z1,Math.max(3,ph/45/K));const c2=d.y2color?col(d.y2color):P.ink2;c.font=FONT(12);c.textAlign='left';c.fillStyle=c2;c.strokeStyle=c2;
+      for(const v of zt.t){const py=Math.round(Y2(v))+.5;c.beginPath();c.moveTo(pl+pw,py);c.lineTo(pl+pw+4,py);c.stroke();c.fillText(fmtTick(v,zt.st),pl+pw+7*K,py+4*K)}
+      if(d.y2label){c.font=FONT(13,600);c.textAlign='center';c.save();c.translate(W-12*K,pt+ph/2);c.rotate(Math.PI/2);c.fillText(d.y2label,0,0);c.restore()}c.fillStyle=P.ink;}
+    if(d.box&&d.box.length){c.font=FONT(13);const bw=Math.max(...d.box.map(t=>c.measureText(t).width))+16*K,bh=d.box.length*18*K+8;
       const bx=pl+10,by=pt+10;c.fillStyle=P.plotbg;c.fillRect(bx,by,bw,bh);c.strokeStyle=P.ink2;c.strokeRect(bx+.5,by+.5,bw,bh);c.fillStyle=P.ink;c.textAlign='left';
-      d.box.forEach((t,i)=>c.fillText(t,bx+8,by+19+i*18));}
+      d.box.forEach((t,i)=>c.fillText(t,bx+8*K,by+19*K+i*18*K));}
     // leyenda
-    c.font=FONT(12);c.textAlign='left';let ly=pt+ph+44+12;
+    c.font=FONT(12);c.textAlign='left';let ly=pt+ph+56*K;
     for(const r of rows){let tw=r.reduce((a,e)=>a+e.w,0);let lxp=Math.max(8,pl+pw/2-tw/2);
       for(const e of r){const s=e.s;c.strokeStyle=col(s.color);c.fillStyle=col(s.color);
-        if(e.k==='sh'){c.fillRect(lxp,ly-6,22,10)}else if(e.k==='pt'){this.mark(c,s.marker||'o',lxp+11,ly-1,s.size||4,s)}else{c.lineWidth=Math.min(3,s.w||1.5);c.setLineDash(s.dash||[]);c.beginPath();c.moveTo(lxp,ly-1);c.lineTo(lxp+22,ly-1);c.stroke();c.setLineDash([]);if(s.marker)this.mark(c,s.marker,lxp+11,ly-1,s.msize||3.5,{mw:1.4,fill:P.plotbg})}
-        c.fillStyle=P.ink;c.fillText(s.label,lxp+26,ly+3);lxp+=e.w}ly+=18}
+        if(e.k==='sh'){c.fillRect(lxp,ly-6*K,22*K,10*K)}else if(e.k==='pt'){this.mark(c,s.marker||'o',lxp+11*K,ly-1,(s.size||4)*Math.min(K,1.3),s)}else{c.lineWidth=Math.min(3,s.w||1.5);c.setLineDash(s.dash||[]);c.beginPath();c.moveTo(lxp,ly-1);c.lineTo(lxp+22*K,ly-1);c.stroke();c.setLineDash([]);if(s.marker)this.mark(c,s.marker,lxp+11*K,ly-1,s.msize||3.5,{mw:1.4,fill:P.plotbg})}
+        c.fillStyle=P.ink;c.fillText(s.label,lxp+26*K,ly+3*K);lxp+=e.w}ly+=18*K}
     const g={pl,pt,pw,ph,x0,x1,y0,y1,X,Y,invX,invY};
     // cursor
     if(live&&this.hov&&!this.drag&&!this.pan){const [hx,hy]=this.hov;if(hx>=pl&&hx<=pl+pw&&hy>=pt&&hy<=pt+ph){
@@ -1429,7 +1438,7 @@ function updGPS(){
       const A=seg[0],B=seg[seg.length-1];
       const sy=g.mode==='sync',bk=seg.slice().reverse();
       ser.push({type:'poly',x:[...(sy?bk.map(q=>q.xh):[hx]),...seg.map(q=>q.xs)],y:[...(sy?bk.map(q=>q.yh):[hy]),...seg.map(q=>q.ys)],color:'dwl',hover:false,
-        label:`Media DWL: r ${fmt(win.rmin,1)}–${fmt(win.rmax,1)} m · ${hmsStr(win.ta)}–${hmsStr(win.tb)}`});
+        label:`${S.lang==='es'?'Media DWL':'DWL average'}: r ${fmt(win.rmin,1)}–${fmt(win.rmax,1)} m · ${hmsStr(win.ta)}–${hmsStr(win.tb)}`});
       // rayos barco→hidrófono en el mismo instante (extremos y algunos intermedios)
       const nr=Math.min(seg.length,9);for(let k=0;k<nr;k++){const q=seg[Math.round(k*(seg.length-1)/Math.max(1,nr-1))],ed=k===0||k===nr-1;
         ser.push({type:'line',x:[sy?q.xh:hx,q.xs],y:[sy?q.yh:hy,q.ys],color:'ink2',w:ed?1.2:0.6,dash:ed?[4,3]:[2,3],sorted:false,hover:false});}
@@ -1438,7 +1447,7 @@ function updGPS(){
   if(win)ser.push({type:'line',x:xs.slice(win.ia,win.ib+1),y:ys.slice(win.ia,win.ib+1),color:'cpa',w:4,sorted:false,hover:false});
   ser.push({type:'line',x:[c.xs,c.xh],y:[c.ys,c.yh],color:'ink',w:1.8,dash:[3,4],label:`CPA ${fmt(g.dcpa,1)} m`,sorted:false,hover:false});
   ser.push({type:'pts',x:[xs[0]],y:[ys[0]],color:'track',marker:'O',size:5,label:t.start});
-  if(g.mode==='sync'){ser.push({type:'pts',x:[0],y:[0],color:'ink2',marker:'O',size:4,label:'Posición media boya'});ser.push({type:'pts',x:[c.xh],y:[c.yh],color:'lim',marker:'x',size:8,w:3,label:t.hyd+' (en CPA)'});}
+  if(g.mode==='sync'){ser.push({type:'pts',x:[0],y:[0],color:'ink2',marker:'O',size:4,label:S.lang==='es'?'Posición media boya':'Mean buoy position'});ser.push({type:'pts',x:[c.xh],y:[c.yh],color:'lim',marker:'x',size:8,w:3,label:t.hyd+(S.lang==='es'?' (en CPA)':' (at CPA)')});}
   else ser.push({type:'pts',x:[0],y:[0],color:'lim',marker:'x',size:8,w:3,label:t.hyd});
   charts.map.set({title:t.map,xlabel:t.ew,ylabel:t.ns,equal:true,series:ser,xname:'x'});
   charts.dist.set({title:t.dist,xlabel:t.utc,ylabel:t.dm,xtime:true,xname:'UTC',series:[
@@ -1582,7 +1591,7 @@ function renderSummary(){
   if(!done.length){el.innerHTML='<div class="empty">Aún no hay pasadas procesadas. Procesa al menos una para ver el resumen.</div>';return}
   if(!sumSel)sumSel=new Set(done.map(p=>p.id));done.forEach(p=>{if(!sumSel.has(p.id)&&!sumSel.has(-p.id))sumSel.add(p.id)});
   const sel=done.filter(p=>sumSel.has(p.id));
-  el.innerHTML=`<section class="blk"><h2>Resumen comparativo<span class="aside"><select class="limsel" id="r-lim" aria-label="Curva límite">${limOpts()}</select></span></h2><div class="note">Nivel de fuente en tercios de octava (media energética de hidrófonos). La curva límite elegida aquí es la misma de Ajustes y de cada pasada.</div>
+  el.innerHTML=`<section class="blk"><h2>Resumen comparativo<span class="aside"><select class="limsel" id="r-lim" aria-label="Curva límite">${limOpts()}</select><button class="btn pri sm" id="r-rep" title="Informe Word con el formato de Bureau Veritas">Informe Word…</button></span></h2><div class="note">Nivel de fuente en tercios de octava (media energética de hidrófonos). La curva límite elegida aquí es la misma de Ajustes y de cada pasada.</div>
     <div class="sum-sel">${done.map((p,i)=>`<label><input type="checkbox" data-sp="${p.id}" ${sumSel.has(p.id)?'checked':''}>${esc(p.name)} <span class="note">${fmt(vKn(p),1)} kn ${p.side}</span>${stale(p)?' <span class="dot st">desfasada</span>':''}</label>`).join('')}</div>
     <div class="cbox"><div class="ctool"><span class="t">Todas las pasadas</span><label class="note" style="display:flex;gap:5px;align-items:center;margin-left:auto;margin-right:8px"><input type="checkbox" id="s-grp" ${S.sumGroup!==false?'checked':''}>Color por velocidad</label><label class="note" style="display:flex;gap:5px;align-items:center;margin-right:8px"><input type="checkbox" id="s-bg" ${S.sumBg!==false?'checked':''}>Mostrar fondo</label><button class="btn sm" id="s-copyimg">Copiar imagen</button></div><div class="chart tall" id="c-sum"></div></div>
   </section>
@@ -1598,6 +1607,7 @@ function renderSummary(){
   $('#s-grp').onchange=e=>{S.sumGroup=e.target.checked;saveS();renderSummary()};
   $('#s-bg').onchange=e=>{S.sumBg=e.target.checked;saveS();renderSummary()};
   $('#r-lim').onchange=e=>setLim(e.target.value);
+  $('#r-rep').onclick=openReport;
   $('#s-copy1').onclick=()=>copyText(sel.map(p=>{const L=levels(p);return[p.name,fmt(vKn(p),1),p.side,fmt(p.dcpa,1),L.r.map(x=>x.toFixed(1)).join('/'),fmt(p.res.tcpa,1),fmt(dwlLen(p),0),fmt(L.tot,1),L.worst?L.worst.m.toFixed(1):'',L.worst?nomOf(L.worst.fc):''].join('\t').replace(/\./g,',')}).join('\n').replace(/^/,'Pasada\tv_kn\tCostado\tdCPA_m\tr_m\ttCPA_s\tDWL_m\tSL_total_dB\tMargen_min_dB\tf_Hz\n'),'Tabla de pasadas');
   $('#s-copy2').onclick=()=>copyText(sumTable(sel,true),'Tabla de espectros');
   const t=T();sumChart=mkChart('c-sum',{});
@@ -2120,7 +2130,289 @@ async function loadExample(){
    ===================================================================== */
 const proj={handle:null,name:null,savedSig:null};
 const PFIELDS=['id','name','speed','side','ship','hyd','hydMode','hydLat','hydLon','dcpa','dcpaSrc','fileName','meta','chans','trim','bg0','bg1','bgFile','bgWhole','bgf0','bgf1','cpaMode','tcpa','syncMode','t0Manual','syncAdj','rcorr','view','synth','resKey'];
-function projSig(){try{return JSON.stringify([S,pool.map(g=>g.id),bgPool.map(b=>b.id),passes.map(p=>[PFIELDS.map(k=>k==='meta'?!!p.meta:p[k]),!!p.res])])}catch(e){return String(Math.random())}}
+/* =====================================================================
+   Informe Word (.docx) — formato tipo BV, generado sin conexión
+   ===================================================================== */
+let REPIMG={profile:[],site:[],deploy:[],cert:[]};
+const REP_IMG_SLOTS=[['profile','Perfil del buque / disposición de maquinaria (fig. 3.1)'],['site','Zona de medida (fig. 4.1)'],['deploy','Fondeo de hidrófonos / boya (fig. 4.2)'],['cert','Certificados de calibración (cap. 7)']];
+const REP_F=[
+ ['Portada',[
+  ['addressee','Destinatario','BUREAU VERITAS'],['repDate','Fecha del informe','',''],['title','Título','UNDERWATER RADIATED NOISE MEASUREMENT'],
+  ['project','Proyecto','PROJECT '],['ship','Nombre del buque',''],['yard','Astillero',''],['by','Realizado por',''],['appr','Aprobado por',''],
+  ['rev','Revisión','0'],['revDesc','Descripción de la revisión','First Issue'],['sentTo','Enviado a','']]],
+ ['Datos de la prueba (tabla 1)',[
+  ['place','Lugar de la prueba',''],['org','Organización responsable',''],['person','Persona que realiza la prueba',''],['phone','Teléfono',''],['email','e-mail',''],
+  ['regNo','Register number',''],['imo','IMO number',''],['shipType','Tipo de buque','RESEARCH VESSEL'],['yardNo','Yard number',''],['built','Date built',''],['builtPlace','Place built','']]],
+ ['Casco y propulsión (tablas 2–5)',[
+  ['lpp','Eslora entre perpendiculares (m)',''],['breadth','Manga de trazado (m)',''],['draught','Calado de diseño (m)',''],
+  ['meType','Motor principal: tipo','E-MOTOR'],['meN','Motor principal: número','1'],['mePow','Motor principal: potencia (kW)',''],['meRpm','Motor principal: rpm',''],['meCyl','Motor principal: cilindros','-'],['meMount','Motor principal: montaje','RESILIENT'],
+  ['aeType','Auxiliares: tipo',''],['aeN','Auxiliares: número',''],['aePow','Auxiliares: potencia (kW)',''],['aeRpm','Auxiliares: rpm',''],['aeCyl','Auxiliares: cilindros',''],['aeMount','Auxiliares: montaje',''],
+  ['prType','Hélice: tipo','FPP'],['prBlades','Hélice: nº de palas',''],['prN','Hélice: número','1'],['prPitch','Hélice: paso nominal',''],['prRpm','Hélice: rpm',''],['prDiam','Hélice: diámetro',''],['prOther','Hélice: otros','']]],
+ ['Condiciones de la prueba (tabla 7)',[
+  ['sea','Estado de la mar','BEAUFORT 1'],['wind','Viento (velocidad / dirección)',''],['depth','Profundidad del agua (m)',''],
+  ['hType','Tipo de hidrófono','Preamplified, omnidirectional hydrophone'],['hSens','Sensibilidad del hidrófono','-163 dB re 1V / µPa'],
+  ['gpsSys','Sistema de medida de distancia','Digital Yacht – GPS160USB'],['cleaning','Última limpieza de casco y hélice',''],['echo','Ecosonda apagada (Yes/No)','Yes'],['problems','Problemas conocidos','No']]],
+ ['Textos',[
+  ['bg','1. Antecedentes','The {ship} is a vessel built by {yard} ({project}).\nIn accordance with the vessel’s technical specifications, underwater radiated noise (URN) measurements were performed to verify compliance with the {limit} requirements.\nThis report presents the results of the URN measurements conducted on {testdate}.','ta'],
+  ['vessel','3. Descripción del buque','','ta'],
+  ['methNotes','4.1 Notas adicionales al procedimiento (se añaden al texto automático)','','ta'],
+  ['equip','4.4 Equipos','1. Hydrophones: CO.L.MAR. – GP1280\nA professional, preamplified omnidirectional hydrophone designed for ambient noise measurements, acoustic signature recording and marine mammal monitoring. Ultra-low self-noise, high sensitivity, working frequency band 5 Hz to 90 kHz, stainless steel/POM-C housing rated for depths up to 1,000 m.\n\n2. Data acquisition system: DEWESOFT – DEWE-43A\nCompact, high-performance USB data acquisition system with 8 universal analog inputs (24-bit sigma-delta ADCs), hardware-synchronised multi-channel logging with DewesoftX.\n\n3. Positioning: Digital Yacht – GPS160USB\nMulti-constellation GNSS receiver (GPS, GLONASS, Galileo, BeiDou) with SBAS/DGPS correction, sub-metre positioning, NMEA output via USB.','ta'],
+  ['aux','Tabla 8: auxiliares (una línea por equipo: equipo; local; estado 1/0; notas)','E-MOTOR; ENGINE ROOM; 1;\nGEN SET; GEN SET ROOM; 1; ','ta'],
+  ['other','Tabla 6: otras fuentes (una línea: tipo; local; información)','','ta'],
+  ['concl','6. Conclusiones (vacío = texto automático según los márgenes)','','ta']]]];
+function repGet(){S.rep=S.rep||{};const o={};for(const [,fs] of REP_F)for(const [k,,d] of fs)o[k]=S.rep[k]!=null?S.rep[k]:d;if(!o.repDate)o.repDate=new Date().toISOString().slice(0,10);if(o.bvFmt==null)o.bvFmt=S.rep.bvFmt!==false;o.annex=S.rep.annex!==false;return o}
+function repSel(){const done=passes.filter(p=>p.res&&levels(p));return sumSel?done.filter(p=>sumSel.has(p.id)):done}
+function openReport(){
+  const sel=repSel();const r=repGet();const b=$('#ovlbox');
+  const stale=sel.filter(stale_);
+  b.innerHTML=`<div class="ctool"><span class="t">Informe Word (.docx)</span><button class="btn pri" id="rp-go">Generar Word</button><button class="btn sm" id="ov-x">Cerrar</button></div>
+  <div class="note">Se incluyen las <b>${sel.length}</b> pasadas marcadas en el Resumen${sel.length?': '+sel.map(p=>esc(p.name)).join(', '):''}. Los datos se guardan con el proyecto. Las gráficas usan el idioma de los rótulos de Ajustes (${S.lang==='es'?'español':'inglés'}); el texto del informe va en inglés.</div>
+  ${stale.length?`<div class="warn">${stale.length} pasada(s) desfasada(s): ${stale.map(p=>esc(p.name)).join(', ')}. Procésalas antes para que el informe refleje los ajustes actuales.</div>`:''}
+  <div class="rp-form">${REP_F.map(([g,fs])=>`<fieldset><legend>${esc(g)}</legend>${fs.map(([k,l,,t])=>t==='ta'?`<label class="ta">${esc(l)}<textarea data-r="${k}" rows="${k==='equip'?8:4}">${esc(r[k])}</textarea></label>`:`<label>${esc(l)}<input ${k==='repDate'?'type="date"':''} data-r="${k}" value="${esc(r[k])}"></label>`).join('')}</fieldset>`).join('')}
+  <fieldset><legend>Imágenes (opcionales)</legend>${REP_IMG_SLOTS.map(([k,l])=>`<div class="rp-img"><span>${esc(l)}</span><label class="btn sm">Añadir…<input type="file" accept="image/png,image/jpeg" multiple data-ri="${k}" hidden></label><div class="rp-th" id="rpth-${k}"></div></div>`).join('')}</fieldset>
+  <fieldset><legend>Contenido</legend><label class="ck"><input type="checkbox" data-rc="bvFmt" ${r.bvFmt?'checked':''}>Incluir formato de informe de Bureau Veritas (tablas 1–9)</label><label class="ck"><input type="checkbox" data-rc="annex" ${r.annex?'checked':''}>Incluir anexo con las tablas por tercios de octava</label></fieldset></div>`;
+  $('#ovl').hidden=false;$('#ov-x').onclick=()=>$('#ovl').hidden=true;
+  b.querySelectorAll('[data-r]').forEach(i=>i.addEventListener('change',()=>{S.rep=S.rep||{};S.rep[i.dataset.r]=i.value;saveS()}));
+  b.querySelectorAll('[data-rc]').forEach(i=>i.addEventListener('change',()=>{S.rep=S.rep||{};S.rep[i.dataset.rc]=i.checked;saveS()}));
+  const thumbs=k=>{const el=$('#rpth-'+k);el.innerHTML=REPIMG[k].map((m,j)=>`<span class="th"><img src="${m.data}" alt="${esc(m.name)}" title="${esc(m.name)}"><button class="btn sm" data-rx="${k}:${j}" title="Quitar">×</button></span>`).join('');
+    el.querySelectorAll('[data-rx]').forEach(x=>x.onclick=()=>{const [kk,jj]=x.dataset.rx.split(':');REPIMG[kk].splice(+jj,1);thumbs(kk)})};
+  REP_IMG_SLOTS.forEach(([k])=>thumbs(k));
+  b.querySelectorAll('[data-ri]').forEach(i=>i.onchange=async()=>{const k=i.dataset.ri;for(const f of i.files){try{REPIMG[k].push(await loadRepImg(f))}catch(e){toast('No se pudo leer '+f.name)}}i.value='';thumbs(k)});
+  $('#rp-go').onclick=async()=>{const bt=$('#rp-go');bt.disabled=true;bt.textContent='Generando…';try{await buildReport()}catch(e){console.error(e);toast('Error al generar el informe: '+e.message,6000)}bt.disabled=false;bt.textContent='Generar Word'};
+}
+const stale_=p=>stale(p);
+function loadRepImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>{const M=1800,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));const w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,w,h);c.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
+  const png=f.type==='image/png'&&w*h<1.2e6;res({name:f.name,data:cv.toDataURL(png?'image/png':'image/jpeg',0.88),w,h})};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
+
+/* ---- figuras para el informe: letra grande a tamaño de página ---- */
+function figCanvas(d,W,H,k){const ch=Object.create(Chart.prototype);Object.assign(ch,{d,view:null,yview:null,opt:{},hov:null,drag:null,pan:null});
+  const sc=3,cv=document.createElement('canvas');cv.width=W*sc;cv.height=H*sc;const c=cv.getContext('2d');c.scale(sc,sc);const o=FSC;FSC=k;try{ch.render(c,W,H,EXPORT_PAL,false)}finally{FSC=o}return cv}
+const cvBytes=cv=>new Promise(r=>cv.toBlob(b=>b.arrayBuffer().then(a=>r(new Uint8Array(a))),'image/png'));
+const dataBytes=u=>{const s=atob(u.split(',')[1]);const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a};
+
+/* ---- agrupación por velocidad (media energética de ambos costados) ---- */
+function speedGroups(sel){const gk=p=>{const v=vKn(p);return fin(v)?Math.round(v*2)/2:-1};const m=new Map();for(const p of sel){const k=gk(p);if(!m.has(k))m.set(k,[]);m.get(k).push(p)}
+  return [...m.entries()].sort((a,b)=>a[0]-b[0]).map(([v,ps])=>{const Ls=ps.map(levels);const fcs=BANDS.filter(b=>b.fc>=S.fmin*0.89&&b.fc<=S.fmax*1.12);
+    const rows=fcs.map(b=>{const vals=Ls.map(L=>{const r=L.rows.find(x=>x.fc===b.fc);return r?r.sa:NaN});return{fc:b.fc,sa:eavg(vals),lim:limVal(b.fc)}}).filter(r=>fin(r.sa));
+    const tot=rows.length?10*log10(rows.reduce((s,r)=>s+10**(r.sa/10),0)):NaN;let worst=null;for(const r of rows){const mm=r.lim-r.sa;if(!fin(mm))continue;if(!worst||mm<worst.m)worst={m:mm,fc:r.fc}}
+    const sides=[...new Set(ps.map(p=>p.side))];return{v,ps,rows,tot,worst,label:`${fmt(v,1)} kn (${sides.join(' + ')})`}})}
+
+/* ---- docx: zip sin compresión + XML ---- */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zipStore(files,type){const enc=new TextEncoder();const parts=[],cd=[];let off=0;
+  for(const f of files){const nm=enc.encode(f.name),d=typeof f.data==='string'?enc.encode(f.data):f.data,crc=crc32(d);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+    parts.push(new Uint8Array(h.buffer),nm,d);
+    const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cd.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+d.length;}
+  const cdLen=cd.reduce((a,b)=>a+b.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdLen,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type})}
+const xe=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function wR(text,o={}){const pr=(o.b?'<w:b/>':'')+(o.i?'<w:i/>':'')+(o.caps?'<w:caps/>':'')+(o.sz?`<w:sz w:val="${Math.round(o.sz*2)}"/><w:szCs w:val="${Math.round(o.sz*2)}"/>`:'')+(o.color?`<w:color w:val="${o.color}"/>`:'')+(o.va?`<w:vertAlign w:val="${o.va}"/>`:'');
+  return String(text??'').split('\n').map((t,i)=>`${i?'<w:r><w:br/></w:r>':''}<w:r>${pr?`<w:rPr>${pr}</w:rPr>`:''}<w:t xml:space="preserve">${xe(t)}</w:t></w:r>`).join('')}
+function wP(c,o={}){const ppr=(o.style?`<w:pStyle w:val="${o.style}"/>`:'')+(o.keep?'<w:keepNext/>':'')+(o.pb?'<w:pageBreakBefore/>':'')+(o.after!=null||o.before!=null?`<w:spacing w:before="${o.before||0}" w:after="${o.after??120}"/>`:'')+(o.ind?`<w:ind w:left="${o.ind}"/>`:'')+(o.align?`<w:jc w:val="${o.align}"/>`:'');
+  return `<w:p>${ppr?`<w:pPr>${ppr}</w:pPr>`:''}${o.raw?c:wR(c,o)}</w:p>`}
+const wPs=(txt,o)=>String(txt||'').split(/\n\s*\n|\n/).filter(t=>t.trim()).map(t=>wP(t,{align:'both',...o})).join('');
+function wCell(c,w,o={}){const cc=typeof c==='object'&&c!==null&&!Array.isArray(c)?c:{t:c};const sh=cc.shade||o.shade;
+  return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${cc.span?`<w:gridSpan w:val="${cc.span}"/>`:''}${sh?`<w:shd w:val="clear" w:color="auto" w:fill="${sh}"/>`:''}<w:vAlign w:val="center"/></w:tcPr>${cc.raw?cc.raw:`<w:p><w:pPr><w:spacing w:before="30" w:after="30"/><w:jc w:val="${cc.align||o.align||'left'}"/></w:pPr>${wR(cc.t,{sz:o.sz||9,b:cc.b||o.b,color:cc.color})}</w:p>`}</w:tc>`}
+function wTable(rows,w,o={}){const head=o.head??1,bd=o.borders===false?'none':'single';const B=['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="${bd}" w:sz="4" w:space="0" w:color="8496B0"/>`).join('');
+  return `<w:tbl><w:tblPr><w:tblW w:w="${w.reduce((a,b)=>a+b,0)}" w:type="dxa"/>${o.center!==false?'<w:jc w:val="center"/>':''}<w:tblBorders>${B}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${w.map(x=>`<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>
+  ${rows.map((r,i)=>{let ci=0;return`<w:tr>${i<head?'<w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>':'<w:trPr><w:cantSplit/></w:trPr>'}${r.map(c=>{const span=(c&&c.span)||1;const cw=w.slice(ci,ci+span).reduce((a,b)=>a+b,0);ci+=span;return wCell(c,cw,{...o,b:i<head&&o.headBold!==false?true:o.b,shade:i<head&&o.headShade!==false?'DCE6F0':(o.zebra&&i%2===0?'F4F7FA':null),align:i<head?'center':(o.align)})}).join('')}</w:tr>`}).join('')}</w:tbl>${wP('',{after:60})}`}
+
+function buildDocxFromParts(body,media,hdr,ftr){
+  const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"';
+  const sect=`<w:sectPr><w:headerReference w:type="default" r:id="rIdH"/><w:footerReference w:type="default" r:id="rIdF"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1300" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/><w:titlePg/></w:sectPr>`;
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${NS}><w:body>${body}${sect}</w:body></w:document>`;
+  const st=(id,name,ppr,rpr,o='')=>`<w:style w:type="paragraph" w:styleId="${id}"${o}><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr>${ppr}</w:pPr><w:rPr>${rpr}</w:rPr></w:style>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:lang w:val="en-GB"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
+  <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>
+  ${st('Heading1','heading 1','<w:keepNext/><w:keepLines/><w:spacing w:before="360" w:after="160"/><w:outlineLvl w:val="0"/><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="2" w:color="1F4E79"/></w:pBdr>','<w:b/><w:caps/><w:color w:val="1F4E79"/><w:sz w:val="26"/><w:szCs w:val="26"/>')}
+  ${st('Heading2','heading 2','<w:keepNext/><w:keepLines/><w:spacing w:before="240" w:after="120"/><w:outlineLvl w:val="1"/>','<w:b/><w:caps/><w:color w:val="1F4E79"/><w:sz w:val="22"/><w:szCs w:val="22"/>')}
+  ${st('Caption','caption','<w:spacing w:before="40" w:after="200"/><w:jc w:val="center"/>','<w:i/><w:color w:val="404040"/><w:sz w:val="18"/><w:szCs w:val="18"/>')}
+  ${st('TOC1','toc 1','<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9628"/></w:tabs><w:spacing w:before="80" w:after="40"/>','<w:b/>')}
+  ${st('TOC2','toc 2','<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9628"/></w:tabs><w:spacing w:after="20"/><w:ind w:left="400"/>','')}
+  </w:styles>`;
+  const settings=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:updateFields w:val="true"/><w:defaultTabStop w:val="709"/><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>`;
+  const header=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr ${NS}>${hdr}</w:hdr>`,footer=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ${NS}>${ftr}</w:ftr>`;
+  const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rIdT" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/><Relationship Id="rIdH" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/><Relationship Id="rIdF" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>${media.map(m=>`<Relationship Id="${m.rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${m.file}"/>`).join('')}</Relationships>`;
+  const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`;
+  const root=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`;
+  const now=new Date().toISOString().replace(/\.\d+Z$/,'Z');
+  const core=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>Underwater radiated noise measurement</dc:title><dc:creator>Procesador URN ${APP_VERSION}</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${now}</dcterms:created></cp:coreProperties>`;
+  return zipStore([{name:'[Content_Types].xml',data:ct},{name:'_rels/.rels',data:root},{name:'docProps/core.xml',data:core},{name:'word/document.xml',data:doc},{name:'word/styles.xml',data:styles},{name:'word/settings.xml',data:settings},{name:'word/header1.xml',data:header},{name:'word/footer1.xml',data:footer},{name:'word/_rels/document.xml.rels',data:rels},...media.map(m=>({name:'word/media/'+m.file,data:m.bytes}))],'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}
+
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const ordSfx=d=>d%10===1&&d!==11?'st':d%10===2&&d!==12?'nd':d%10===3&&d!==13?'rd':'th';
+function enDate(y,mo,d){return `${MONTHS[mo-1]} ${d}${ordSfx(d)}, ${y}`}
+function enDateIso(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?enDate(+m[1],+m[2],+m[3]):(s||'')}
+const ddm=(v,pos,neg,w)=>{const a=Math.abs(v),d=Math.floor(a),m=(a-d)*60;return `${String(d).padStart(w,'0')}°${m.toFixed(3).padStart(6,'0')}' ${v>=0?pos:neg}`};
+const sideEn=s=>s==='PS'?'PORTSIDE':s==='STB'?'STARBOARD':String(s||'');
+const sideSh=s=>s==='PS'?'PORT':s==='STB'?'STB':String(s||'');
+
+async function buildReport(){
+  const sel=repSel();if(!sel.length){toast('No hay pasadas procesadas marcadas en el Resumen.');return}
+  const r=repGet(),LL=LIM(),limName=LL?(LL.en||LL.sh):'—';
+  const media=[];let nid=1;
+  const addImg=async(bytes,ext,wcm,hcm,name)=>{const rid='rIdM'+media.length,file=`img${media.length+1}.${ext}`;media.push({rid,file,bytes});const id=nid++,cx=Math.round(wcm*360000),cy=Math.round(hcm*360000);
+    return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="${xe(name)}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${id}" name="${xe(name)}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`};
+  // figura del programa: ancho lógico W (px) → ancho en el documento wcm; k = escala de letra
+  const fig=async(d,W,H,k,wcm,name)=>{const cv=figCanvas(d,W,H,k);return addImg(await cvBytes(cv),'png',wcm,wcm*H/W,name)};
+  const userImg=async(m,maxW,maxH,name)=>{let w=maxW,h=maxW*m.h/m.w;if(h>maxH){h=maxH;w=maxH*m.w/m.h}return addImg(dataBytes(m.data),m.data.startsWith('data:image/png')?'png':'jpeg',w,h,name)};
+  let figN={};const cap=(ch,txt)=>{figN[ch]=(figN[ch]||0)+1;return wP(`Figure ${ch}.${figN[ch]}.- ${txt}`,{style:'Caption'})};
+  let tabN=0;const tcap=txt=>wP(`Table ${++tabN}: ${txt}`,{style:'Caption',keep:true});
+  const FW=16.5;// cm de ancho útil para figuras
+  // fecha y datos generales
+  const firstShip=sel.map(p=>poolGet(p.ship)).find(g=>g&&g.date);const tdate=firstShip?enDate(firstShip.date.y,firstShip.date.mo,firstShip.date.d):'';
+  const fill=t=>String(t||'').replace(/\{ship\}/g,r.ship||'vessel').replace(/\{yard\}/g,r.yard||'the shipyard').replace(/\{project\}/g,r.project||'').replace(/\{limit\}/g,limName).replace(/\{testdate\}/g,tdate||'the test date').replace(/ \(\)/g,'');
+  const hydDepths=[...new Set(sel.flatMap(p=>p.res.keys.map(k=>+((p.chans[k]||{}).depth)||0)))].sort((a,b)=>a-b);
+  const fsv=[...new Set(sel.map(p=>p.res.fs))];const dfv=sel[0].res.df;
+  const hydMean=(()=>{for(const p of sel){const h=poolGet(p.hyd);if(h&&h.fixes.length){let a=0,b=0;for(const f of h.fixes){a+=f.lat;b+=f.lon}return{lat:a/h.fixes.length,lon:b/h.fixes.length}}}return null})();
+  const modes=new Set(sel.map(p=>p.gps&&!p.gps.err?p.gps.mode:'none')),rc=new Set(sel.map(p=>!!p.res.rcorr));
+  const groups=speedGroups(sel);
+  const B=[];const H1=t=>B.push(wP(t,{style:'Heading1'})),H2=t=>B.push(wP(t,{style:'Heading2'}));
+  const heads=[];const h1=(t,pb)=>{heads.push([1,t]);B.push(wP(t,{style:'Heading1',pb}))},h2=t=>{heads.push([2,t]);H2(t)};
+  // ---------- portada ----------
+  const cover=[];
+  cover.push(wTable([[{t:'ADDRESSEE: '+(r.addressee||''),b:true},{t:'DATE: '+(r.repDate?(()=>{const m=/^(\d{4})-(\d{2})/.exec(r.repDate);return m?MONTHS[+m[2]-1].slice(0,3).toUpperCase()+' '+m[1]:r.repDate})():''),b:true,align:'right'}]],[4819,4819],{head:0,sz:10,borders:false}));
+  cover.push(wP('',{after:1400}));
+  cover.push(wP(r.title||'UNDERWATER RADIATED NOISE MEASUREMENT',{align:'center',b:true,sz:24,color:'1F4E79',after:240}));
+  if(r.project||r.ship)cover.push(wP([r.project,r.ship].filter(Boolean).join(' '),{align:'center',b:true,sz:18,after:240}));
+  if(r.yard)cover.push(wP(r.yard,{align:'center',b:true,sz:14,color:'404040',after:200}));
+  cover.push(wP('',{after:2600}));
+  const rd=enDateIso(r.repDate);
+  cover.push(wTable([[{t:'Carried out by:',b:true},r.by||'',rd],[{t:'Approved by:',b:true},r.appr||'',rd]],[2600,4038,3000],{head:0,sz:10}));
+  B.push(...cover);
+  // ---------- índice ----------
+  const tocAt=B.length;B.push('');// se rellena al final
+  // ---------- 0. distribución ----------
+  h1('0. Distribution & revisions.-',true);
+  B.push(wTable([['REVISION','DATE','DESCRIPTION','SENT TO'],[r.rev||'0',rd,r.revDesc||'',r.sentTo||'']],[1400,2600,3638,2000],{sz:9.5,align:'center'}));
+  // ---------- 1. antecedentes ----------
+  h1('1. Background.-');B.push(wPs(fill(r.bg)));
+  // ---------- 2. objeto ----------
+  h1('2. Aim & scope.-');B.push(wPs('The purpose of this document is to detail the URN measurements carried out and the results obtained.\nThe scope of this document is the following:'));
+  for(const t of ['Methodology.','Measurement conditions.','Requirements.','Results and analysis.','Conclusions.'])B.push(wP('•  '+t,{ind:500,after:40}));
+  // ---------- 3. buque ----------
+  h1('3. Main particulars of the vessel.-');
+  if(r.vessel)B.push(wPs(fill(r.vessel)));
+  const part=[['Length between perpendiculars',r.lpp&&r.lpp+' m'],['Breadth moulded',r.breadth&&r.breadth+' m'],['Design draught',r.draught&&r.draught+' m'],
+    ['Main engine',[r.meType,r.mePow&&r.mePow+' kW',r.meRpm&&r.meRpm+' rpm',r.meMount&&r.meMount.toLowerCase()+' mounting'].filter(Boolean).join(' · ')],
+    ['Auxiliary engines',[r.aeN&&r.aeN+' ×',r.aeType,r.aePow&&r.aePow+' kW',r.aeRpm&&r.aeRpm+' rpm',r.aeMount&&r.aeMount.toLowerCase()+' mounting'].filter(Boolean).join(' ')],
+    ['Propeller',[r.prType,r.prBlades&&r.prBlades+' blades',r.prRpm&&r.prRpm+' rpm',r.prDiam&&'Ø '+r.prDiam].filter(Boolean).join(' · ')]].filter(x=>x[1]);
+  if(part.length)B.push(wTable(part.map(([a,b])=>[{t:a,b:true},b]),[3800,5838],{head:0,sz:10}));
+  for(const m of REPIMG.profile){B.push(wP(await userImg(m,FW,11,'Profile'),{raw:true,align:'center',keep:true,after:40}))}
+  if(REPIMG.profile.length)B.push(cap(3,'General profile of the vessel and machinery arrangement.-'));
+  // ---------- 4. metodología ----------
+  h1('4. Methodology.-');h2('4.1. Procedure.-');
+  const nH=hydDepths.length;
+  const meth=[];
+  meth.push(`The underwater radiated noise (URN) was measured with ${nH===1?'one hydrophone':nH+' hydrophones'} deployed at ${hydDepths.map(z=>fmt(z,0)).join(' m and ')} m depth${r.depth?`, in an area with a water depth of approximately ${r.depth} m`:''}, with low ambient noise and sufficient depth to ensure near-spherical sound propagation${r.sea?`. Sea state during the measurements: ${r.sea}`:''}.`);
+  meth.push(`The relative position between the vessel and the hydrophones was monitored continuously with two GNSS receivers, one on board the vessel and one on the hydrophone buoy (NMEA, 1 s). ${modes.has('sync')?'The horizontal distance was computed every second between the vessel and the simultaneous position of the buoy, so that the buoy drift is taken into account.':'The horizontal distance was computed between the vessel and the mean position of the hydrophone.'} The Closest Point of Approach (CPA) was obtained as the minimum horizontal distance, and the acoustic recordings were synchronised with the GPS time.`);
+  const dw=S.dwlMode==='deg'?`an angular window of ±${S.dwlAng}° from the CPA (data window length DWL = 2·d_CPA·tan ${S.dwlAng}°)`:`a data window length (DWL) of ${fmt(S.dwl,0)} m centred on the CPA`;
+  meth.push(`Sound recordings were made while the vessel maintained a straight course and constant speed. The noise data were averaged over ${dw}. Spectra were computed with Welch's method (Hann window, 50 % overlap, frequency resolution ≈ ${fmtDf(dfv)} Hz) and integrated into one-third octave bands with base-10 centre frequencies according to IEC 61260.`);
+  const nTxt=S.Nmode==='model'&&S.Nmodel?`N was obtained from a propagation model of the test site (${S.Nmodel.desc})`:(S.N1===S.N2?`N = ${S.N1}`:`N varies linearly from ${S.N1} below ${fmtLog(S.f1)} Hz to ${S.N2} above ${fmtLog(S.f2)} Hz`);
+  meth.push(`The measured levels were normalised to a reference distance of 1 m from the acoustic centre of the vessel by SL = SPL + N·log10(r), with ${nTxt}. The slant distance r = √(d_CPA² + (z_h − z_s)²) combines the horizontal distance and the depth difference between each hydrophone (z_h) and the acoustic source (z_s = ${fmt(S.zs,1)} m). ${rc.size===1?(rc.has(true)?'The correction was applied to each averaging segment with the instantaneous distance r(t) within the data window.':'The distance at CPA was assumed for the complete data segment.'):'The distance correction used either the distance at CPA or the instantaneous distance r(t), as indicated for each run.'} The levels of the hydrophones were averaged on an energy basis.`);
+  meth.push('The noise was measured on both sides of the vessel (port and starboard) and the resulting levels were averaged on an energy basis to obtain the noise level at each tested speed. The ambient background noise was measured in the absence of the test vessel to assess the validity of the data in each frequency band.');
+  B.push(wPs(meth.join('\n')));if(r.methNotes)B.push(wPs(fill(r.methNotes)));
+  for(const m of REPIMG.site)B.push(wP(await userImg(m,FW,10,'Site'),{raw:true,align:'center',keep:true,after:40}));
+  if(REPIMG.site.length)B.push(cap(4,'Place where the hydrophones were deployed.-'));
+  if(REPIMG.deploy.length){const n=REPIMG.deploy.length,cw=Math.min(FW/n-0.3,FW);const cells=[];for(const m of REPIMG.deploy)cells.push({raw:wP(await userImg(m,cw,8,'Deployment'),{raw:true,align:'center',after:0})});
+    B.push(wTable([cells],cells.map(()=>Math.floor(9638/n)),{head:0,borders:false}));B.push(cap(4,'Deployment.-'));}
+  h2('4.2. Assessment.-');
+  B.push(wPs(`The final results are expressed as source levels in dB re 1 µPa at 1 m in one-third octave bands from ${fmtLog(S.fmin)} Hz to ${fmtLog(S.fmax)} Hz. ${LL?`They are compared with the limit curve ${limName}.`:''}`));
+  if(LL){const ls=limSeries(2.6);B.push(wP(await fig({title:(S.lang==='es'?'CURVA LÍMITE – ':'LIMIT CURVE – ')+(LL.sh||''),xlabel:T().freq,ylabel:T().db,xlog:true,xname:'f (Hz)',xlim:[S.fmin,S.fmax],ylim:[Math.floor((Math.min(...ls[0].y)-10)/10)*10,yTop(S.symax)],series:ls},700,380,1.2,FW,'Limit'),{raw:true,align:'center',keep:true,after:40}));B.push(cap(4,limName+'.-'))}
+  h2('4.3. Measurement conditions.-');
+  B.push(wP('The measurement of radiated noise to water has been carried out under the following conditions:'));
+  B.push(tcap('Measurement conditions.-'));
+  B.push(wTable([['Nº','TRIAL','SPEED [kn]','SIDE','d_CPA [m]'],...sel.map((p,i)=>[String(i+1),{t:`Trial at ${fmt(vKn(p),1)} knots – ${sideSh(p.side)}`,align:'left'},fmt(vKn(p),1),sideEn(p.side),fmt(p.dcpa,1)])],[700,4338,1500,1600,1500],{sz:9.5,align:'center'}));
+  h2('4.4. Equipment used.-');B.push(wP('The following hardware was used for acoustic monitoring, data acquisition and positioning:'));B.push(wPs(fill(r.equip)));
+  // ---------- formato BV ----------
+  if(r.bvFmt){h2('4.5. Bureau Veritas reporting format.-');const W2=[2400,2419,2400,2419],c=(l,v)=>({raw:`<w:p><w:pPr><w:spacing w:before="20" w:after="20"/></w:pPr>${wR(l,{sz:8.5,color:'404040'})}</w:p><w:p><w:pPr><w:spacing w:after="20"/></w:pPr>${wR(v||'',{sz:9.5,b:true})}</w:p>`});
+    B.push(tcap('General information'));
+    B.push(wTable([[c('Place of test:',r.place),c('',''),c('Date:',tdate),c('','')],[{...c('Name of the organization responsible for the test:',r.org),span:4}],[{...c('Name of the person performing the test:',r.person),span:2},c('Telephone:',r.phone),c('e-mail:',r.email)],[{...c('Ship name:',r.ship),span:2},c('Register number:',r.regNo),c('IMO number:',r.imo)],[c('Ship type:',r.shipType),c('Shipyard:',r.yard),c('Yard number:',r.yardNo),c('Date built / place built:',[r.built,r.builtPlace].filter(Boolean).join(' – '))]],W2,{head:0}));
+    B.push(tcap('Characteristics of the hull'));B.push(wTable([[c('Length between perpendiculars, m:',r.lpp),c('Breadth moulded, m:',r.breadth),c('Design draught, m:',r.draught)]],[3212,3213,3213],{head:0}));
+    B.push(tcap('Characteristics of the main engine'));B.push(wTable([[c('Type:',r.meType),c('Number of cylinders:',r.meCyl)],[c('Number of engines:',r.meN),c('Power (kW):',r.mePow)],[c('Speed (rpm):',r.meRpm),c('Type of mounting:',r.meMount)]],[4819,4819],{head:0}));
+    B.push(tcap('Characteristics of the auxiliary engines'));B.push(wTable([[c('Type:',r.aeType),c('Number of cylinders:',r.aeCyl)],[c('Number of auxiliary engines:',r.aeN),c('Power (kW):',r.aePow)],[c('Speed (rpm):',r.aeRpm),c('Type of mounting:',r.aeMount)]],[4819,4819],{head:0}));
+    B.push(tcap('Characteristics of the propulsion'));B.push(wTable([[c('Type:',r.prType),c('Number of blades:',r.prBlades)],[c('Number of propellers:',r.prN),c('Nominal pitch:',r.prPitch)],[c('Speed (rpm):',r.prRpm),c('Diameter:',r.prDiam)],[{...c('Others:',r.prOther),span:2}]],[4819,4819],{head:0}));
+    const lines=t=>String(t||'').split('\n').map(l=>l.split(';').map(x=>x.trim())).filter(a=>a.some(Boolean));
+    B.push(tcap('Characteristics of other sources'));B.push(wTable([['Type of source','Location','Further information (rpm, etc.)'],...(lines(r.other).length?lines(r.other).map(a=>[a[0]||'',a[1]||'',a[2]||'']):[['','',''],['','','']])],[3000,3000,3638],{sz:9}));
+    const fsTxt=fsv.map(f=>f>=1000?fmt(f/1000,f%1000?1:0)+' kHz':f+' Hz').join(', ');
+    const st0=sel.map(p=>p.res.sync&&fin(p.res.sync.t0)?p.res.sync.t0:(poolGet(p.ship)?poolGet(p.ship).t0:NaN)).filter(fin);
+    B.push(tcap('Trial conditions'));
+    B.push(wTable([[{t:'Date and start time of measurements',b:true},`${tdate}${st0.length?', '+hmsStr(Math.min(...st0))+' UTC':''}`],[{t:'Location (GPS coordinates of the hydrophone buoy)',b:true},hydMean?ddm(hydMean.lat,'N','S',2)+', '+ddm(hydMean.lon,'E','W',3):''],[{t:'Sea state',b:true},r.sea],[{t:'Wind velocity / direction',b:true},r.wind],[{t:'Water depth',b:true},r.depth?r.depth+' m':''],
+      [{t:'Acoustic measurement system',b:true},`Hydrophone type: ${r.hType}\nHydrophone depth: ${hydDepths.map(z=>fmt(z,0)+' m').join(', ')}\nSampling frequency: ${fsTxt}\nHydrophone sensitivity: ${r.hSens}`],
+      [{t:'Distance measurement system',b:true},r.gpsSys],[{t:'Propagation / distance correction',b:true},S.Nmode==='model'&&S.Nmodel?'Propagation model: '+S.Nmodel.desc:(S.N1===S.N2?`${S.N1}·log10(r), no propagation model`:`N·log10(r), N = ${S.N1}→${S.N2}`)],
+      [{t:'Last hull and propellers cleaning',b:true},r.cleaning],[{t:'Echo sounder off (Yes/No)',b:true},r.echo],[{t:'Known problems or concerns that may affect underwater sound levels',b:true},r.problems]],[4300,5338],{head:0,sz:9.5}));
+    B.push(tcap('Auxiliaries configuration'));B.push(wTable([['Equipment','Location','State (1 = ON, 0 = STOPPED)','Notes'],...(lines(r.aux).length?lines(r.aux).map(a=>[a[0]||'',a[1]||'',{t:a[2]||'',align:'center'},a[3]||'']):[['','','','']])],[2600,2600,2000,2438],{sz:9}));
+    B.push(tcap('Propulsion configuration'));
+    B.push(wTable([['Run Nº','Time beginning / end (UTC)','Heading (°)','d_CPA (m)','GPS speed (kn)','Side','Notes'],...sel.map((p,i)=>{const R=p.res,sy=R.sync&&fin(R.sync.t0)?R.sync.t0:null,g=poolGet(p.ship);const a=sy!=null?sy:(g?g.t0:NaN),b=sy!=null?sy+R.dur:(g?g.t1:NaN);
+      return[String(i+1),fin(a)?hmsStr(a)+' – '+hmsStr(b):'',p.gps&&fin(p.gps.cog)?fmt(p.gps.cog,1):'',fmt(p.dcpa,1),p.gps&&fin(p.gps.sog)?fmt(p.gps.sog,1):fmt(vKn(p),1),sideSh(p.side),'']})],[800,2300,1200,1200,1300,1000,1838],{sz:9,align:'center'}));
+  }
+  // ---------- 5. resultados por prueba ----------
+  h1('5. Results obtained.-');
+  B.push(wPs(`For each run, the following figures are presented: the transit map with the data window used for averaging, the evolution of the distance between the vessel and the hydrophone buoy, the RMS trend of the acoustic signal with the data window, and the source level at 1 m in one-third octave bands together with the background noise and the limit curve.`));
+  const keepCur=curId,keepView=new Map(passes.map(p=>[p.id,p.view]));
+  try{
+    for(let i=0;i<sel.length;i++){const p=sel[i];p.view='avg';curId=p.id;charts.map=charts.dist=charts.trend=charts.spec=null;renderDetail();
+      const dm=charts.map&&charts.map.d,dd=charts.dist&&charts.dist.d,dt=charts.trend&&charts.trend.d,ds=charts.spec&&charts.spec.d;
+      heads.push([2,`5.${i+1}. Test Nº${i+1} – ${fmt(vKn(p),1)} knots ${sideEn(p.side)}.-`]);B.push(wP(heads[heads.length-1][1],{style:'Heading2',pb:true}));
+      const L=levels(p),R=p.res;
+      B.push(wTable([['d_CPA (m)','r (m)','DWL (m)','Window (UTC)','Welch averages','SL total (dB)',...(S.showLim?['Min. margin (dB)','@ f (Hz)']:[])],
+        [fmt(p.dcpa,1),L.r.map(x=>fmt(x,1)).join(' / '),fmt(dwlLen(p),0),R.sync&&fin(R.sync.t0)?hmsStr(R.sync.t0+R.tini_eff)+' – '+hmsStr(R.sync.t0+R.tfin_eff):`${fmt(R.tini_eff,1)}–${fmt(R.tfin_eff,1)} s`,String(R.nseg),{t:fmt(L.tot,1),b:true},...(S.showLim?[{t:L.worst?(L.worst.m>=0?'+':'')+fmt(L.worst.m,1):'—',b:true,color:L.worst&&L.worst.m<0?'C00000':'2E7D32'},L.worst?fmtLog(nomOf(L.worst.fc)):'—']:[])]],
+        S.showLim?[1100,1500,900,1900,1100,1100,1100,938]:[1400,1900,1200,2400,1400,1338],{sz:9,align:'center'}));
+      const half=8.1;const cells=[];
+      if(dm)cells.push({raw:wP(await fig(dm,470,390,1.45,half,'Map'),{raw:true,align:'center',after:0})});
+      if(dd)cells.push({raw:wP(await fig(dd,470,390,1.45,half,'Distance'),{raw:true,align:'center',after:0})});
+      if(cells.length)B.push(wTable([cells],cells.length===2?[4819,4819]:[9638],{head:0,borders:false}).replace(/<w:p><w:pPr><w:spacing w:before="0" w:after="60"\/><\/w:pPr><\/w:p>$/,''));
+      if(dt)B.push(wP(await fig(dt,700,235,1.2,FW,'Trend'),{raw:true,align:'center',keep:true,after:20}));
+      if(ds)B.push(wP(await fig(ds,700,345,1.2,FW,'Source level'),{raw:true,align:'center',keep:true,after:20}));
+      B.push(cap(5,`Test Nº${i+1} – ${fmt(vKn(p),1)} kn ${sideEn(p.side).toLowerCase()}: transit map with data window, distance ship – hydrophone, URN trend and source level at 1 m in one-third octave bands.`));
+    }
+  }finally{curId=keepCur;passes.forEach(p=>{if(keepView.has(p.id))p.view=keepView.get(p.id)});renderDetail()}
+  // ---------- 6. análisis ----------
+  h1('6. Analysis of the results and conclusions.-',true);
+  renderSummary();const dsum=sumChart&&sumChart.d;
+  if(dsum){B.push(wP('The following figure compares the source levels of all the runs:'));B.push(wP(await fig(dsum,700,500,1.2,FW,'Summary'),{raw:true,align:'center',keep:true,after:40}));B.push(cap(6,'Comparative summary – all runs.'))}
+  const ser=groups.map((g,i)=>({type:'line',x:g.rows.map(x=>x.fc),y:g.rows.map(x=>x.sa),color:i,w:2.4,marker:['o','s','^','d','v','O','S','D'][i%8],label:g.label}));ser.push(...limSeries(2.6));
+  B.push(wP(`The following figure presents the source levels obtained after averaging both sides at each ship speed${LL?`, compared with the requirements of ${limName}`:''}.`));
+  B.push(wP(await fig({title:S.lang==='es'?'NIVEL DE FUENTE POR VELOCIDAD (MEDIA DE COSTADOS)':'SOURCE LEVEL PER SPEED (AVERAGE OF BOTH SIDES)',xlabel:T().freq,ylabel:T().db,xlog:true,xname:'f (Hz)',xlim:[S.fmin,S.fmax],ylim:[S.symin,yTop(S.symax)],series:ser},700,500,1.2,FW,'Per speed'),{raw:true,align:'center',keep:true,after:40}));
+  B.push(cap(6,'Source level per speed, energy average of both sides.'));
+  B.push(tcap('Results per speed (energy average of both sides).-'));
+  B.push(wTable([['Speed (kn)','Runs','SL total (dB)',...(S.showLim?['Min. margin (dB)','@ f (Hz)','Assessment']:[])],...groups.map(g=>[fmt(g.v,1),g.ps.map(p=>'Nº'+(sel.indexOf(p)+1)+' '+sideSh(p.side)).join(', '),{t:fmt(g.tot,1),b:true},...(S.showLim?[{t:g.worst?(g.worst.m>=0?'+':'')+fmt(g.worst.m,1):'—',b:true,color:g.worst&&g.worst.m<0?'C00000':'2E7D32'},g.worst?fmtLog(nomOf(g.worst.fc)):'—',g.worst?(g.worst.m>=0?'Complies':'Exceeds'):'—']:[])])],
+    S.showLim?[1300,2838,1500,1500,1200,1300]:[2000,5138,2500],{sz:9.5,align:'center'}));
+  if(r.concl)B.push(wPs(fill(r.concl)));
+  else if(LL&&S.showLim){const bad=groups.filter(g=>g.worst&&g.worst.m<0);
+    if(!bad.length)B.push(wPs(`The results indicate that the vessel meets the requirements of ${limName} at all the tested speeds, with a minimum margin of ${fmt(Math.min(...groups.filter(g=>g.worst).map(g=>g.worst.m)),1)} dB.`));
+    else B.push(wPs(`The results indicate that the vessel meets the requirements of ${limName} at ${groups.length-bad.length} of the ${groups.length} tested speeds. The limit is exceeded at ${bad.map(g=>`${fmt(g.v,1)} kn (${fmt(-g.worst.m,1)} dB in the ${fmtLog(nomOf(g.worst.fc))} Hz band)`).join(', ')}.`));}
+  // ---------- 7. certificados ----------
+  h1('7. Calibration certificates.-',true);
+  if(REPIMG.cert.length){for(const m of REPIMG.cert){B.push(wP(await userImg(m,FW,22,'Certificate'),{raw:true,align:'center',keep:true,after:40}));B.push(cap(7,'Calibration certificate.-'))}}
+  else B.push(wP('[Insert the calibration certificates of the data acquisition system and hydrophones.]',{i:true,color:'808080'}));
+  // ---------- anexo ----------
+  if(r.annex){heads.push([1,'Annex A. One-third octave band levels.-']);B.push(wP(heads[heads.length-1][1],{style:'Heading1',pb:true}));
+    const fcs=BANDS.filter(b=>b.fc>=S.fmin*0.89&&b.fc<=S.fmax*1.12);const Ls=sel.map(levels);const val=(L,fc)=>{const x=L.rows.find(q=>q.fc===fc);return x?x.sa:NaN};
+    const chunk=(arr,n)=>{const o=[];for(let i=0;i<arr.length;i+=n)o.push(arr.slice(i,i+n));return o};
+    for(const part of chunk(sel.map((p,i)=>i),8)){const cols=part.length+(S.showLim?2:1),cw=Math.floor(9638/cols);
+      B.push(tcap('Source level per run, dB re 1 µPa at 1 m.-'));
+      B.push(wTable([['f (Hz)',...part.map(i=>`Nº${i+1}\n${fmt(vKn(sel[i]),1)} kn ${sideSh(sel[i].side)}`),...(S.showLim?['Limit']:[])],...fcs.filter(b=>part.some(i=>fin(val(Ls[i],b.fc)))).map(b=>[String(nomOf(b.fc)),...part.map(i=>{const v=val(Ls[i],b.fc),l=limVal(b.fc);return{t:fmt(v,1),color:S.showLim&&v>l?'C00000':null}}),...(S.showLim?[fmt(limVal(b.fc),1)]:[])])],Array(cols).fill(cw),{sz:8,align:'center',zebra:true}));}
+    const cols=groups.length+(S.showLim?2:1),cw=Math.floor(9638/cols);
+    B.push(tcap('Source level per speed (energy average of both sides), dB re 1 µPa at 1 m.-'));
+    B.push(wTable([['f (Hz)',...groups.map(g=>g.label),...(S.showLim?['Limit']:[])],...fcs.filter(b=>groups.some(g=>g.rows.some(q=>q.fc===b.fc))).map(b=>[String(nomOf(b.fc)),...groups.map(g=>{const x=g.rows.find(q=>q.fc===b.fc),l=limVal(b.fc);return{t:x?fmt(x.sa,1):'',color:S.showLim&&x&&x.sa>l?'C00000':null}}),...(S.showLim?[fmt(limVal(b.fc),1)]:[])])],Array(cols).fill(cw),{sz:8,align:'center',zebra:true}));}
+  // ---------- índice (TOC con resultado precalculado) ----------
+  const tocRes=heads.map(([l,t])=>wP(t,{style:'TOC'+l,after:l===1?40:20})).join('');
+  B[tocAt]=wP('INDEX',{b:true,sz:13,color:'1F4E79',pb:true,after:200})+`<w:p><w:pPr><w:pStyle w:val="TOC1"/></w:pPr><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-2" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r></w:p>${tocRes}<w:p><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>`;
+  const hdr=wTable([[{t:(r.title||'UNDERWATER RADIATED NOISE MEASUREMENT')+(r.ship?' – '+r.ship:''),color:'1F4E79'},{t:[r.project,'Rev. '+(r.rev||'0')].filter(Boolean).join(' · '),align:'right',color:'404040'}]],[6400,3238],{head:0,borders:false,sz:8.5});
+  const fld=n=>`<w:r><w:rPr><w:sz w:val="17"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:rPr><w:sz w:val="17"/></w:rPr><w:instrText xml:space="preserve"> ${n} </w:instrText></w:r><w:r><w:rPr><w:sz w:val="17"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr><w:sz w:val="17"/></w:rPr><w:t>1</w:t></w:r><w:r><w:rPr><w:sz w:val="17"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>`;
+  const ftr=`<w:p><w:pPr><w:jc w:val="right"/></w:pPr>${wR('Page ',{sz:8.5})}${fld('PAGE')}${wR(' of ',{sz:8.5})}${fld('NUMPAGES')}</w:p>`;
+  const blob=buildDocxFromParts(B.join(''),media,hdr,ftr);
+  const name=`URN_REPORT_${(r.ship||r.project||'vessel').replace(/[^\w-]+/g,'_')}_Rev${r.rev||0}.docx`;
+  if(window.showSaveFilePicker){try{const h=await showSaveFilePicker({suggestedName:name,types:[{description:'Documento Word',accept:{'application/vnd.openxmlformats-officedocument.wordprocessingml.document':['.docx']}}]});const w=await h.createWritable();await w.write(blob);await w.close();toast('Informe guardado: '+h.name,4500);return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Informe descargado: '+name,4500);
+}
+
+function projSig(){try{return JSON.stringify([S,pool.map(g=>g.id),bgPool.map(b=>b.id),passes.map(p=>[PFIELDS.map(k=>k==='meta'?!!p.meta:p[k]),!!p.res]),Object.values(REPIMG).map(a=>a.length)])}catch(e){return String(Math.random())}}
 function isDirty(){return passes.length>0&&proj.savedSig!==projSig()}
 let autoT=0,lastAuto='';
 function updateProj(){const el=$('#projName');if(!el)return;if(proj.savedSig==null)proj.savedSig=projSig();
@@ -2137,7 +2429,7 @@ function projectData(){
   return{app:'procesador-urn',v:1,appVersion:APP_VERSION,savedAt:new Date().toISOString(),settings:S,template,curId,
     pool:pool.map(g=>({id:g.id,name:g.name,role:g.role,pairHyd:g.pairHyd||null,date:g.date||null,fixes:g.fixes.map(f=>[f.t,f.lat,f.lon,fin(f.sog)?f.sog:null,fin(f.cog)?f.cog:null])})),
     bgPool:bgPool.map(b=>({id:b.id,name:b.name,meta:b.meta})),
-    passes:passes.map(p=>{const o={};for(const k of PFIELDS)o[k]=p[k];o.res=packRes(p.res);return o})};
+    passes:passes.map(p=>{const o={};for(const k of PFIELDS)o[k]=p[k];o.res=packRes(p.res);return o}),reportImgs:REPIMG};
 }
 function projectJSON(){return JSON.stringify(projectData(),replacer)}
 async function freeAll(){for(const id of loaded){try{await call({cmd:'free',passId:id})}catch(e){}}loaded=[];}
@@ -2149,6 +2441,7 @@ function loadProjectData(o){
   pool=(o.pool||[]).map(g=>{const fixes=g.fixes.map(a=>({t:a[0],lat:a[1],lon:a[2],sog:a[3]??undefined,cog:a[4]??undefined}));const sog=fixes.filter(f=>fin(f.sog)).map(f=>f.sog).sort((a,b)=>a-b);
     return{id:g.id,name:g.name,role:g.role,pairHyd:g.pairHyd,date:g.date||null,fixes,t0:fixes.length?fixes[0].t:0,t1:fixes.length?fixes[fixes.length-1].t:0,sog:sog.length?sog[Math.floor(sog.length/2)]:null,...guessFromName(g.name)}});
   bgPool=(o.bgPool||[]).map(b=>({id:b.id,name:b.name,meta:b.meta||null,file:null}));
+  REPIMG=Object.assign({profile:[],site:[],deploy:[],cert:[]},o.reportImgs||{});
   passes=o.passes.map(q=>{const p=newPass({});for(const k of PFIELDS)if(q[k]!==undefined)p[k]=q[k];p.id=q.id;p.file=null;p.res=q.res||null;p.busy=false;p.err=null;
     const src=p.dcpaSrc;refreshGPS(p);if(src==='manual')p.dcpaSrc='manual';return p});
   passes.forEach(p=>{if(p.res&&p.resKey==null)p.resKey=procKey(p)});
@@ -2194,7 +2487,7 @@ async function openDialog(){
 }
 async function newProject(){
   if(isDirty()&&!(await askConfirm('Hay cambios sin guardar. ¿Empezar un proyecto nuevo y descartarlos?','Descartar y empezar')))return;
-  await freeAll();passes=[];pool=[];bgPool=[];curId=null;sumSel=null;proj.handle=null;proj.name=null;proj.savedSig=null;
+  await freeAll();passes=[];pool=[];bgPool=[];REPIMG={profile:[],site:[],deploy:[],cert:[]};curId=null;sumSel=null;proj.handle=null;proj.name=null;proj.savedSig=null;
   renderList();renderDetail();if(!$('#view-r').hidden)renderSummary();toast('Proyecto nuevo');
 }
 $('#b-new').onclick=()=>newProject();$('#b-open').onclick=()=>openDialog();$('#b-save').onclick=()=>saveProject(false);$('#b-saveas').onclick=()=>saveProject(true);
