@@ -2,7 +2,7 @@
 
 # Procesador URN
 
-**Versión 1.6.7**
+**Versión 1.6.8**
 
 Herramienta web (un único `index.html`, sin instalación) para procesar medidas de **ruido radiado al agua (URN)** en pruebas de mar y obtener el **nivel de fuente a 1 m** por tercios de octava.
 
@@ -86,6 +86,7 @@ Los ficheros `.mat` en formato v7.3 (HDF5) no se pueden leer: guárdalos con `sa
 
 ## Historial de versiones
 
+- **1.6.8**: nombre editable para cada canal de hidrófono; se usa en las leyendas, tablas, selectores y copias a Excel, y se recuerda en la plantilla de canales y en el proyecto.
 - **1.6.7**: junto a cada fichero se muestra su hora (GPS del barco y de la boya: inicio y fin en UTC, duración, fijos y fecha; señal: hora de la cabecera en local y en UTC, fin y duración) y una barra de tiempos que indica si los tres ficheros coinciden en hora.
 - **1.6.6**: el UNV se lee por trozos (ficheros de más de 1 GB sin cargarlos enteros en memoria); nombre de canal tomado del registro 6 (p. ej. CH2_HIDROP); aviso al cargar con los canales encontrados, los desmarcados y los incompletos; la plantilla solo desmarca un canal si es el mismo.
 - **1.6.5**: el mapa de la pestaña Propagación puede mostrar la presión recibida (SPL = SL − TL, en dB re 1 µPa y en Pa en los hidrófonos) para un nivel de fuente escrito o tomado de la pasada procesada.
