@@ -209,7 +209,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 
 <header class="top">
-  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.7.1</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
+  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.7.2</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
   <div class="projbar">
     <span class="proj" id="projName" title="Proyecto actual"></span>
     <button class="btn sm" id="b-new" title="Empezar un proyecto vacío">Nuevo</button>
@@ -269,7 +269,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 <script>
 'use strict';
-const APP_VERSION='1.7.1';
+const APP_VERSION='1.7.2';
 /* =====================================================================
    WORKER: lectura de ficheros (MAT v5/v7, UNV 58/58b, WAV), filtrado,
    RMS por bloques, tendencia, CPA y espectros de Welch.
@@ -1422,10 +1422,13 @@ function updGPS(){
       for(let i=0;i<g.pr.length;i++)if(Math.abs(sv[i])<=L/2){if(ia<0)ia=i;ib=i}src='geom';}}
     if(ia>=0&&ib>ia){const seg=g.pr.slice(ia,ib+1),ds=seg.map(q=>q.d);win={ia,ib,rmin:Math.min(...ds),rmax:Math.max(...ds),ta:seg[0].t,tb:seg[seg.length-1].t,src};
       const A=seg[0],B=seg[seg.length-1];
-      ser.push({type:'poly',x:[hx,...seg.map(q=>q.xs)],y:[hy,...seg.map(q=>q.ys)],color:'dwl',edge:'ink2',ew:1,edash:[4,3],hover:false,
+      const sy=g.mode==='sync',bk=seg.slice().reverse();
+      ser.push({type:'poly',x:[...(sy?bk.map(q=>q.xh):[hx]),...seg.map(q=>q.xs)],y:[...(sy?bk.map(q=>q.yh):[hy]),...seg.map(q=>q.ys)],color:'dwl',hover:false,
         label:`Media DWL: r ${fmt(win.rmin,1)}–${fmt(win.rmax,1)} m · ${hmsStr(win.ta)}–${hmsStr(win.tb)}`});
-      ser.push({type:'line',x:[hx,A.xs],y:[hy,A.ys],color:'ink2',w:1.2,dash:[4,3],sorted:false,hover:false});
-      ser.push({type:'line',x:[hx,B.xs],y:[hy,B.ys],color:'ink2',w:1.2,dash:[4,3],sorted:false,hover:false});}}
+      // rayos barco→hidrófono en el mismo instante (extremos y algunos intermedios)
+      const nr=Math.min(seg.length,9);for(let k=0;k<nr;k++){const q=seg[Math.round(k*(seg.length-1)/Math.max(1,nr-1))],ed=k===0||k===nr-1;
+        ser.push({type:'line',x:[sy?q.xh:hx,q.xs],y:[sy?q.yh:hy,q.ys],color:'ink2',w:ed?1.2:0.6,dash:ed?[4,3]:[2,3],sorted:false,hover:false});}
+      if(sy)ser.push({type:'line',x:seg.map(q=>q.xh),y:seg.map(q=>q.yh),color:'cpa',w:3,sorted:false,hover:false});}}
   ser.push({type:'line',x:xs,y:ys,color:'track',w:2.5,label:t.track,sorted:false,hover:false});
   if(win)ser.push({type:'line',x:xs.slice(win.ia,win.ib+1),y:ys.slice(win.ia,win.ib+1),color:'cpa',w:4,sorted:false,hover:false});
   ser.push({type:'line',x:[c.xs,c.xh],y:[c.ys,c.yh],color:'ink',w:1.8,dash:[3,4],label:`CPA ${fmt(g.dcpa,1)} m`,sorted:false,hover:false});
