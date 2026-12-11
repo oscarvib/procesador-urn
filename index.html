@@ -218,7 +218,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 
 <header class="top">
-  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.8.0</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
+  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.8.1</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
   <div class="projbar">
     <span class="proj" id="projName" title="Proyecto actual"></span>
     <button class="btn sm" id="b-new" title="Empezar un proyecto vacío">Nuevo</button>
@@ -278,7 +278,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 <script>
 'use strict';
-const APP_VERSION='1.8.0';
+const APP_VERSION='1.8.1';
 /* =====================================================================
    WORKER: lectura de ficheros (MAT v5/v7, UNV 58/58b, WAV), filtrado,
    RMS por bloques, tendencia, CPA y espectros de Welch.
@@ -1585,7 +1585,7 @@ function tableTSV(p){const L=levels(p);if(!L)return'';const R=p.res,multi=R.keys
 /* =====================================================================
    Resumen
    ===================================================================== */
-let sumChart=null,sumSel=null;
+let sumChart=null,sumChart2=null,sumSel=null;
 function renderSummary(){
   const el=$('#summary');const done=passes.filter(p=>p.res&&levels(p));
   if(!done.length){el.innerHTML='<div class="empty">Aún no hay pasadas procesadas. Procesa al menos una para ver el resumen.</div>';return}
@@ -1594,6 +1594,7 @@ function renderSummary(){
   el.innerHTML=`<section class="blk"><h2>Resumen comparativo<span class="aside"><select class="limsel" id="r-lim" aria-label="Curva límite">${limOpts()}</select><button class="btn pri sm" id="r-rep" title="Informe Word con el formato de Bureau Veritas">Informe Word…</button></span></h2><div class="note">Nivel de fuente en tercios de octava (media energética de hidrófonos). La curva límite elegida aquí es la misma de Ajustes y de cada pasada.</div>
     <div class="sum-sel">${done.map((p,i)=>`<label><input type="checkbox" data-sp="${p.id}" ${sumSel.has(p.id)?'checked':''}>${esc(p.name)} <span class="note">${fmt(vKn(p),1)} kn ${p.side}</span>${stale(p)?' <span class="dot st">desfasada</span>':''}</label>`).join('')}</div>
     <div class="cbox"><div class="ctool"><span class="t">Todas las pasadas</span><label class="note" style="display:flex;gap:5px;align-items:center;margin-left:auto;margin-right:8px"><input type="checkbox" id="s-grp" ${S.sumGroup!==false?'checked':''}>Color por velocidad</label><label class="note" style="display:flex;gap:5px;align-items:center;margin-right:8px"><input type="checkbox" id="s-bg" ${S.sumBg!==false?'checked':''}>Mostrar fondo</label><button class="btn sm" id="s-copyimg">Copiar imagen</button></div><div class="chart tall" id="c-sum"></div></div>
+    <div class="cbox"><div class="ctool"><span class="t">Por velocidad (media energética de babor y estribor)</span><button class="btn sm" id="s-copyimg2">Copiar imagen</button></div><div class="chart tall" id="c-sum2"></div></div>
   </section>
   <section class="blk"><h2>Tabla por pasada<span class="aside"><button class="btn sm" id="s-copy1">Copiar tabla</button></span></h2>
     <div class="tw"><table><thead><tr><th class="l">Pasada</th><th>v (kn)</th><th class="l">Costado</th><th>d<sub>CPA</sub> (m)</th><th>r (m)</th><th>t CPA (s)</th><th>DWL (m)</th><th>SL total (dB)</th>${S.showLim?'<th>Margen mín. (dB)</th><th>@ f (Hz)</th>':''}</tr></thead><tbody>
@@ -1603,7 +1604,7 @@ function renderSummary(){
   <section class="blk"><h2>Espectros por tercios de octava<span class="aside"><button class="btn sm" id="s-copy2">Copiar tabla</button></span></h2>
     <div class="tw">${sumTable(sel,false)}</div></section>`;
   el.querySelectorAll('[data-sp]').forEach(c=>c.onchange=()=>{const id=+c.dataset.sp;if(c.checked){sumSel.add(id);sumSel.delete(-id)}else{sumSel.delete(id);sumSel.add(-id)}renderSummary()});
-  $('#s-copyimg').onclick=()=>copyChart(sumChart);
+  $('#s-copyimg').onclick=()=>copyChart(sumChart);$('#s-copyimg2').onclick=()=>copyChart(sumChart2);
   $('#s-grp').onchange=e=>{S.sumGroup=e.target.checked;saveS();renderSummary()};
   $('#s-bg').onchange=e=>{S.sumBg=e.target.checked;saveS();renderSummary()};
   $('#r-lim').onchange=e=>setLim(e.target.value);
@@ -1619,6 +1620,7 @@ function renderSummary(){
     if(any)ser.push({type:'line',x:[],y:[],color:'ink2',w:1.3,dash:[5,4],hover:false,label:t.bgSum});}
   ser.push(...limSeries(2.6));
   sumChart.set({title:t.sum,xlabel:t.freq,ylabel:t.db,xlog:true,xname:'f (Hz)',xlim:[S.fmin,S.fmax],ylim:[S.symin,yTop(S.symax)],series:ser});
+  sumChart2=mkChart('c-sum2',{});sumChart2.set(sel.length?perSpeedD(sel):null);
 }
 function sumTable(sel,tsv){
   const fcs=BANDS.filter(b=>b.fc>=S.fmin*0.79&&b.fc<=S.fmax*1.26);const Ls=sel.map(levels);
@@ -2160,7 +2162,7 @@ const REP_F=[
   ['aux','Tabla 8: auxiliares (una línea por equipo: equipo; local; estado 1/0; notas)','E-MOTOR; ENGINE ROOM; 1;\nGEN SET; GEN SET ROOM; 1; ','ta'],
   ['other','Tabla 6: otras fuentes (una línea: tipo; local; información)','','ta'],
   ['concl','6. Conclusiones (vacío = texto automático según los márgenes)','','ta']]]];
-function repGet(){S.rep=S.rep||{};const o={};for(const [,fs] of REP_F)for(const [k,,d] of fs)o[k]=S.rep[k]!=null?S.rep[k]:d;if(!o.repDate)o.repDate=new Date().toISOString().slice(0,10);if(o.bvFmt==null)o.bvFmt=S.rep.bvFmt!==false;o.annex=S.rep.annex!==false;return o}
+function repGet(){S.rep=S.rep||{};const o={};for(const [,fs] of REP_F)for(const [k,,d] of fs)o[k]=S.rep[k]!=null?S.rep[k]:d;if(!o.repDate)o.repDate=new Date().toISOString().slice(0,10);if(o.bvFmt==null)o.bvFmt=S.rep.bvFmt!==false;o.annex=S.rep.annex!==false;o.kind=S.rep.kind||'full';return o}
 function repSel(){const done=passes.filter(p=>p.res&&levels(p));return sumSel?done.filter(p=>sumSel.has(p.id)):done}
 function openReport(){
   const sel=repSel();const r=repGet();const b=$('#ovlbox');
@@ -2170,7 +2172,7 @@ function openReport(){
   ${stale.length?`<div class="warn">${stale.length} pasada(s) desfasada(s): ${stale.map(p=>esc(p.name)).join(', ')}. Procésalas antes para que el informe refleje los ajustes actuales.</div>`:''}
   <div class="rp-form">${REP_F.map(([g,fs])=>`<fieldset><legend>${esc(g)}</legend>${fs.map(([k,l,,t])=>t==='ta'?`<label class="ta">${esc(l)}<textarea data-r="${k}" rows="${k==='equip'?8:4}">${esc(r[k])}</textarea></label>`:`<label>${esc(l)}<input ${k==='repDate'?'type="date"':''} data-r="${k}" value="${esc(r[k])}"></label>`).join('')}</fieldset>`).join('')}
   <fieldset><legend>Imágenes (opcionales)</legend>${REP_IMG_SLOTS.map(([k,l])=>`<div class="rp-img"><span>${esc(l)}</span><label class="btn sm">Añadir…<input type="file" accept="image/png,image/jpeg" multiple data-ri="${k}" hidden></label><div class="rp-th" id="rpth-${k}"></div></div>`).join('')}</fieldset>
-  <fieldset><legend>Contenido</legend><label class="ck"><input type="checkbox" data-rc="bvFmt" ${r.bvFmt?'checked':''}>Incluir formato de informe de Bureau Veritas (tablas 1–9)</label><label class="ck"><input type="checkbox" data-rc="annex" ${r.annex?'checked':''}>Incluir anexo con las tablas por tercios de octava</label></fieldset></div>`;
+  <fieldset><legend>Contenido</legend><label>Tipo de informe<select data-r="kind"><option value="full" ${r.kind!=='res'?'selected':''}>Completo (formato Bureau Veritas)</option><option value="res" ${r.kind==='res'?'selected':''}>Solo resultados (resumen, por velocidad y por pasada)</option></select></label><label class="ck"><input type="checkbox" data-rc="bvFmt" ${r.bvFmt?'checked':''}>Incluir formato de informe de Bureau Veritas (tablas 1–9)</label><label class="ck"><input type="checkbox" data-rc="annex" ${r.annex?'checked':''}>Incluir anexo con las tablas por tercios de octava</label></fieldset></div>`;
   $('#ovl').hidden=false;$('#ov-x').onclick=()=>$('#ovl').hidden=true;
   b.querySelectorAll('[data-r]').forEach(i=>i.addEventListener('change',()=>{S.rep=S.rep||{};S.rep[i.dataset.r]=i.value;saveS()}));
   b.querySelectorAll('[data-rc]').forEach(i=>i.addEventListener('change',()=>{S.rep=S.rep||{};S.rep[i.dataset.rc]=i.checked;saveS()}));
@@ -2192,7 +2194,14 @@ const cvBytes=cv=>new Promise(r=>cv.toBlob(b=>b.arrayBuffer().then(a=>r(new Uint
 const dataBytes=u=>{const s=atob(u.split(',')[1]);const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a};
 
 /* ---- agrupación por velocidad (media energética de ambos costados) ---- */
-function speedGroups(sel){const gk=p=>{const v=vKn(p);return fin(v)?Math.round(v*2)/2:-1};const m=new Map();for(const p of sel){const k=gk(p);if(!m.has(k))m.set(k,[]);m.get(k).push(p)}
+const RUN_MK=['o','s','^','d','v','O','S','D','A','x','+'];
+const spdKey=p=>{const v=vKn(p);return fin(v)?Math.round(v*2)/2:-1};
+function runStyles(sel){const gks=[...new Set(sel.map(spdKey))].sort((a,b)=>a-b);return sel.map((p,i)=>{const k=spdKey(p);return{color:gks.indexOf(k),marker:RUN_MK[sel.filter((q,m)=>m<i&&spdKey(q)===k).length%RUN_MK.length]}})}
+function sumAllD(sel,numbered){const st=runStyles(sel),t=T();const ser=sel.map((p,i)=>{const L=levels(p);return{type:'line',x:L.rows.map(b=>b.fc),y:L.rows.map(b=>b.sa),color:st[i].color,marker:st[i].marker,w:2,label:(numbered?'Nº'+(i+1)+' – ':'')+`${fmt(vKn(p),1)} kn ${sideSh(p.side)}`+(!numbered&&sel.filter(q=>spdKey(q)===spdKey(p)&&q.side===p.side).length>1?' ('+p.name+')':'')}});
+  ser.push(...limSeries(2.6));return{title:t.sum,xlabel:t.freq,ylabel:t.db,xlog:true,xname:'f (Hz)',xlim:[S.fmin,S.fmax],ylim:[S.symin,yTop(S.symax)],series:ser}}
+function perSpeedD(sel){const t=T(),g=speedGroups(sel);const ser=g.map((x,i)=>({type:'line',x:x.rows.map(q=>q.fc),y:x.rows.map(q=>q.sa),color:i,marker:'o',w:2.6,label:x.label}));ser.push(...limSeries(2.6));
+  return{title:S.lang==='es'?'NIVEL DE FUENTE POR VELOCIDAD (MEDIA DE COSTADOS)':'SOURCE LEVEL PER SPEED (AVERAGE OF BOTH SIDES)',xlabel:t.freq,ylabel:t.db,xlog:true,xname:'f (Hz)',xlim:[S.fmin,S.fmax],ylim:[S.symin,yTop(S.symax)],series:ser}}
+function speedGroups(sel){const m=new Map();for(const p of sel){const k=spdKey(p);if(!m.has(k))m.set(k,[]);m.get(k).push(p)}
   return [...m.entries()].sort((a,b)=>a[0]-b[0]).map(([v,ps])=>{const Ls=ps.map(levels);const fcs=BANDS.filter(b=>b.fc>=S.fmin*0.89&&b.fc<=S.fmax*1.12);
     const rows=fcs.map(b=>{const vals=Ls.map(L=>{const r=L.rows.find(x=>x.fc===b.fc);return r?r.sa:NaN});return{fc:b.fc,sa:eavg(vals),lim:limVal(b.fc)}}).filter(r=>fin(r.sa));
     const tot=rows.length?10*log10(rows.reduce((s,r)=>s+10**(r.sa/10),0)):NaN;let worst=null;for(const r of rows){const mm=r.lim-r.sa;if(!fin(mm))continue;if(!worst||mm<worst.m)worst={m:mm,fc:r.fc}}
@@ -2251,7 +2260,7 @@ const ddm=(v,pos,neg,w)=>{const a=Math.abs(v),d=Math.floor(a),m=(a-d)*60;return 
 const sideEn=s=>s==='PS'?'PORTSIDE':s==='STB'?'STARBOARD':String(s||'');
 const sideSh=s=>s==='PS'?'PORT':s==='STB'?'STB':String(s||'');
 
-async function buildReport(){
+async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
   const sel=repSel();if(!sel.length){toast('No hay pasadas procesadas marcadas en el Resumen.');return}
   const r=repGet(),LL=LIM(),limName=LL?(LL.en||LL.sh):'—';
   const media=[];let nid=1;
@@ -2272,7 +2281,8 @@ async function buildReport(){
   const modes=new Set(sel.map(p=>p.gps&&!p.gps.err?p.gps.mode:'none')),rc=new Set(sel.map(p=>!!p.res.rcorr));
   const groups=speedGroups(sel);
   const B=[];const H1=t=>B.push(wP(t,{style:'Heading1'})),H2=t=>B.push(wP(t,{style:'Heading2'}));
-  const heads=[];const h1=(t,pb)=>{heads.push([1,t]);B.push(wP(t,{style:'Heading1',pb}))},h2=t=>{heads.push([2,t]);H2(t)};
+  const rd=enDateIso(r.repDate);let tocAt=-1;const heads=[];const h1=(t,pb)=>{heads.push([1,t]);B.push(wP(t,{style:'Heading1',pb}))},h2=t=>{heads.push([2,t]);H2(t)};
+  if(full){
   // ---------- portada ----------
   const cover=[];
   cover.push(wTable([[{t:'ADDRESSEE: '+(r.addressee||''),b:true},{t:'DATE: '+(r.repDate?(()=>{const m=/^(\d{4})-(\d{2})/.exec(r.repDate);return m?MONTHS[+m[2]-1].slice(0,3).toUpperCase()+' '+m[1]:r.repDate})():''),b:true,align:'right'}]],[4819,4819],{head:0,sz:10,borders:false}));
@@ -2281,11 +2291,10 @@ async function buildReport(){
   if(r.project||r.ship)cover.push(wP([r.project,r.ship].filter(Boolean).join(' '),{align:'center',b:true,sz:18,after:240}));
   if(r.yard)cover.push(wP(r.yard,{align:'center',b:true,sz:14,color:'404040',after:200}));
   cover.push(wP('',{after:2600}));
-  const rd=enDateIso(r.repDate);
   cover.push(wTable([[{t:'Carried out by:',b:true},r.by||'',rd],[{t:'Approved by:',b:true},r.appr||'',rd]],[2600,4038,3000],{head:0,sz:10}));
   B.push(...cover);
   // ---------- índice ----------
-  const tocAt=B.length;B.push('');// se rellena al final
+  tocAt=B.length;B.push('');// se rellena al final
   // ---------- 0. distribución ----------
   h1('0. Distribution & revisions.-',true);
   B.push(wTable([['REVISION','DATE','DESCRIPTION','SENT TO'],[r.rev||'0',rd,r.revDesc||'',r.sentTo||'']],[1400,2600,3638,2000],{sz:9.5,align:'center'}));
@@ -2350,14 +2359,16 @@ async function buildReport(){
     B.push(wTable([['Run Nº','Time beginning / end (UTC)','Heading (°)','d_CPA (m)','GPS speed (kn)','Side','Notes'],...sel.map((p,i)=>{const R=p.res,sy=R.sync&&fin(R.sync.t0)?R.sync.t0:null,g=poolGet(p.ship);const a=sy!=null?sy:(g?g.t0:NaN),b=sy!=null?sy+R.dur:(g?g.t1:NaN);
       return[String(i+1),fin(a)?hmsStr(a)+' – '+hmsStr(b):'',p.gps&&fin(p.gps.cog)?fmt(p.gps.cog,1):'',fmt(p.dcpa,1),p.gps&&fin(p.gps.sog)?fmt(p.gps.sog,1):fmt(vKn(p),1),sideSh(p.side),'']})],[800,2300,1200,1200,1300,1000,1838],{sz:9,align:'center'}));
   }
-  // ---------- 5. resultados por prueba ----------
-  h1('5. Results obtained.-');
-  B.push(wPs(`For each run, the following figures are presented: the transit map with the data window used for averaging, the evolution of the distance between the vessel and the hydrophone buoy, the RMS trend of the acoustic signal with the data window, and the source level at 1 m in one-third octave bands together with the background noise and the limit curve.`));
+  }
+  // ---------- resultados por prueba ----------
+  const secRuns=async(n,pbFirst)=>{
+  h1(`${n}. Results obtained.-`,pbFirst);
+  if(!pbFirst)B.push(wPs(`For each run, the following figures are presented: the transit map with the data window used for averaging, the evolution of the distance between the vessel and the hydrophone buoy, the RMS trend of the acoustic signal with the data window, and the source level at 1 m in one-third octave bands together with the background noise and the limit curve.`));
   const keepCur=curId,keepView=new Map(passes.map(p=>[p.id,p.view]));
   try{
     for(let i=0;i<sel.length;i++){const p=sel[i];p.view='avg';curId=p.id;charts.map=charts.dist=charts.trend=charts.spec=null;renderDetail();
       const dm=charts.map&&charts.map.d,dd=charts.dist&&charts.dist.d,dt=charts.trend&&charts.trend.d,ds=charts.spec&&charts.spec.d;
-      heads.push([2,`5.${i+1}. Test Nº${i+1} – ${fmt(vKn(p),1)} knots ${sideEn(p.side)}.-`]);B.push(wP(heads[heads.length-1][1],{style:'Heading2',pb:true}));
+      heads.push([2,`${n}.${i+1}. Test Nº${i+1} – ${fmt(vKn(p),1)} knots ${sideEn(p.side)}.-`]);B.push(wP(heads[heads.length-1][1],{style:'Heading2',pb:!(pbFirst&&i===0)}));
       const L=levels(p),R=p.res;
       B.push(wTable([['d_CPA (m)','r (m)','DWL (m)','Window (UTC)','Welch averages','SL total (dB)',...(S.showLim?['Min. margin (dB)','@ f (Hz)']:[])],
         [fmt(p.dcpa,1),L.r.map(x=>fmt(x,1)).join(' / '),fmt(dwlLen(p),0),R.sync&&fin(R.sync.t0)?hmsStr(R.sync.t0+R.tini_eff)+' – '+hmsStr(R.sync.t0+R.tfin_eff):`${fmt(R.tini_eff,1)}–${fmt(R.tfin_eff,1)} s`,String(R.nseg),{t:fmt(L.tot,1),b:true},...(S.showLim?[{t:L.worst?(L.worst.m>=0?'+':'')+fmt(L.worst.m,1):'—',b:true,color:L.worst&&L.worst.m<0?'C00000':'2E7D32'},L.worst?fmtLog(nomOf(L.worst.fc)):'—']:[])]],
@@ -2368,28 +2379,44 @@ async function buildReport(){
       if(cells.length)B.push(wTable([cells],cells.length===2?[4819,4819]:[9638],{head:0,borders:false}).replace(/<w:p><w:pPr><w:spacing w:before="0" w:after="60"\/><\/w:pPr><\/w:p>$/,''));
       if(dt)B.push(wP(await fig(dt,700,235,1.2,FW,'Trend'),{raw:true,align:'center',keep:true,after:20}));
       if(ds)B.push(wP(await fig(ds,700,345,1.2,FW,'Source level'),{raw:true,align:'center',keep:true,after:20}));
-      B.push(cap(5,`Test Nº${i+1} – ${fmt(vKn(p),1)} kn ${sideEn(p.side).toLowerCase()}: transit map with data window, distance ship – hydrophone, URN trend and source level at 1 m in one-third octave bands.`));
+      B.push(cap(n,`Test Nº${i+1} – ${fmt(vKn(p),1)} kn ${sideEn(p.side).toLowerCase()}: transit map with data window, distance ship – hydrophone, URN trend and source level at 1 m in one-third octave bands.`));
     }
-  }finally{curId=keepCur;passes.forEach(p=>{if(keepView.has(p.id))p.view=keepView.get(p.id)});renderDetail()}
-  // ---------- 6. análisis ----------
-  h1('6. Analysis of the results and conclusions.-',true);
-  renderSummary();const dsum=sumChart&&sumChart.d;
-  if(dsum){B.push(wP('The following figure compares the source levels of all the runs:'));B.push(wP(await fig(dsum,700,500,1.2,FW,'Summary'),{raw:true,align:'center',keep:true,after:40}));B.push(cap(6,'Comparative summary – all runs.'))}
-  const ser=groups.map((g,i)=>({type:'line',x:g.rows.map(x=>x.fc),y:g.rows.map(x=>x.sa),color:i,w:2.4,marker:['o','s','^','d','v','O','S','D'][i%8],label:g.label}));ser.push(...limSeries(2.6));
-  B.push(wP(`The following figure presents the source levels obtained after averaging both sides at each ship speed${LL?`, compared with the requirements of ${limName}`:''}.`));
-  B.push(wP(await fig({title:S.lang==='es'?'NIVEL DE FUENTE POR VELOCIDAD (MEDIA DE COSTADOS)':'SOURCE LEVEL PER SPEED (AVERAGE OF BOTH SIDES)',xlabel:T().freq,ylabel:T().db,xlog:true,xname:'f (Hz)',xlim:[S.fmin,S.fmax],ylim:[S.symin,yTop(S.symax)],series:ser},700,500,1.2,FW,'Per speed'),{raw:true,align:'center',keep:true,after:40}));
-  B.push(cap(6,'Source level per speed, energy average of both sides.'));
+  }finally{curId=keepCur;passes.forEach(p=>{if(keepView.has(p.id))p.view=keepView.get(p.id)});renderDetail()}};
+  // ---------- análisis: todas las pasadas y por velocidad (mismo formato) ----------
+  const secAnalysis=async(n,title,pb)=>{
+  h1(`${n}. ${title}`,pb);
+  B.push(wP('The following figure compares the source levels of all the runs. Each speed has its own colour and each run its own symbol.'));
+  B.push(wP(await fig(sumAllD(sel,true),700,500,1.2,FW,'All runs'),{raw:true,align:'center',keep:true,after:40}));B.push(cap(n,'Comparative summary – all runs.'));
+  B.push(tcap('Results per run.-'));
+  B.push(wTable([['Run','Speed (kn)','Side','d_CPA (m)','SL total (dB)',...(S.showLim?['Min. margin (dB)','@ f (Hz)']:[])],...sel.map((p,i)=>{const L=levels(p);return['Nº'+(i+1),fmt(vKn(p),1),sideSh(p.side),fmt(p.dcpa,1),{t:fmt(L.tot,1),b:true},...(S.showLim?[{t:L.worst?(L.worst.m>=0?'+':'')+fmt(L.worst.m,1):'—',b:true,color:L.worst&&L.worst.m<0?'C00000':'2E7D32'},L.worst?fmtLog(nomOf(L.worst.fc)):'—']:[])]})],
+    S.showLim?[1100,1300,1200,1400,1500,1700,1438]:[1600,1800,1800,2000,2438],{sz:9.5,align:'center'}));
+  B.push(wP(`The following figure presents the source levels obtained after averaging both sides (energy average) at each ship speed${LL?`, compared with the requirements of ${limName}`:''}.`,{pb:true}));
+  B.push(wP(await fig(perSpeedD(sel),700,500,1.2,FW,'Per speed'),{raw:true,align:'center',keep:true,after:40}));
+  B.push(cap(n,'Source level per speed, energy average of both sides.'));
   B.push(tcap('Results per speed (energy average of both sides).-'));
   B.push(wTable([['Speed (kn)','Runs','SL total (dB)',...(S.showLim?['Min. margin (dB)','@ f (Hz)','Assessment']:[])],...groups.map(g=>[fmt(g.v,1),g.ps.map(p=>'Nº'+(sel.indexOf(p)+1)+' '+sideSh(p.side)).join(', '),{t:fmt(g.tot,1),b:true},...(S.showLim?[{t:g.worst?(g.worst.m>=0?'+':'')+fmt(g.worst.m,1):'—',b:true,color:g.worst&&g.worst.m<0?'C00000':'2E7D32'},g.worst?fmtLog(nomOf(g.worst.fc)):'—',g.worst?(g.worst.m>=0?'Complies':'Exceeds'):'—']:[])])],
     S.showLim?[1300,2838,1500,1500,1200,1300]:[2000,5138,2500],{sz:9.5,align:'center'}));
   if(r.concl)B.push(wPs(fill(r.concl)));
   else if(LL&&S.showLim){const bad=groups.filter(g=>g.worst&&g.worst.m<0);
     if(!bad.length)B.push(wPs(`The results indicate that the vessel meets the requirements of ${limName} at all the tested speeds, with a minimum margin of ${fmt(Math.min(...groups.filter(g=>g.worst).map(g=>g.worst.m)),1)} dB.`));
-    else B.push(wPs(`The results indicate that the vessel meets the requirements of ${limName} at ${groups.length-bad.length} of the ${groups.length} tested speeds. The limit is exceeded at ${bad.map(g=>`${fmt(g.v,1)} kn (${fmt(-g.worst.m,1)} dB in the ${fmtLog(nomOf(g.worst.fc))} Hz band)`).join(', ')}.`));}
+    else B.push(wPs(`The results indicate that the vessel meets the requirements of ${limName} at ${groups.length-bad.length} of the ${groups.length} tested speeds. The limit is exceeded at ${bad.map(g=>`${fmt(g.v,1)} kn (${fmt(-g.worst.m,1)} dB in the ${fmtLog(nomOf(g.worst.fc))} Hz band)`).join(', ')}.`));}};
+  if(full){await secRuns(5,false);await secAnalysis(6,'Analysis of the results and conclusions.-',true);
   // ---------- 7. certificados ----------
   h1('7. Calibration certificates.-',true);
   if(REPIMG.cert.length){for(const m of REPIMG.cert){B.push(wP(await userImg(m,FW,22,'Certificate'),{raw:true,align:'center',keep:true,after:40}));B.push(cap(7,'Calibration certificate.-'))}}
-  else B.push(wP('[Insert the calibration certificates of the data acquisition system and hydrophones.]',{i:true,color:'808080'}));
+  else B.push(wP('[Insert the calibration certificates of the data acquisition system and hydrophones.]',{i:true,color:'808080'}));}
+  else{
+    // ---------- informe de resultados: cabecera compacta ----------
+    B.push(wP('UNDERWATER RADIATED NOISE – RESULTS',{b:true,sz:20,color:'1F4E79',after:60}));
+    B.push(wP([r.project,r.ship].filter(Boolean).join(' · ')+(r.yard?' · '+r.yard:''),{b:true,sz:13,after:200}));
+    const nTx=S.Nmode==='model'&&S.Nmodel?'Propagation model ('+S.Nmodel.desc+')':(S.N1===S.N2?`${S.N1}·log10(r)`:`N·log10(r), N = ${S.N1} → ${S.N2} (${fmtLog(S.f1)}–${fmtLog(S.f2)} Hz)`);
+    const kv=[['Test date',tdate||'—'],['Place',r.place||'—'],['Limit curve',limName],['Distance correction',`${nTx}; r = √(d_CPA² + (z_h − z_s)²), z_s = ${fmt(S.zs,1)} m; ${rc.size===1?(rc.has(true)?'r(t) per averaging segment':'distance at CPA for the whole data segment'):'r(t) or CPA distance (per run)'}`],
+      ['Data window',S.dwlMode==='deg'?`±${S.dwlAng}° from CPA`:`${fmt(S.dwl,0)} m centred on CPA`],['Hydrophones',`${hydDepths.map(z=>fmt(z,0)+' m').join(', ')} (energy average)`],['Analysis',`Welch, Hann, 50 % overlap, Δf ≈ ${fmtDf(dfv)} Hz; 1/3 octave bands IEC 61260, ${fmtLog(S.fmin)} Hz – ${fmtLog(S.fmax)} Hz`],['Report date',rd]];
+    B.push(wTable(kv.map(([a,b])=>[{t:a,b:true,shade:'DCE6F0'},b]),[2600,7038],{head:0,sz:9.5}));
+    B.push(tcap('Runs.-'));
+    B.push(wTable([['Run','Time (UTC)','Heading (°)','d_CPA (m)','Speed (kn)','Side'],...sel.map((p,i)=>{const R=p.res,sy=R.sync&&fin(R.sync.t0)?R.sync.t0:null,g=poolGet(p.ship);const a=sy!=null?sy:(g?g.t0:NaN),b=sy!=null?sy+R.dur:(g?g.t1:NaN);
+      return['Nº'+(i+1),fin(a)?hmsStr(a)+' – '+hmsStr(b):'',p.gps&&fin(p.gps.cog)?fmt(p.gps.cog,1):'',fmt(p.dcpa,1),fmt(vKn(p),1),sideEn(p.side)]})],[1000,2600,1400,1500,1500,1638],{sz:9.5,align:'center'}));
+    await secAnalysis(1,'Summary of results.-',true);await secRuns(2,false);}
   // ---------- anexo ----------
   if(r.annex){heads.push([1,'Annex A. One-third octave band levels.-']);B.push(wP(heads[heads.length-1][1],{style:'Heading1',pb:true}));
     const fcs=BANDS.filter(b=>b.fc>=S.fmin*0.89&&b.fc<=S.fmax*1.12);const Ls=sel.map(levels);const val=(L,fc)=>{const x=L.rows.find(q=>q.fc===fc);return x?x.sa:NaN};
@@ -2401,13 +2428,13 @@ async function buildReport(){
     B.push(tcap('Source level per speed (energy average of both sides), dB re 1 µPa at 1 m.-'));
     B.push(wTable([['f (Hz)',...groups.map(g=>g.label),...(S.showLim?['Limit']:[])],...fcs.filter(b=>groups.some(g=>g.rows.some(q=>q.fc===b.fc))).map(b=>[String(nomOf(b.fc)),...groups.map(g=>{const x=g.rows.find(q=>q.fc===b.fc),l=limVal(b.fc);return{t:x?fmt(x.sa,1):'',color:S.showLim&&x&&x.sa>l?'C00000':null}}),...(S.showLim?[fmt(limVal(b.fc),1)]:[])])],Array(cols).fill(cw),{sz:8,align:'center',zebra:true}));}
   // ---------- índice (TOC con resultado precalculado) ----------
-  const tocRes=heads.map(([l,t])=>wP(t,{style:'TOC'+l,after:l===1?40:20})).join('');
-  B[tocAt]=wP('INDEX',{b:true,sz:13,color:'1F4E79',pb:true,after:200})+`<w:p><w:pPr><w:pStyle w:val="TOC1"/></w:pPr><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-2" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r></w:p>${tocRes}<w:p><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>`;
-  const hdr=wTable([[{t:(r.title||'UNDERWATER RADIATED NOISE MEASUREMENT')+(r.ship?' – '+r.ship:''),color:'1F4E79'},{t:[r.project,'Rev. '+(r.rev||'0')].filter(Boolean).join(' · '),align:'right',color:'404040'}]],[6400,3238],{head:0,borders:false,sz:8.5});
+  if(full){const tocRes=heads.map(([l,t])=>wP(t,{style:'TOC'+l,after:l===1?40:20})).join('');
+  B[tocAt]=wP('INDEX',{b:true,sz:13,color:'1F4E79',pb:true,after:200})+`<w:p><w:pPr><w:pStyle w:val="TOC1"/></w:pPr><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-2" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r></w:p>${tocRes}<w:p><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>`;}
+  const hdr=wTable([[{t:(full?(r.title||'UNDERWATER RADIATED NOISE MEASUREMENT'):'URN MEASUREMENT – RESULTS')+(r.ship?' – '+r.ship:''),color:'1F4E79'},{t:[r.project,'Rev. '+(r.rev||'0')].filter(Boolean).join(' · '),align:'right',color:'404040'}]],[6400,3238],{head:0,borders:false,sz:8.5});
   const fld=n=>`<w:r><w:rPr><w:sz w:val="17"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:rPr><w:sz w:val="17"/></w:rPr><w:instrText xml:space="preserve"> ${n} </w:instrText></w:r><w:r><w:rPr><w:sz w:val="17"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr><w:sz w:val="17"/></w:rPr><w:t>1</w:t></w:r><w:r><w:rPr><w:sz w:val="17"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r>`;
   const ftr=`<w:p><w:pPr><w:jc w:val="right"/></w:pPr>${wR('Page ',{sz:8.5})}${fld('PAGE')}${wR(' of ',{sz:8.5})}${fld('NUMPAGES')}</w:p>`;
   const blob=buildDocxFromParts(B.join(''),media,hdr,ftr);
-  const name=`URN_REPORT_${(r.ship||r.project||'vessel').replace(/[^\w-]+/g,'_')}_Rev${r.rev||0}.docx`;
+  const name=`URN_${full?'REPORT':'RESULTS'}_${(r.ship||r.project||'vessel').replace(/[^\w-]+/g,'_')}_Rev${r.rev||0}.docx`;
   if(window.showSaveFilePicker){try{const h=await showSaveFilePicker({suggestedName:name,types:[{description:'Documento Word',accept:{'application/vnd.openxmlformats-officedocument.wordprocessingml.document':['.docx']}}]});const w=await h.createWritable();await w.write(blob);await w.close();toast('Informe guardado: '+h.name,4500);return}catch(e){if(e.name==='AbortError')return}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Informe descargado: '+name,4500);
 }

@@ -2,7 +2,7 @@
 
 # Procesador URN
 
-**Versión 1.8.0**
+**Versión 1.8.1**
 
 Herramienta web (un único `index.html`, sin instalación) para procesar medidas de **ruido radiado al agua (URN)** en pruebas de mar y obtener el **nivel de fuente a 1 m** por tercios de octava.
 
@@ -86,6 +86,7 @@ Los ficheros `.mat` en formato v7.3 (HDF5) no se pueden leer: guárdalos con `sa
 
 ## Historial de versiones
 
+- **1.8.1**: informe «Solo resultados» (parámetros, resumen de todas las pasadas, media por velocidad con conclusiones y una página por pasada); la figura de todas las pasadas del informe usa el mismo formato que la de velocidades (color por velocidad, símbolo por pasada, sin fondo); el Resumen añade la gráfica por velocidad (media de babor y estribor).
 - **1.8.0**: informe Word (.docx) con el formato de Bureau Veritas desde el Resumen (botón «Informe Word…»): portada, índice, metodología redactada a partir de los ajustes, tablas 1–9 de BV, una página por prueba (mapa, distancia, tendencia y nivel de fuente), análisis por velocidad con conclusiones, certificados y anexo por tercios. Las figuras se dibujan a tamaño de página con letra grande; los datos e imágenes se guardan con el proyecto. Funciona sin conexión.
 - **1.7.5**: el resumen comparativo agrupa las pasadas por velocidad (mismo color para la misma velocidad, redondeada a 0,5 kn) y distingue cada pasada con un símbolo; casilla «Color por velocidad» para volver a un color por pasada.
 - **1.7.4**: con r(t) activada, cambiar la profundidad de un hidrófono marca la pasada como desfasada (la corrección r(t) se calcula al procesar).
