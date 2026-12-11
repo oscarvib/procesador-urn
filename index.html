@@ -218,7 +218,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 
 <header class="top">
-  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.8.1</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
+  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.8.2</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
   <div class="projbar">
     <span class="proj" id="projName" title="Proyecto actual"></span>
     <button class="btn sm" id="b-new" title="Empezar un proyecto vacío">Nuevo</button>
@@ -278,7 +278,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 <script>
 'use strict';
-const APP_VERSION='1.8.1';
+const APP_VERSION='1.8.2';
 /* =====================================================================
    WORKER: lectura de ficheros (MAT v5/v7, UNV 58/58b, WAV), filtrado,
    RMS por bloques, tendencia, CPA y espectros de Welch.
@@ -1042,8 +1042,8 @@ class Chart{
     for(const s of d.shades||[])if(s.label)leg.push({k:'sh',s});for(const s of d.vlines||[])if(s.label)leg.push({k:'ln',s});
     c.font=FONT(12);const rows=[];let rw=0,row=[];const maxW=W-24;
     for(const e of leg){const w=(26+16)*K+c.measureText(e.s.label).width;if(rw+w>maxW&&row.length){rows.push(row);row=[];rw=0}row.push({...e,w});rw+=w}if(row.length)rows.push(row);
-    const legH=rows.length?rows.length*18*K+8:0;
-    const has2=(d.series||[]).some(s=>s.axis==='y2');const pl=Math.round(62*K),pr=Math.round((has2?58:18)*K),pt=Math.round((d.title?34:14)*K),pb=Math.round(44*K)+legH;const pw=W-pl-pr,ph=H-pt-pb;if(pw<40||ph<30){c.restore();return null}
+    const legH=rows.length?Math.max(rows.length,d.minLegRows||0)*18*K+8:0;
+    const has2=(d.series||[]).some(s=>s.axis==='y2');const pl=Math.round(62*K),pr=Math.round((has2?58:(d.padR||18))*K),pt=Math.round((d.title?34:14)*K),pb=Math.round(44*K)+legH;const pw=W-pl-pr,ph=H-pt-pb;if(pw<40||ph<30){c.restore();return null}
     const allX=[],allY=[];
     for(const s of d.series||[]){const xs=s.x||s.lo,ys=s.y;if(!xs)continue;const n=xs.length;const st=Math.max(1,Math.floor(n/4000));
       for(let i=0;i<n;i+=st){const xv=xs[i],yv=ys[i];if(fin(xv)&&fin(yv)&&(!d.xlog||xv>0)){allX.push(xv);if(s.axis!=='y2')allY.push(yv)}}
@@ -1085,19 +1085,19 @@ class Chart{
     if(d.title){c.font=FONT(15,700);c.fillText(d.title,pl+pw/2,21*K)}
     c.font=FONT(13,600);if(d.xlabel)c.fillText(d.xlabel,pl+pw/2,pt+ph+34*K);
     if(d.ylabel){c.save();c.translate(16*K,pt+ph/2);c.rotate(-Math.PI/2);c.fillText(d.ylabel,0,0);c.restore()}
-    if(Y2){const zt=linTicks(z0,z1,Math.max(3,ph/45/K));const c2=d.y2color?col(d.y2color):P.ink2;c.font=FONT(12);c.textAlign='left';c.fillStyle=c2;c.strokeStyle=c2;
+    if(Y2){const zt=linTicks(z0,z1,Math.max(3,ph/(d.y2dense?28:45)/K));const c2=d.y2color?col(d.y2color):P.ink2;c.font=FONT(12);c.textAlign='left';c.fillStyle=c2;c.strokeStyle=c2;
       for(const v of zt.t){const py=Math.round(Y2(v))+.5;c.beginPath();c.moveTo(pl+pw,py);c.lineTo(pl+pw+4,py);c.stroke();c.fillText(fmtTick(v,zt.st),pl+pw+7*K,py+4*K)}
       if(d.y2label){c.font=FONT(13,600);c.textAlign='center';c.save();c.translate(W-12*K,pt+ph/2);c.rotate(Math.PI/2);c.fillText(d.y2label,0,0);c.restore()}c.fillStyle=P.ink;}
-    if(d.box&&d.box.length){c.font=FONT(13);const bw=Math.max(...d.box.map(t=>c.measureText(t).width))+16*K,bh=d.box.length*18*K+8;
+    if(d.box&&d.box.length){const bs=d.boxSz||13,bl=18*bs/13;c.font=FONT(bs);const bw=Math.max(...d.box.map(t=>c.measureText(t).width))+16*K,bh=d.box.length*bl*K+8;
       const bx=pl+10,by=pt+10;c.fillStyle=P.plotbg;c.fillRect(bx,by,bw,bh);c.strokeStyle=P.ink2;c.strokeRect(bx+.5,by+.5,bw,bh);c.fillStyle=P.ink;c.textAlign='left';
-      d.box.forEach((t,i)=>c.fillText(t,bx+8*K,by+19*K+i*18*K));}
+      d.box.forEach((t,i)=>c.fillText(t,bx+8*K,by+(bl+1)*K+i*bl*K));}
     // leyenda
     c.font=FONT(12);c.textAlign='left';let ly=pt+ph+56*K;
     for(const r of rows){let tw=r.reduce((a,e)=>a+e.w,0);let lxp=Math.max(8,pl+pw/2-tw/2);
       for(const e of r){const s=e.s;c.strokeStyle=col(s.color);c.fillStyle=col(s.color);
         if(e.k==='sh'){c.fillRect(lxp,ly-6*K,22*K,10*K)}else if(e.k==='pt'){this.mark(c,s.marker||'o',lxp+11*K,ly-1,(s.size||4)*Math.min(K,1.3),s)}else{c.lineWidth=Math.min(3,s.w||1.5);c.setLineDash(s.dash||[]);c.beginPath();c.moveTo(lxp,ly-1);c.lineTo(lxp+22*K,ly-1);c.stroke();c.setLineDash([]);if(s.marker)this.mark(c,s.marker,lxp+11*K,ly-1,s.msize||3.5,{mw:1.4,fill:P.plotbg})}
         c.fillStyle=P.ink;c.fillText(s.label,lxp+26*K,ly+3*K);lxp+=e.w}ly+=18*K}
-    const g={pl,pt,pw,ph,x0,x1,y0,y1,X,Y,invX,invY};
+    const g={pl,pt,pw,ph,x0,x1,y0,y1,X,Y,invX,invY,legRows:rows.length};
     // cursor
     if(live&&this.hov&&!this.drag&&!this.pan){const [hx,hy]=this.hov;if(hx>=pl&&hx<=pl+pw&&hy>=pt&&hy<=pt+ph){
       const xv=invX(hx);c.strokeStyle=P.ink2;c.setLineDash([3,3]);c.beginPath();c.moveTo(hx+.5,pt);c.lineTo(hx+.5,pt+ph);c.stroke();c.setLineDash([]);
@@ -1454,7 +1454,7 @@ function updGPS(){
     {type:'line',x:g.pr.map(q=>q.t),y:g.pr.map(q=>q.d),color:'track',w:2,label:t.dm},
     {type:'pts',x:[g.tcpa],y:[g.dcpa],color:'cpa',marker:'O',size:5,label:`CPA ${fmt(g.dcpa,1)} m · ${hmsStr(g.tcpa)}`},
     {type:'line',x:g.pr.map(q=>q.t),y:g.pr.map(q=>q.v),color:1,w:1.6,axis:'y2',label:t.sog}],
-    y2label:t.sogAx,y2color:1,y2lim:(()=>{const a=g.pr.map(q=>q.v).filter(fin);if(!a.length)return null;return[Math.max(0,Math.floor(Math.min(...a))-1),Math.ceil(Math.max(...a))+1]})(),
+    y2label:t.sogAx,y2color:1,y2dense:true,y2lim:(()=>{const a=g.pr.map(q=>q.v).filter(fin).sort((x,y)=>x-y);if(!a.length)return null;const lo=a[Math.floor(a.length*0.02)],hi=a[Math.max(0,Math.ceil(a.length*0.98)-1)];let z0=Math.floor((lo-0.5)*2)/2,z1=Math.ceil((hi+0.5)*2)/2;if(z1-z0<2){const c=(z0+z1)/2;z0=Math.floor((c-1)*2)/2;z1=z0+2}return[Math.max(0,z0),z1]})(),
     vlines:[{x:g.tcpa,color:'cpa',w:1.5,dash:[4,3]}],
     shades:p.res&&p.res.sync&&fin(p.res.sync.t0)?[{x0:p.res.sync.t0,x1:p.res.sync.t0+p.res.dur,color:'fondo',label:t.rec},{x0:p.res.sync.t0+p.res.tini_eff,x1:p.res.sync.t0+p.res.tfin_eff,color:'dwl',label:t.dwl}]:[]});
 }
@@ -2188,7 +2188,7 @@ function loadRepImg(f){return new Promise((res,rej)=>{const u=URL.createObjectUR
   const png=f.type==='image/png'&&w*h<1.2e6;res({name:f.name,data:cv.toDataURL(png?'image/png':'image/jpeg',0.88),w,h})};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
 
 /* ---- figuras para el informe: letra grande a tamaño de página ---- */
-function figCanvas(d,W,H,k){const ch=Object.create(Chart.prototype);Object.assign(ch,{d,view:null,yview:null,opt:{},hov:null,drag:null,pan:null});
+function figCanvas(d,W,H,k,view){const ch=Object.create(Chart.prototype);Object.assign(ch,{d,view:view||null,yview:null,opt:{},hov:null,drag:null,pan:null});
   const sc=3,cv=document.createElement('canvas');cv.width=W*sc;cv.height=H*sc;const c=cv.getContext('2d');c.scale(sc,sc);const o=FSC;FSC=k;try{ch.render(c,W,H,EXPORT_PAL,false)}finally{FSC=o}return cv}
 const cvBytes=cv=>new Promise(r=>cv.toBlob(b=>b.arrayBuffer().then(a=>r(new Uint8Array(a))),'image/png'));
 const dataBytes=u=>{const s=atob(u.split(',')[1]);const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a};
@@ -2267,7 +2267,7 @@ async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
   const addImg=async(bytes,ext,wcm,hcm,name)=>{const rid='rIdM'+media.length,file=`img${media.length+1}.${ext}`;media.push({rid,file,bytes});const id=nid++,cx=Math.round(wcm*360000),cy=Math.round(hcm*360000);
     return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="${xe(name)}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${id}" name="${xe(name)}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`};
   // figura del programa: ancho lógico W (px) → ancho en el documento wcm; k = escala de letra
-  const fig=async(d,W,H,k,wcm,name)=>{const cv=figCanvas(d,W,H,k);return addImg(await cvBytes(cv),'png',wcm,wcm*H/W,name)};
+  const fig=async(d,W,H,k,wcm,name,view)=>{const cv=figCanvas(d,W,H,k,view);return addImg(await cvBytes(cv),'png',wcm,wcm*H/W,name)};
   const userImg=async(m,maxW,maxH,name)=>{let w=maxW,h=maxW*m.h/m.w;if(h>maxH){h=maxH;w=maxH*m.w/m.h}return addImg(dataBytes(m.data),m.data.startsWith('data:image/png')?'png':'jpeg',w,h,name)};
   let figN={};const cap=(ch,txt)=>{figN[ch]=(figN[ch]||0)+1;return wP(`Figure ${ch}.${figN[ch]}.- ${txt}`,{style:'Caption'})};
   let tabN=0;const tcap=txt=>wP(`Table ${++tabN}: ${txt}`,{style:'Caption',keep:true});
@@ -2368,18 +2368,25 @@ async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
   try{
     for(let i=0;i<sel.length;i++){const p=sel[i];p.view='avg';curId=p.id;charts.map=charts.dist=charts.trend=charts.spec=null;renderDetail();
       const dm=charts.map&&charts.map.d,dd=charts.dist&&charts.dist.d,dt=charts.trend&&charts.trend.d,ds=charts.spec&&charts.spec.d;
-      heads.push([2,`${n}.${i+1}. Test Nº${i+1} – ${fmt(vKn(p),1)} knots ${sideEn(p.side)}.-`]);B.push(wP(heads[heads.length-1][1],{style:'Heading2',pb:!(pbFirst&&i===0)}));
+      heads.push([2,`${n}.${i+1}. Test Nº${i+1} – ${p.name}.-`]);B.push(wP(heads[heads.length-1][1],{style:'Heading2',pb:!(pbFirst&&i===0)}));
       const L=levels(p),R=p.res;
-      B.push(wTable([['d_CPA (m)','r (m)','DWL (m)','Window (UTC)','Welch averages','SL total (dB)',...(S.showLim?['Min. margin (dB)','@ f (Hz)']:[])],
-        [fmt(p.dcpa,1),L.r.map(x=>fmt(x,1)).join(' / '),fmt(dwlLen(p),0),R.sync&&fin(R.sync.t0)?hmsStr(R.sync.t0+R.tini_eff)+' – '+hmsStr(R.sync.t0+R.tfin_eff):`${fmt(R.tini_eff,1)}–${fmt(R.tfin_eff,1)} s`,String(R.nseg),{t:fmt(L.tot,1),b:true},...(S.showLim?[{t:L.worst?(L.worst.m>=0?'+':'')+fmt(L.worst.m,1):'—',b:true,color:L.worst&&L.worst.m<0?'C00000':'2E7D32'},L.worst?fmtLog(nomOf(L.worst.fc)):'—']:[])]],
-        S.showLim?[1100,1500,900,1900,1100,1100,1100,938]:[1400,1900,1200,2400,1400,1338],{sz:9,align:'center'}));
+      const ang=S.dwlMode==='deg'?S.dwlAng:Math.atan(dwlLen(p)/2/p.dcpa)*180/Math.PI;
+      B.push(wTable([['d_CPA (m)','r (m)','DWL (m)','DWL angle (±°)','Window (UTC)','SOG at CPA (kn)',...(S.showLim?['Min. margin (dB)','@ f (Hz)']:[])],
+        [fmt(p.dcpa,1),L.r.map(x=>fmt(x,1)).join(' / '),fmt(dwlLen(p),0),fmt(ang,1),R.sync&&fin(R.sync.t0)?hmsStr(R.sync.t0+R.tini_eff)+' – '+hmsStr(R.sync.t0+R.tfin_eff):`${fmt(R.tini_eff,1)}–${fmt(R.tfin_eff,1)} s`,p.gps&&fin(p.gps.sog)?fmt(p.gps.sog,2):fmt(vKn(p),1),...(S.showLim?[{t:L.worst?(L.worst.m>=0?'+':'')+fmt(L.worst.m,1):'—',b:true,color:L.worst&&L.worst.m<0?'C00000':'2E7D32'},L.worst?fmtLog(nomOf(L.worst.fc)):'—']:[])]],
+        S.showLim?[1050,1500,900,1150,1900,1150,1100,888]:[1400,1900,1200,1500,2300,1338],{sz:9,align:'center'}));
       const half=8.1;const cells=[];
-      if(dm)cells.push({raw:wP(await fig(dm,470,390,1.45,half,'Map'),{raw:true,align:'center',after:0})});
-      if(dd)cells.push({raw:wP(await fig(dd,470,390,1.45,half,'Distance'),{raw:true,align:'center',after:0})});
+      // mismo tamaño de zona de gráfica: misma reserva de leyenda y mismo margen derecho
+      let dm2=dm&&{...dm,padR:58},dd2=dd;let mv=null;
+      if(dm2){const pg=dm2.series.find(q=>q.type==='poly');const xs=[0],ys=[0];if(pg){xs.push(...pg.x);ys.push(...pg.y)}else{for(const q of dm2.series)if(q.type==='line'&&q.label){xs.push(...q.x);ys.push(...q.y)}}
+        const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),sp=Math.max(x1-x0,y1-y0,20),pd=0.3*sp+10;mv={x:[x0-pd,x1+pd],y:[y0-pd,y1+pd]}}
+      const lr=(d,v)=>{if(!d)return 0;const ch=Object.create(Chart.prototype);Object.assign(ch,{d,view:v||null,yview:null,opt:{},hov:null,drag:null,pan:null});const cv=document.createElement('canvas');cv.width=470;cv.height=390;const o=FSC;FSC=1.45;let g;try{g=ch.render(cv.getContext('2d'),470,390,EXPORT_PAL,false)}finally{FSC=o}return g?g.legRows:0};
+      const mr=Math.max(lr(dm2,mv),lr(dd2));if(dm2)dm2={...dm2,minLegRows:mr};if(dd2)dd2={...dd2,minLegRows:mr};
+      if(dm2)cells.push({raw:wP(await fig(dm2,470,390,1.45,half,'Map',mv),{raw:true,align:'center',after:0})});
+      if(dd2)cells.push({raw:wP(await fig(dd2,470,390,1.45,half,'Distance'),{raw:true,align:'center',after:0})});
       if(cells.length)B.push(wTable([cells],cells.length===2?[4819,4819]:[9638],{head:0,borders:false}).replace(/<w:p><w:pPr><w:spacing w:before="0" w:after="60"\/><\/w:pPr><\/w:p>$/,''));
-      if(dt)B.push(wP(await fig(dt,700,235,1.2,FW,'Trend'),{raw:true,align:'center',keep:true,after:20}));
+      if(dt)B.push(wP(await fig({...dt,boxSz:9.5},700,235,1.2,FW,'Trend'),{raw:true,align:'center',keep:true,after:20}));
       if(ds)B.push(wP(await fig(ds,700,345,1.2,FW,'Source level'),{raw:true,align:'center',keep:true,after:20}));
-      B.push(cap(n,`Test Nº${i+1} – ${fmt(vKn(p),1)} kn ${sideEn(p.side).toLowerCase()}: transit map with data window, distance ship – hydrophone, URN trend and source level at 1 m in one-third octave bands.`));
+      B.push(cap(n,`Test Nº${i+1} – ${p.name} (${fmt(vKn(p),1)} kn, ${sideEn(p.side).toLowerCase()}): transit map with data window, distance ship – hydrophone, URN trend and source level at 1 m in one-third octave bands.`));
     }
   }finally{curId=keepCur;passes.forEach(p=>{if(keepView.has(p.id))p.view=keepView.get(p.id)});renderDetail()}};
   // ---------- análisis: todas las pasadas y por velocidad (mismo formato) ----------
