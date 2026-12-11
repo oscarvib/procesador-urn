@@ -209,7 +209,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 
 <header class="top">
-  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.6.9</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
+  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.7.0</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
   <div class="projbar">
     <span class="proj" id="projName" title="Proyecto actual"></span>
     <button class="btn sm" id="b-new" title="Empezar un proyecto vacío">Nuevo</button>
@@ -269,7 +269,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 <script>
 'use strict';
-const APP_VERSION='1.6.9';
+const APP_VERSION='1.7.0';
 /* =====================================================================
    WORKER: lectura de ficheros (MAT v5/v7, UNV 58/58b, WAV), filtrado,
    RMS por bloques, tendencia, CPA y espectros de Welch.
@@ -785,8 +785,9 @@ function computeGPS(p){
   const c=pr[im];const j0=pr.findIndex(q=>q.t>=c.t-10);let j1=im;for(let i=im;i<pr.length&&pr[i].t<=c.t+10;i++)j1=i;
   let sog=null,cog=null;if(j1>j0){const a=pr[j0],b=pr[j1];const dd=Math.hypot(b.xs-a.xs,b.ys-a.ys);sog=dd/(b.t-a.t)/KN;cog=(Math.atan2(b.xs-a.xs,b.ys-a.ys)/D+360)%360;}
   let drift=null,buoy=[];if(H){buoy=H.fixes.map(f=>[X(f.lon),Y(f.lat)]);drift=Math.max(...buoy.map(b=>Math.hypot(b[0],b[1])));}
+  let bv=null;if(H&&H.fixes.length>1){const F=H.fixes,a=F[0],z=F[F.length-1];if(z.t>a.t)bv={v:Math.hypot(X(z.lon)-X(a.lon),Y(z.lat)-Y(a.lat))/(z.t-a.t),dir:(Math.atan2(X(z.lon)-X(a.lon),Y(z.lat)-Y(a.lat))/D+360)%360}}
   const near=pr.filter(q=>Math.abs(q.t-c.t)<=10&&fin(q.sog)).map(q=>q.sog);
-  return{mode,dcpa:c.d,tcpa:c.t,im,sog,sogRmc:near.length?near.reduce((a,b)=>a+b,0)/near.length:null,cog,n:pr.length,ov,pr,buoy,drift,warn,ref};
+  return{mode,bv,dcpa:c.d,tcpa:c.t,im,sog,sogRmc:near.length?near.reduce((a,b)=>a+b,0)/near.length:null,cog,n:pr.length,ov,pr,buoy,drift,warn,ref};
 }
 function refreshGPS(p){
   p.gps=computeGPS(p);
@@ -992,14 +993,20 @@ class Chart{
     this.d=null;this.view=null;this.hov=null;this.drag=null;this.raf=0;
     this.ro=new ResizeObserver(()=>this.draw());this.ro.observe(el);
     const pos=e=>{const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-    this.cv.addEventListener('pointermove',e=>{const [x,y]=pos(e);this.hov=[x,y];if(this.drag)this.drag[1]=x;this.req()});
+    this.cv.addEventListener('pointermove',e=>{const [x,y]=pos(e);this.hov=[x,y];
+      if(this.pan){const P=this.pan,g=this.g;if(g){const dx=(x-P.px)*(P.x1-P.x0)/g.pw,dy=(y-P.py)*(P.y1-P.y0)/g.ph;if(Math.abs(x-P.px)+Math.abs(y-P.py)>3)P.moved=true;this.view={x:[P.x0-dx,P.x1-dx],y:[P.y0+dy,P.y1+dy]}}}
+      else if(this.drag)this.drag[1]=x;this.req()});
     this.cv.addEventListener('pointerleave',()=>{this.hov=null;if(!this.drag)this.req()});
-    this.cv.addEventListener('pointerdown',e=>{if(e.button!==0)return;const [x]=pos(e);if(this.g&&x>=this.g.pl&&x<=this.g.pl+this.g.pw){this.drag=[x,x];try{this.cv.setPointerCapture(e.pointerId)}catch(_){}}});
-    this.cv.addEventListener('pointerup',e=>{if(!this.drag)return;const [a,b]=this.drag;this.drag=null;const g=this.g;if(!g){return}
+    this.cv.addEventListener('pointerdown',e=>{if(e.button!==0)return;const [x,y0]=pos(e);
+      if(opt.pan2d){const g=this.g;if(g&&x>=g.pl&&x<=g.pl+g.pw&&y0>=g.pt&&y0<=g.pt+g.ph){this.pan={px:x,py:y0,x0:g.x0,x1:g.x1,y0:g.y0,y1:g.y1};this.cv.style.cursor='grabbing';try{this.cv.setPointerCapture(e.pointerId)}catch(_){}}return}if(this.g&&x>=this.g.pl&&x<=this.g.pl+this.g.pw){this.drag=[x,x];try{this.cv.setPointerCapture(e.pointerId)}catch(_){}}});
+    this.cv.addEventListener('pointerup',e=>{if(this.pan){this.pan=null;this.cv.style.cursor=opt.pan2d?'grab':'';this.req();return}if(!this.drag)return;const [a,b]=this.drag;this.drag=null;const g=this.g;if(!g){return}
       if(Math.abs(b-a)>6&&this.opt.zoom!==false){const u=g.invX(Math.min(a,b)),v=g.invX(Math.max(a,b));this.view={x:[u,v]};this.req()}
       else if(Math.abs(b-a)<=6&&this.opt.onClick){const [px,py]=pos(e);if(py>=g.pt&&py<=g.pt+g.ph){const xv=g.invX(px),yv=g.invY(py);clearTimeout(this.ct);this.ct=setTimeout(()=>this.opt.onClick(xv,yv),280)}}
       else this.req();});
-    this.cv.addEventListener('pointercancel',()=>{this.drag=null;this.req()});
+    this.cv.addEventListener('pointercancel',()=>{this.drag=null;this.pan=null;this.req()});
+    if(opt.pan2d){this.cv.style.cursor='grab';this.cv.addEventListener('wheel',e=>{const g=this.g;if(!g)return;const [x,y]=pos(e);if(x<g.pl||x>g.pl+g.pw||y<g.pt||y>g.pt+g.ph)return;e.preventDefault();
+      const f=(Math.sign(e.deltaY)||1)<0?0.8:1/0.8,vx=g.invX(x),vy=g.invY(y);let w=(g.x1-g.x0)*f;if(w<2)return;
+      this.view={x:[vx-(vx-g.x0)*f,vx+(g.x1-vx)*f],y:[vy-(vy-g.y0)*f,vy+(g.y1-vy)*f]};this.req();opt.onZoom&&opt.onZoom()},{passive:false})}
     this.cv.addEventListener('dblclick',()=>{clearTimeout(this.ct);this.view=null;this.yview=null;this.req()});
     if(opt.ywheel)this.cv.addEventListener('wheel',e=>{const g=this.g;if(!g)return;const [x,y]=pos(e);if(x<0||x>g.pl+g.pw+20||y<g.pt||y>g.pt+g.ph)return;e.preventDefault();
       const v=g.invY(y),sp=g.y1-g.y0,dir=Math.sign(e.deltaY)||1;let a,b;
@@ -1036,6 +1043,7 @@ class Chart{
     let [x0,x1]=(this.view&&this.view.x)||d.xlim||ext(allX);let [y0,y1]=d.ylim||ext(allY);
     if(!d.ylim){const m=(y1-y0)*0.06||1;y0-=m;y1+=m}
     if(this.yview)[y0,y1]=this.yview;
+    if(this.view&&this.view.y)[y0,y1]=this.view.y;
     if(!(x1>x0)){x1=x0+1}if(!(y1>y0)){y1=y0+1}
     if(d.equal){if(!this.view){const m=(x1-x0)*0.06;x0-=m;x1+=m}const ux=(x1-x0)/pw,uy=(y1-y0)/ph;if(ux>uy){const cc=(y0+y1)/2,h=ux*ph/2;y0=cc-h;y1=cc+h}else{const cc=(x0+x1)/2,w=uy*pw/2;x0=cc-w;x1=cc+w}}
     const lx=!!d.xlog,lx0=lx?log10(x0):0,lx1=lx?log10(x1):0;
@@ -1082,7 +1090,7 @@ class Chart{
         c.fillStyle=P.ink;c.fillText(s.label,lxp+26,ly+3);lxp+=e.w}ly+=18}
     const g={pl,pt,pw,ph,x0,x1,y0,y1,X,Y,invX,invY};
     // cursor
-    if(live&&this.hov&&!this.drag){const [hx,hy]=this.hov;if(hx>=pl&&hx<=pl+pw&&hy>=pt&&hy<=pt+ph){
+    if(live&&this.hov&&!this.drag&&!this.pan){const [hx,hy]=this.hov;if(hx>=pl&&hx<=pl+pw&&hy>=pt&&hy<=pt+ph){
       const xv=invX(hx);c.strokeStyle=P.ink2;c.setLineDash([3,3]);c.beginPath();c.moveTo(hx+.5,pt);c.lineTo(hx+.5,pt+ph);c.stroke();c.setLineDash([]);
       const lines=[(d.xname||'x')+': '+(d.xtime?hmsStr(xv):lx?(xv<100?xv.toFixed(1):xv.toFixed(0)):xv.toFixed(Math.max(0,2-Math.floor(log10(Math.abs(x1-x0)||1)))))];
       if(d.equal)lines.push('y: '+invY(hy).toFixed(1));
@@ -1230,7 +1238,7 @@ function renderDetail(){
     </div>
     <div id="gps-info"></div>
     <div class="charts2" id="gps-charts" ${g&&!g.err?'':'hidden'}>
-      <div class="cbox"><div class="ctool"><span class="t">Mapa de tránsito</span><button class="btn sm" data-copy="map">Copiar imagen</button></div><div class="chart sq" id="c-map"></div></div>
+      <div class="cbox"><div class="ctool"><span class="t">Mapa de tránsito</span><span class="hint" style="font-size:11px;color:var(--ink2);margin-left:auto;margin-right:6px">rueda: zoom · arrastrar: mover</span><button class="btn sm" id="map-auto" title="Ver toda la derrota (también doble clic)">Auto</button><button class="btn sm" data-copy="map">Copiar imagen</button></div><div class="chart sq" id="c-map"></div></div>
       <div class="cbox"><div class="ctool"><span class="t">Distancia horizontal al hidrófono y velocidad</span><button class="btn sm" data-copy="dist">Copiar imagen</button></div><div class="chart sq" id="c-dist"></div></div>
     </div>
   </section>
@@ -1395,18 +1403,20 @@ function updGPS(){
     <div class="k"><span>Rumbo (COG)</span><b>${fmt(g.cog,0)}°</b></div>
     <div class="k"><span>Fijos usados</span><b>${g.n}</b></div>
     <div class="k"><span>Deriva máx. boya</span><b>${fmt(g.drift,1)} m</b></div>
+    ${g.bv?`<div class="k"><span>Deriva media boya</span><b>${fmt(g.bv.v,2)} m/s · ${fmt(g.bv.v/KN,2)} kn hacia ${fmt(g.bv.dir,0)}°</b></div>`:''}
     <div class="k"><span>Ángulo DWL ±</span><b>${fmt(ang,1)}°</b></div>
    </div><div class="note">Hidrófono: ${modeTxt}. ISO 17208-1 toma una ventana de ±30° respecto al CPA; con DWL fijo el ángulo depende de d<sub>CPA</sub>.</div>`;
   $('#gps-charts').hidden=false;
   const t=T();
-  charts.map=mkChart('c-map',{zoom:false});charts.dist=mkChart('c-dist',{});
+  charts.map=mkChart('c-map',{zoom:false,pan2d:true});{const b=$('#map-auto');if(b)b.onclick=()=>charts.map&&charts.map.resetZoom()}charts.dist=mkChart('c-dist',{});
   const xs=g.pr.map(q=>q.xs),ys=g.pr.map(q=>q.ys),c=g.pr[g.im];
   const ser=[];
-  if(g.buoy.length)ser.push({type:'pts',x:g.buoy.map(b=>b[0]),y:g.buoy.map(b=>b[1]),color:'bg',size:1.6,label:t.buoy});
+  if(g.buoy.length){ser.push({type:'line',x:g.buoy.map(b=>b[0]),y:g.buoy.map(b=>b[1]),color:'bg',w:1,sorted:false,hover:false});ser.push({type:'pts',x:g.buoy.map(b=>b[0]),y:g.buoy.map(b=>b[1]),color:'bg',size:2.2,label:t.buoy});}
   ser.push({type:'line',x:xs,y:ys,color:'track',w:2.5,label:t.track,sorted:false,hover:false});
   ser.push({type:'line',x:[c.xs,c.xh],y:[c.ys,c.yh],color:'ink',w:1.8,dash:[3,4],label:`CPA ${fmt(g.dcpa,1)} m`,sorted:false,hover:false});
   ser.push({type:'pts',x:[xs[0]],y:[ys[0]],color:'track',marker:'O',size:5,label:t.start});
-  ser.push({type:'pts',x:[0],y:[0],color:'lim',marker:'x',size:8,w:3,label:t.hyd});
+  if(g.mode==='sync'){ser.push({type:'pts',x:[0],y:[0],color:'ink2',marker:'O',size:4,label:'Posición media boya'});ser.push({type:'pts',x:[c.xh],y:[c.yh],color:'lim',marker:'x',size:8,w:3,label:t.hyd+' (en CPA)'});}
+  else ser.push({type:'pts',x:[0],y:[0],color:'lim',marker:'x',size:8,w:3,label:t.hyd});
   charts.map.set({title:t.map,xlabel:t.ew,ylabel:t.ns,equal:true,series:ser,xname:'x'});
   charts.dist.set({title:t.dist,xlabel:t.utc,ylabel:t.dm,xtime:true,xname:'UTC',series:[
     {type:'line',x:g.pr.map(q=>q.t),y:g.pr.map(q=>q.d),color:'track',w:2,label:t.dm},
