@@ -2,7 +2,7 @@
 
 # Procesador URN
 
-**Versión 1.7.0**
+**Versión 1.7.1**
 
 Herramienta web (un único `index.html`, sin instalación) para procesar medidas de **ruido radiado al agua (URN)** en pruebas de mar y obtener el **nivel de fuente a 1 m** por tercios de octava.
 
@@ -86,6 +86,7 @@ Los ficheros `.mat` en formato v7.3 (HDF5) no se pueden leer: guárdalos con `sa
 
 ## Historial de versiones
 
+- **1.7.1**: el mapa de tránsito dibuja un abanico desde el hidrófono hasta el tramo de la derrota que entra en la media (DWL), resalta ese tramo en verde e indica en la leyenda las distancias mínima y máxima y las horas. Antes de procesar se usa la ventana de Ajustes; después, la ventana real del procesado.
 - **1.7.0**: zoom en el mapa de tránsito (rueda del ratón sobre el punto, arrastrar para mover, botón Auto o doble clic para ver todo); los fijos de la boya se unen con una línea para ver su deriva; en modo sincronizado el hidrófono se marca en su posición en el CPA, y se indica la velocidad y dirección media de deriva de la boya.
 - **1.6.9**: el lector NMEA descarta frases cortadas (sin hemisferio N/S/E/W, p. ej. la última línea de una captura interrumpida) y posiciones imposibles (saltos de más de 50 m/s), e indica cuántas ha descartado.
 - **1.6.8**: nombre editable para cada canal de hidrófono; se usa en las leyendas, tablas, selectores y copias a Excel, y se recuerda en la plantilla de canales y en el proyecto.

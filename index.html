@@ -209,7 +209,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 
 <header class="top">
-  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.7.0</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
+  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.7.1</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
   <div class="projbar">
     <span class="proj" id="projName" title="Proyecto actual"></span>
     <button class="btn sm" id="b-new" title="Empezar un proyecto vacío">Nuevo</button>
@@ -269,7 +269,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 <script>
 'use strict';
-const APP_VERSION='1.7.0';
+const APP_VERSION='1.7.1';
 /* =====================================================================
    WORKER: lectura de ficheros (MAT v5/v7, UNV 58/58b, WAV), filtrado,
    RMS por bloques, tendencia, CPA y espectros de Welch.
@@ -1029,7 +1029,7 @@ class Chart{
     const d=this.d;c.save();c.fillStyle=P.plotbg;c.fillRect(0,0,W,H);
     if(!d){c.fillStyle=P.ink2;c.font=FONT(14);c.textAlign='center';c.fillText(this.opt.empty||'Sin datos',W/2,H/2);c.restore();return null}
     const col=k=>k==null?P.ink:(P[k]||(typeof k==='number'?P.series[k%P.series.length]:k));
-    const leg=[];for(const s of d.series||[])if(s.label)leg.push({k:s.type==='pts'?'pt':'ln',s});
+    const leg=[];for(const s of d.series||[])if(s.label)leg.push({k:s.type==='pts'?'pt':s.type==='poly'?'sh':'ln',s});
     for(const s of d.shades||[])if(s.label)leg.push({k:'sh',s});for(const s of d.vlines||[])if(s.label)leg.push({k:'ln',s});
     c.font=FONT(12);const rows=[];let rw=0,row=[];const maxW=W-24;
     for(const e of leg){const w=26+c.measureText(e.s.label).width+16;if(rw+w>maxW&&row.length){rows.push(row);row=[];rw=0}row.push({...e,w});rw+=w}if(row.length)rows.push(row);
@@ -1066,7 +1066,7 @@ class Chart{
     c.save();c.beginPath();c.rect(pl,pt,pw,ph);c.clip();
     for(const s of d.shades||[]){const a=X(Math.max(s.x0,lx?x0:-1e300)),b=X(Math.min(s.x1,x1));c.fillStyle=col(s.color);c.fillRect(a,pt,b-a,ph)}
     for(const s of d.series||[]){c.strokeStyle=col(s.color);c.fillStyle=col(s.color);c.lineWidth=s.w||1.5;c.setLineDash(s.dash||[]);
-      const YY=s.axis==='y2'&&Y2?Y2:Y;if(s.type==='stairs')this.stairs(c,s,X,YY,x0,x1,lx);else if(s.type==='pts')this.pts(c,s,X,YY);else this.line(c,s,X,YY,x0,x1,pw,lx);}
+      const YY=s.axis==='y2'&&Y2?Y2:Y;if(s.type==='stairs')this.stairs(c,s,X,YY,x0,x1,lx);else if(s.type==='poly'){c.beginPath();for(let i=0;i<s.x.length;i++){const px=X(s.x[i]),py=YY(s.y[i]);i?c.lineTo(px,py):c.moveTo(px,py)}c.closePath();c.fill();if(s.edge){c.strokeStyle=col(s.edge);c.lineWidth=s.ew||1;c.setLineDash(s.edash||[]);c.stroke()}}else if(s.type==='pts')this.pts(c,s,X,YY);else this.line(c,s,X,YY,x0,x1,pw,lx);}
     c.setLineDash([]);
     for(const v of d.vlines||[]){if(v.x<x0||v.x>x1)continue;c.strokeStyle=col(v.color);c.lineWidth=v.w||2;c.setLineDash(v.dash||[]);const px=X(v.x);c.beginPath();c.moveTo(px,pt);c.lineTo(px,pt+ph);c.stroke();c.setLineDash([])}
     if(live&&this.drag&&Math.abs(this.drag[1]-this.drag[0])>2){c.fillStyle='rgba(120,140,160,.18)';c.fillRect(Math.min(...this.drag),pt,Math.abs(this.drag[1]-this.drag[0]),ph)}
@@ -1412,7 +1412,22 @@ function updGPS(){
   const xs=g.pr.map(q=>q.xs),ys=g.pr.map(q=>q.ys),c=g.pr[g.im];
   const ser=[];
   if(g.buoy.length){ser.push({type:'line',x:g.buoy.map(b=>b[0]),y:g.buoy.map(b=>b[1]),color:'bg',w:1,sorted:false,hover:false});ser.push({type:'pts',x:g.buoy.map(b=>b[0]),y:g.buoy.map(b=>b[1]),color:'bg',size:2.2,label:t.buoy});}
+  // ventana de promediado (DWL): abanico desde el hidrófono a las posiciones del barco que entran en la media
+  let win=null;{const hx=g.mode==='sync'?c.xh:0,hy=g.mode==='sync'?c.yh:0;let ia=-1,ib=-1,src='';
+    const rs=p.res&&p.res.sync&&fin(p.res.sync.t0)?p.res:null;
+    if(rs){const ta=rs.sync.t0+rs.tini_eff,tb=rs.sync.t0+rs.tfin_eff;for(let i=0;i<g.pr.length;i++)if(g.pr[i].t>=ta&&g.pr[i].t<=tb){if(ia<0)ia=i;ib=i}src='procesada';}
+    else{const L=dwlLen({dcpa:fin(p.dcpa)?p.dcpa:g.dcpa});if(fin(L)&&L>0){const sv=new Array(g.pr.length).fill(0);
+      for(let i=g.im+1;i<g.pr.length;i++)sv[i]=sv[i-1]+Math.hypot(g.pr[i].xs-g.pr[i-1].xs,g.pr[i].ys-g.pr[i-1].ys);
+      for(let i=g.im-1;i>=0;i--)sv[i]=sv[i+1]-Math.hypot(g.pr[i+1].xs-g.pr[i].xs,g.pr[i+1].ys-g.pr[i].ys);
+      for(let i=0;i<g.pr.length;i++)if(Math.abs(sv[i])<=L/2){if(ia<0)ia=i;ib=i}src='geom';}}
+    if(ia>=0&&ib>ia){const seg=g.pr.slice(ia,ib+1),ds=seg.map(q=>q.d);win={ia,ib,rmin:Math.min(...ds),rmax:Math.max(...ds),ta:seg[0].t,tb:seg[seg.length-1].t,src};
+      const A=seg[0],B=seg[seg.length-1];
+      ser.push({type:'poly',x:[hx,...seg.map(q=>q.xs)],y:[hy,...seg.map(q=>q.ys)],color:'dwl',edge:'ink2',ew:1,edash:[4,3],hover:false,
+        label:`Media DWL: r ${fmt(win.rmin,1)}–${fmt(win.rmax,1)} m · ${hmsStr(win.ta)}–${hmsStr(win.tb)}`});
+      ser.push({type:'line',x:[hx,A.xs],y:[hy,A.ys],color:'ink2',w:1.2,dash:[4,3],sorted:false,hover:false});
+      ser.push({type:'line',x:[hx,B.xs],y:[hy,B.ys],color:'ink2',w:1.2,dash:[4,3],sorted:false,hover:false});}}
   ser.push({type:'line',x:xs,y:ys,color:'track',w:2.5,label:t.track,sorted:false,hover:false});
+  if(win)ser.push({type:'line',x:xs.slice(win.ia,win.ib+1),y:ys.slice(win.ia,win.ib+1),color:'cpa',w:4,sorted:false,hover:false});
   ser.push({type:'line',x:[c.xs,c.xh],y:[c.ys,c.yh],color:'ink',w:1.8,dash:[3,4],label:`CPA ${fmt(g.dcpa,1)} m`,sorted:false,hover:false});
   ser.push({type:'pts',x:[xs[0]],y:[ys[0]],color:'track',marker:'O',size:5,label:t.start});
   if(g.mode==='sync'){ser.push({type:'pts',x:[0],y:[0],color:'ink2',marker:'O',size:4,label:'Posición media boya'});ser.push({type:'pts',x:[c.xh],y:[c.yh],color:'lim',marker:'x',size:8,w:3,label:t.hyd+' (en CPA)'});}
