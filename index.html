@@ -103,9 +103,15 @@ main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
 @media (max-width:900px){.side{position:static}}
 .side h3,.blk h2,.vh{font-family:var(--f-disp);font-weight:600;letter-spacing:.03em;text-transform:uppercase;font-size:14px;color:var(--ink2);margin:0}
 .plist{display:flex;flex-direction:column;gap:6px}
-.pcard{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 10px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;font:inherit;color:inherit;width:100%}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 10px;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto auto;gap:2px 8px;text-align:left;font:inherit;color:inherit;width:100%}
 .pcard[aria-current="true"]{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
 .pcard .nm{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.pcard .grip{cursor:grab;color:var(--ink2);opacity:.55;font-size:14px;line-height:1;padding:2px 0;user-select:none;letter-spacing:-2px}
+.pcard:hover .grip{opacity:1}
+.pcard .ord{display:flex;gap:2px}.pcard .ord button{border:1px solid var(--line);background:var(--panel2);color:var(--ink2);border-radius:4px;font-size:10px;line-height:14px;padding:0 4px;cursor:pointer}
+.pcard .ord button:hover{color:var(--accent);border-color:var(--accent)}.pcard .ord button:disabled{opacity:.3;cursor:default}
+.pcard.dragging{opacity:.45}.pcard.drop-b{box-shadow:0 -3px 0 var(--accent)}.pcard.drop-a{box-shadow:0 3px 0 var(--accent)}
+.psort{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ink2);margin:-4px 0 6px}
 .pcard .sub{grid-column:1/-1;font-size:13px;color:var(--ink2);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .dot{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:1px 7px;border-radius:10px;background:var(--chip);color:var(--ink2)}
 .dot.ok{color:var(--good)} .dot.st{color:var(--warn)}
@@ -218,7 +224,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 
 <header class="top">
-  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.8.4</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
+  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.8.5</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
   <div class="projbar">
     <span class="proj" id="projName" title="Proyecto actual"></span>
     <button class="btn sm" id="b-new" title="Empezar un proyecto vacío">Nuevo</button>
@@ -239,6 +245,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
   <section id="view-p" class="view-p">
     <aside class="side">
       <h3>Pasadas</h3>
+      <div class="psort" id="psort" hidden>Ordenar: <button class="btn sm" id="ps-v" title="Por velocidad y, dentro de cada velocidad, babor y estribor">Velocidad</button><button class="btn sm" id="ps-n" title="Por nombre">Nombre</button><span style="margin-left:auto" title="Arrastra las pasadas o usa ▲▼. Este orden es el del Resumen y el del informe">↕ arrastrar</span></div>
       <div class="plist" id="plist"></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="btn" id="b-add">+ Pasada</button>
@@ -278,7 +285,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 <script>
 'use strict';
-const APP_VERSION='1.8.4';
+const APP_VERSION='1.8.5';
 /* =====================================================================
    WORKER: lectura de ficheros (MAT v5/v7, UNV 58/58b, WAV), filtrado,
    RMS por bloques, tendencia, CPA y espectros de Welch.
@@ -1154,16 +1161,29 @@ $('#ovl').addEventListener('click',e=>{if(e.target.id==='ovl')$('#ovl').hidden=t
 function sideLbl(s){return s==='PS'?'PS':'STB'}
 function renderList(){updateProj();
   const el=$('#plist');
+  $('#psort').hidden=passes.length<2;
   if(!passes.length){el.innerHTML='<div class="note">Sin pasadas. Añade una o usa la carga por lotes.</div>';return}
-  el.innerHTML=passes.map(p=>{
+  el.innerHTML=passes.map((p,ix)=>{
     const g=p.gps&&!p.gps.err,sg=!!(p.file||p.synth),r=!!p.res;const st=stale(p);
-    return `<div class="pcard" role="button" tabindex="0" data-id="${p.id}" aria-current="${p.id===curId}">
-      <span class="nm">${esc(p.name)}</span><button class="del" data-del="${p.id}" title="Eliminar pasada" aria-label="Eliminar pasada">✕</button>
+    return `<div class="pcard" role="button" tabindex="0" draggable="true" data-id="${p.id}" aria-current="${p.id===curId}">
+      <span class="grip" aria-hidden="true" title="Arrastrar para ordenar">⋮⋮</span><span class="nm">${ix+1}. ${esc(p.name)}</span><span class="ord"><button data-mv="-1" data-mid="${p.id}" title="Subir" aria-label="Subir pasada" ${ix===0?'disabled':''}>▲</button><button data-mv="1" data-mid="${p.id}" title="Bajar" aria-label="Bajar pasada" ${ix===passes.length-1?'disabled':''}>▼</button></span><button class="del" data-del="${p.id}" title="Eliminar pasada" aria-label="Eliminar pasada">✕</button>
       <span class="sub">${fin(vKn(p))?fmt(vKn(p),1)+' kn':'— kn'} · ${sideLbl(p.side)}
         <span class="dot ${g?'ok':'no'}">GPS</span><span class="dot ${sg?'ok':'no'}">Señal</span>
         <span class="dot ${p.busy?'st':r?(st?'st':'ok'):'no'}">${p.busy?'Calculando':r?(st?'Desfasado':'SL'):'SL'}</span></span></div>`}).join('');
 }
+function movePass(id,to){const i=passes.findIndex(p=>String(p.id)===String(id));if(i<0)return;to=Math.max(0,Math.min(passes.length-1,to));if(to===i)return;const [p]=passes.splice(i,1);passes.splice(to,0,p);renderList();if(!$('#view-r').hidden)renderSummary()}
+$('#ps-v').onclick=()=>{const so={PS:0,STB:1};passes.sort((a,b)=>{const va=vKn(a),vb=vKn(b);return (fin(va)?va:1e9)-(fin(vb)?vb:1e9)||(so[a.side]??2)-(so[b.side]??2)||String(a.name).localeCompare(String(b.name),'es',{numeric:true})});renderList();if(!$('#view-r').hidden)renderSummary()};
+$('#ps-n').onclick=()=>{passes.sort((a,b)=>String(a.name).localeCompare(String(b.name),'es',{numeric:true}));renderList();if(!$('#view-r').hidden)renderSummary()};
+{let dragId=null;const pl=$('#plist');const clr=()=>pl.querySelectorAll('.drop-a,.drop-b').forEach(x=>x.classList.remove('drop-a','drop-b'));
+ pl.addEventListener('dragstart',e=>{const c=e.target.closest('.pcard');if(!c)return;dragId=c.dataset.id;c.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(_){}});
+ pl.addEventListener('dragend',e=>{dragId=null;clr();pl.querySelectorAll('.dragging').forEach(x=>x.classList.remove('dragging'))});
+ pl.addEventListener('dragover',e=>{if(dragId==null)return;const c=e.target.closest('.pcard');if(!c)return;e.preventDefault();e.dataTransfer.dropEffect='move';clr();const r=c.getBoundingClientRect();c.classList.add(e.clientY<r.top+r.height/2?'drop-b':'drop-a')});
+ pl.addEventListener('dragleave',e=>{if(!pl.contains(e.relatedTarget))clr()});
+ pl.addEventListener('drop',e=>{if(dragId==null)return;const c=e.target.closest('.pcard');e.preventDefault();clr();if(!c||c.dataset.id===dragId)return;
+   const r=c.getBoundingClientRect(),after=e.clientY>=r.top+r.height/2;const from=passes.findIndex(p=>String(p.id)===dragId);let to=passes.findIndex(p=>String(p.id)===c.dataset.id)+(after?1:0);if(from<to)to--;movePass(dragId,to)});
+ pl.addEventListener('keydown',e=>{if(!e.altKey||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;const c=e.target.closest('.pcard');if(!c)return;e.preventDefault();const id=c.dataset.id,i=passes.findIndex(p=>String(p.id)===id);movePass(id,i+(e.key==='ArrowUp'?-1:1));const n=pl.querySelector(`.pcard[data-id="${id}"]`);n&&n.focus()});}
 $('#plist').addEventListener('click',e=>{
+  const mv=e.target.closest('[data-mv]');if(mv){e.stopPropagation();const id=mv.dataset.mid,i=passes.findIndex(p=>String(p.id)===id);movePass(id,i+(+mv.dataset.mv));return}
   const d=e.target.closest('[data-del]');
   if(d){e.stopPropagation();if(!d.classList.contains('arm')){d.classList.add('arm');d.textContent='¿Eliminar?';setTimeout(()=>{if(d.isConnected){d.classList.remove('arm');d.textContent='✕'}},2500);return}
     const id=+d.dataset.del;passes=passes.filter(p=>p.id!==id);if(loaded.includes(id)){call({cmd:'free',passId:id});loaded=loaded.filter(x=>x!==id)}
