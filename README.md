@@ -2,7 +2,7 @@
 
 # Procesador URN
 
-**Versión 1.8.5**
+**Versión 1.8.6**
 
 Herramienta web (un único `index.html`, sin instalación) para procesar medidas de **ruido radiado al agua (URN)** en pruebas de mar y obtener el **nivel de fuente a 1 m** por tercios de octava.
 
@@ -86,6 +86,7 @@ Los ficheros `.mat` en formato v7.3 (HDF5) no se pueden leer: guárdalos con `sa
 
 ## Historial de versiones
 
+- **1.8.6**: «SOG DWL»: velocidad media del barco en la ventana de promediado (distancia en línea recta entre el primer y el último fijo de la ventana / tiempo), tanto con DWL por distancia como por ángulo. Aparece en los datos GPS de la pasada, en la tabla de cada prueba, en la tabla de resultados por pasada, en la tabla 9 de BV y, como media de las pasadas de cada grupo, en la tabla por velocidad.
 - **1.8.5**: las pasadas se pueden ordenar en la lista (arrastrar, botones ▲▼, Alt+↑/↓, u ordenar por velocidad o por nombre). Ese orden es el del Resumen y el del informe (Test Nº1, Nº2…) y se guarda con el proyecto.
 - **1.8.4**: el logo de la cabecera ya no se solapa con el título (la celda se ajusta al ancho real del logo).
 - **1.8.3**: logo de la empresa en el informe (cabecera de todas las páginas, portada y primera página del informe de resultados); se carga una vez en el formulario y se guarda en el navegador.
