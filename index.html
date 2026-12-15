@@ -224,7 +224,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 
 <header class="top">
-  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.9.0</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
+  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.9.1</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
   <div class="projbar">
     <span class="proj" id="projName" title="Proyecto actual"></span>
     <button class="btn sm" id="b-new" title="Empezar un proyecto vacío">Nuevo</button>
@@ -285,7 +285,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 <script>
 'use strict';
-const APP_VERSION='1.9.0';
+const APP_VERSION='1.9.1';
 /* =====================================================================
    WORKER: lectura de ficheros (MAT v5/v7, UNV 58/58b, WAV), filtrado,
    RMS por bloques, tendencia, CPA y espectros de Welch.
@@ -2320,7 +2320,7 @@ async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
   const userImg=async(m,maxW,maxH,name)=>{let w=maxW,h=maxW*m.h/m.w;if(h>maxH){h=maxH;w=maxH*m.w/m.h}return addImg(dataBytes(m.data),m.data.startsWith('data:image/png')?'png':'jpeg',w,h,name)};
   const capT=(lbl,num,txt,keep)=>`<w:p><w:pPr><w:pStyle w:val="${DOCX_TPL.body}"/>${keep?'<w:keepNext/>':''}<w:spacing w:before="60" w:after="${keep?80:240}"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:bCs/></w:rPr><w:t xml:space="preserve">${lbl} ${num}.-</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr><w:u w:val="single"/></w:rPr><w:t xml:space="preserve">${xe(String(txt).replace(/[\s.\-:]+$/,''))}</w:t></w:r><w:r><w:t>.-</w:t></w:r></w:p>`;
   let figN={};const cap=(ch,txt)=>{figN[ch]=(figN[ch]||0)+1;return TPL?capT('Figure',`${ch}.${figN[ch]}`,txt):wP(`Figure ${ch}.${figN[ch]}.- ${txt}`,{style:'Caption'})};
-  let tabN=0,tplCh=0;const tcap=txt=>TPL?capT('Table',`${tplCh}.${++tabN}`,txt,true):wP(`Table ${++tabN}: ${txt}`,{style:'Caption',keep:true});
+  let tabN=0,tplCh=0,pendCap=null;const mkTcap=txt=>TPL?capT('Table',`${tplCh}.${++tabN}`,txt,false):wP(`Table ${++tabN}: ${txt}`,{style:'Caption'});const tcap=txt=>{pendCap=txt;return''};
   const FW=TPL?15.5:16.5;// cm de ancho útil para figuras
   const LOGO=S.rep&&S.rep.logo;const logoRun=async(hcm,maxw)=>{if(!LOGO)return'';let h=hcm,w=hcm*LOGO.w/LOGO.h;if(w>maxw){w=maxw;h=maxw*LOGO.h/LOGO.w}return userImg(LOGO,w,h,'Logo')};
   // fecha y datos generales
@@ -2332,7 +2332,7 @@ async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
   const modes=new Set(sel.map(p=>p.gps&&!p.gps.err?p.gps.mode:'none')),rc=new Set(sel.map(p=>!!p.res.rcorr));
   const groups=speedGroups(sel);
   const hT=(l,t,pb)=>{const T=String(t).replace(/^\s*(\d+\.)+\s*/,'').replace(/^Annex A\.\s*/,'ANNEX A – ').replace(/[\s.\-]+$/,'').toUpperCase();return `<w:p><w:pPr><w:pStyle w:val="${l===1?DOCX_TPL.h1:DOCX_TPL.h2}"/>${pb?'<w:pageBreakBefore/>':''}<w:rPr><w:u w:val="none"/></w:rPr></w:pPr><w:r><w:t xml:space="preserve">${xe(T)}</w:t></w:r><w:r><w:rPr><w:u w:val="none"/></w:rPr><w:t>.-</w:t></w:r></w:p>`};
-  const B=[];const H1=t=>B.push(TPL?hT(1,t):wP(t,{style:'Heading1'})),H2=t=>B.push(TPL?hT(2,t):wP(t,{style:'Heading2'}));
+  const B=[];B.push=function(...it){for(const x of it){Array.prototype.push.call(this,x);if(pendCap!=null&&typeof x==='string'&&x.startsWith('<w:tbl>')){Array.prototype.push.call(this,mkTcap(pendCap));pendCap=null}}return this.length};const H1=t=>B.push(TPL?hT(1,t):wP(t,{style:'Heading1'})),H2=t=>B.push(TPL?hT(2,t):wP(t,{style:'Heading2'}));
   const rd=enDateIso(r.repDate);let tocAt=-1;const heads=[];const h1=(t,pb)=>{heads.push([1,t]);B.push(TPL?hT(1,t,pb):wP(t,{style:'Heading1',pb}))},h2=t=>{heads.push([2,t]);H2(t)};
   if(full&&!TPL){
   // ---------- portada ----------
@@ -2443,7 +2443,7 @@ async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
       if(cells.length)B.push(wTable([cells],cells.length===2?[4819,4819]:[9638],{head:0,borders:false}).replace(/<w:p><w:pPr><w:spacing w:before="0" w:after="60"\/><\/w:pPr><\/w:p>$/,''));
       if(dt)B.push(wP(await fig({...dt,boxSz:9.5},700,TPL?200:235,1.2,FW,'Trend'),{raw:true,align:'center',keep:true,after:20}));
       if(ds)B.push(wP(await fig(ds,700,TPL?290:345,1.2,FW,'Source level'),{raw:true,align:'center',keep:true,after:20}));
-      B.push(cap(n,`Test Nº${i+1} – ${p.name} (${fmt(vKn(p),1)} kn, ${sideEn(p.side).toLowerCase()}): transit map with data window, distance ship – hydrophone, URN trend and source level at 1 m in one-third octave bands.`));
+      B.push(cap(n,`Test Nº${i+1} – ${p.name} (${fmt(vKn(p),1)} kn, ${sideEn(p.side).toLowerCase()})`));
     }
   }finally{curId=keepCur;passes.forEach(p=>{if(keepView.has(p.id))p.view=keepView.get(p.id)});renderDetail()}};
   // ---------- análisis: todas las pasadas y por velocidad (mismo formato) ----------
@@ -2460,7 +2460,7 @@ async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
   B.push(cap(n,'Source level per speed, energy average of both sides.'));
   B.push(tcap('Results per speed (energy average of both sides).-'));
   B.push(wTable([['Speed (kn)','SOG DWL (kn), mean','Runs','SL total (dB)',...(S.showLim?['Min. margin (dB)','@ f (Hz)','Assessment']:[])],...groups.map(g=>[fmt(g.v,1),(()=>{const a=g.ps.map(sogDwl).filter(fin);return a.length?fmt(a.reduce((x,y)=>x+y,0)/a.length,2):'—'})(),g.ps.map(p=>'Nº'+(sel.indexOf(p)+1)+' '+sideSh(p.side)).join(', '),{t:fmt(g.tot,1),b:true},...(S.showLim?[{t:g.worst?(g.worst.m>=0?'+':'')+fmt(g.worst.m,1):'—',b:true,color:g.worst&&g.worst.m<0?'C00000':'2E7D32'},g.worst?fmtLog(nomOf(g.worst.fc)):'—',g.worst?(g.worst.m>=0?'Complies':'Exceeds'):'—']:[])])],
-    S.showLim?[1100,1300,2238,1300,1400,1100,1200]:[1600,1800,3738,2500],{sz:9.5,align:'center'}));
+    S.showLim?[1050,1300,2038,1250,1350,1100,1550]:[1600,1800,3738,2500],{sz:9.5,align:'center'}));
   if(o.concl!==false)conclTxt();};
   const conclTxt=()=>{
   if(r.concl)B.push(wPs(fill(r.concl)));
