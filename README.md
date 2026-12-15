@@ -2,7 +2,7 @@
 
 # Procesador URN
 
-**Versión 1.9.1**
+**Versión 1.9.2**
 
 Herramienta web (un único `index.html`, sin instalación) para procesar medidas de **ruido radiado al agua (URN)** en pruebas de mar y obtener el **nivel de fuente a 1 m** por tercios de octava.
 
@@ -86,6 +86,7 @@ Los ficheros `.mat` en formato v7.3 (HDF5) no se pueden leer: guárdalos con `sa
 
 ## Historial de versiones
 
+- **1.9.2**: opción del informe para dibujar el ruido de fondo medio a 1 m (media energética de todas las pasadas) en las figuras de todas las pasadas y por velocidad; en el Resumen, la gráfica por velocidad lo muestra con «Mostrar fondo».
 - **1.9.1**: informe: el pie de la figura de cada prueba solo lleva nombre, velocidad y costado; los títulos de las tablas van debajo de cada tabla.
 - **1.9.0**: informe sobre tu propia plantilla Word: carga tu .docx estándar en el formulario del informe (se guarda en el navegador) y el programa conserva portada, cabecera, pie, índice, estilos, numeración y textos; regenera la tabla de condiciones de medida («Trial at …»), rellena el capítulo «Results obtained» (resumen, por velocidad y una página por prueba, con los estilos de la plantilla), añade el capítulo de conclusiones y, si se marca, el anexo por tercios. El índice se actualiza al abrir en Word.
 - **1.8.7**: en el informe completo, el capítulo 5 «Results obtained» incluye primero el resumen (5.1: tabla de pasadas, todas las pasadas, media por velocidad y sus tablas) y después cada prueba (5.2, 5.3…); el capítulo 6 queda para las conclusiones.
