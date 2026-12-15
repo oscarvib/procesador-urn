@@ -224,7 +224,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 
 <header class="top">
-  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.8.7</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
+  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.9.0</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
   <div class="projbar">
     <span class="proj" id="projName" title="Proyecto actual"></span>
     <button class="btn sm" id="b-new" title="Empezar un proyecto vacío">Nuevo</button>
@@ -285,7 +285,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 <script>
 'use strict';
-const APP_VERSION='1.8.7';
+const APP_VERSION='1.9.0';
 /* =====================================================================
    WORKER: lectura de ficheros (MAT v5/v7, UNV 58/58b, WAV), filtrado,
    RMS por bloques, tendencia, CPA y espectros de Welch.
@@ -2190,7 +2190,7 @@ const REP_F=[
   ['aux','Tabla 8: auxiliares (una línea por equipo: equipo; local; estado 1/0; notas)','E-MOTOR; ENGINE ROOM; 1;\nGEN SET; GEN SET ROOM; 1; ','ta'],
   ['other','Tabla 6: otras fuentes (una línea: tipo; local; información)','','ta'],
   ['concl','6. Conclusiones (vacío = texto automático según los márgenes)','','ta']]]];
-function repGet(){S.rep=S.rep||{};const o={};for(const [,fs] of REP_F)for(const [k,,d] of fs)o[k]=S.rep[k]!=null?S.rep[k]:d;if(!o.repDate)o.repDate=new Date().toISOString().slice(0,10);if(o.bvFmt==null)o.bvFmt=S.rep.bvFmt!==false;o.annex=S.rep.annex!==false;o.kind=S.rep.kind||'full';return o}
+function repGet(){S.rep=S.rep||{};const o={};for(const [,fs] of REP_F)for(const [k,,d] of fs)o[k]=S.rep[k]!=null?S.rep[k]:d;if(!o.repDate)o.repDate=new Date().toISOString().slice(0,10);if(o.bvFmt==null)o.bvFmt=S.rep.bvFmt!==false;o.annex=S.rep.annex!==false;o.kind=S.rep.kind||'full';o.useTpl=S.rep.useTpl!==false;return o}
 function repSel(){const done=passes.filter(p=>p.res&&levels(p));return sumSel?done.filter(p=>sumSel.has(p.id)):done}
 function openReport(){
   const sel=repSel();const r=repGet();const b=$('#ovlbox');
@@ -2200,7 +2200,8 @@ function openReport(){
   ${stale.length?`<div class="warn">${stale.length} pasada(s) desfasada(s): ${stale.map(p=>esc(p.name)).join(', ')}. Procésalas antes para que el informe refleje los ajustes actuales.</div>`:''}
   <div class="rp-form">${REP_F.map(([g,fs])=>`<fieldset><legend>${esc(g)}</legend>${fs.map(([k,l,,t])=>t==='ta'?`<label class="ta">${esc(l)}<textarea data-r="${k}" rows="${k==='equip'?8:4}">${esc(r[k])}</textarea></label>`:`<label>${esc(l)}<input ${k==='repDate'?'type="date"':''} data-r="${k}" value="${esc(r[k])}"></label>`).join('')}</fieldset>`).join('')}
   <fieldset><legend>Imágenes (opcionales)</legend><div class="rp-img"><span><b>Logo de la empresa</b> (cabecera de todas las páginas y portada; se guarda en este navegador)</span><label class="btn sm">Elegir…<input type="file" accept="image/png,image/jpeg" id="rp-logo" hidden></label><div class="rp-th" id="rpth-logo"></div></div>${REP_IMG_SLOTS.map(([k,l])=>`<div class="rp-img"><span>${esc(l)}</span><label class="btn sm">Añadir…<input type="file" accept="image/png,image/jpeg" multiple data-ri="${k}" hidden></label><div class="rp-th" id="rpth-${k}"></div></div>`).join('')}</fieldset>
-  <fieldset><legend>Contenido</legend><label>Tipo de informe<select data-r="kind"><option value="full" ${r.kind!=='res'?'selected':''}>Completo (formato Bureau Veritas)</option><option value="res" ${r.kind==='res'?'selected':''}>Solo resultados (resumen, por velocidad y por pasada)</option></select></label><label class="ck"><input type="checkbox" data-rc="bvFmt" ${r.bvFmt?'checked':''}>Incluir formato de informe de Bureau Veritas (tablas 1–9)</label><label class="ck"><input type="checkbox" data-rc="annex" ${r.annex?'checked':''}>Incluir anexo con las tablas por tercios de octava</label></fieldset></div>`;
+  <fieldset><legend>Plantilla Word (tu informe estándar)</legend><div class="rp-img"><span>Si cargas tu .docx, el informe se genera sobre él: se conservan portada, cabecera, índice, estilos y textos; se rellenan <b>Results obtained</b>, la tabla de condiciones de medida («Trial at …») y las conclusiones. Se guarda en este navegador.</span><label class="btn sm">Cargar plantilla…<input type="file" accept=".docx" id="rp-tpl" hidden></label><span id="rp-tpl-n" class="note"></span></div><label class="ck"><input type="checkbox" data-rc="useTpl" ${r.useTpl?'checked':''}>Usar la plantilla (si no, formato propio del programa)</label></fieldset>
+  <fieldset><legend>Contenido</legend><label>Tipo de informe (sin plantilla)<select data-r="kind"><option value="full" ${r.kind!=='res'?'selected':''}>Completo (formato Bureau Veritas)</option><option value="res" ${r.kind==='res'?'selected':''}>Solo resultados (resumen, por velocidad y por pasada)</option></select></label><label class="ck"><input type="checkbox" data-rc="bvFmt" ${r.bvFmt?'checked':''}>Incluir formato de informe de Bureau Veritas (tablas 1–9)</label><label class="ck"><input type="checkbox" data-rc="annex" ${r.annex?'checked':''}>Incluir anexo con las tablas por tercios de octava</label></fieldset></div>`;
   $('#ovl').hidden=false;$('#ov-x').onclick=()=>$('#ovl').hidden=true;
   b.querySelectorAll('[data-r]').forEach(i=>i.addEventListener('change',()=>{S.rep=S.rep||{};S.rep[i.dataset.r]=i.value;saveS()}));
   b.querySelectorAll('[data-rc]').forEach(i=>i.addEventListener('change',()=>{S.rep=S.rep||{};S.rep[i.dataset.rc]=i.checked;saveS()}));
@@ -2210,7 +2211,9 @@ function openReport(){
   const lthumb=()=>{const el=$('#rpth-logo'),L=S.rep&&S.rep.logo;el.innerHTML=L?`<span class="th"><img src="${L.data}" alt="Logo"><button class="btn sm" id="rp-logo-x" title="Quitar">×</button></span>`:'';if(L)$('#rp-logo-x').onclick=()=>{delete S.rep.logo;saveS();lthumb()}};lthumb();
   $('#rp-logo').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const m=await loadRepImg(f,800,true);S.rep=S.rep||{};S.rep.logo=m;saveS();lthumb()}catch(_){toast('No se pudo leer el logo')}e.target.value=''};
   b.querySelectorAll('[data-ri]').forEach(i=>i.onchange=async()=>{const k=i.dataset.ri;for(const f of i.files){try{REPIMG[k].push(await loadRepImg(f))}catch(e){toast('No se pudo leer '+f.name)}}i.value='';thumbs(k)});
-  $('#rp-go').onclick=async()=>{const bt=$('#rp-go');bt.disabled=true;bt.textContent='Generando…';try{await buildReport()}catch(e){console.error(e);toast('Error al generar el informe: '+e.message,6000)}bt.disabled=false;bt.textContent='Generar Word'};
+  const tname=async()=>{const t=await tplGet();const el=$('#rp-tpl-n');if(!el)return;el.innerHTML=t?`${esc(t.name)} <button class="btn sm" id="rp-tpl-x" title="Quitar plantilla">×</button>`:'(ninguna)';if(t)$('#rp-tpl-x').onclick=async()=>{await tplPut(null);tname()}};tname();
+  $('#rp-tpl').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const buf=await f.arrayBuffer();const files=await unzipDocx(buf);if(!files.some(x=>x.name==='word/document.xml'))throw new Error('no es un documento Word');await tplPut({name:f.name,buf});S.rep=S.rep||{};S.rep.useTpl=true;saveS();const c=b.querySelector('[data-rc="useTpl"]');if(c)c.checked=true;tname();toast('Plantilla cargada: '+f.name)}catch(err){toast('No se pudo usar la plantilla: '+err.message,6000)}};
+  $('#rp-go').onclick=async()=>{const bt=$('#rp-go');bt.disabled=true;bt.textContent='Generando…';try{await buildReport()}catch(e){console.error(e);toast('Error al generar el informe: '+e.message,6000)}finally{DOCX_TPL=false}bt.disabled=false;bt.textContent='Generar Word'};
 }
 const stale_=p=>stale(p);
 function loadRepImg(f,M0,keepPng){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>{const M=M0||1800,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));const w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
@@ -2239,6 +2242,15 @@ function speedGroups(sel){const m=new Map();for(const p of sel){const k=spdKey(p
 
 /* ---- docx: zip sin compresión + XML ---- */
 const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+async function unzipDocx(buf){const u=new Uint8Array(buf),dv=new DataView(u.buffer,u.byteOffset,u.byteLength);let e=u.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('El fichero no es un .docx válido.');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out=[],td=new TextDecoder();
+  for(let k=0;k<n;k++){if(dv.getUint32(p,true)!==0x02014b50)throw new Error('ZIP dañado');const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=td.decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);const comp=u.subarray(ds,ds+csz);let data;
+    if(meth===0)data=comp.slice();else if(meth===8)data=new Uint8Array(await new Response(new Blob([comp]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());else throw new Error('Compresión ZIP no soportada ('+meth+')');
+    if(!name.endsWith('/'))out.push({name,data})}
+  return out}
+async function tplGet(){try{const db=await idb();return await new Promise(res=>{const q=db.transaction('s').objectStore('s').get('tpl');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}}
+async function tplPut(v){const db=await idb();await new Promise((res,rej)=>{const t=db.transaction('s','readwrite');v?t.objectStore('s').put(v,'tpl'):t.objectStore('s').delete('tpl');t.oncomplete=res;t.onerror=()=>rej(t.error)})}
 function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
 function zipStore(files,type){const enc=new TextEncoder();const parts=[],cd=[];let off=0;
   for(const f of files){const nm=enc.encode(f.name),d=typeof f.data==='string'?enc.encode(f.data):f.data,crc=crc32(d);
@@ -2251,13 +2263,14 @@ function zipStore(files,type){const enc=new TextEncoder();const parts=[],cd=[];l
 const xe=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function wR(text,o={}){const pr=(o.b?'<w:b/>':'')+(o.i?'<w:i/>':'')+(o.caps?'<w:caps/>':'')+(o.sz?`<w:sz w:val="${Math.round(o.sz*2)}"/><w:szCs w:val="${Math.round(o.sz*2)}"/>`:'')+(o.color?`<w:color w:val="${o.color}"/>`:'')+(o.va?`<w:vertAlign w:val="${o.va}"/>`:'');
   return String(text??'').split('\n').map((t,i)=>`${i?'<w:r><w:br/></w:r>':''}<w:r>${pr?`<w:rPr>${pr}</w:rPr>`:''}<w:t xml:space="preserve">${xe(t)}</w:t></w:r>`).join('')}
-function wP(c,o={}){const ppr=(o.style?`<w:pStyle w:val="${o.style}"/>`:'')+(o.keep?'<w:keepNext/>':'')+(o.pb?'<w:pageBreakBefore/>':'')+(o.after!=null||o.before!=null?`<w:spacing w:before="${o.before||0}" w:after="${o.after??120}"/>`:'')+(o.ind?`<w:ind w:left="${o.ind}"/>`:'')+(o.align?`<w:jc w:val="${o.align}"/>`:'');
+let DOCX_TPL=false;
+function wP(c,o={}){if(DOCX_TPL&&!o.style){o={...o,style:DOCX_TPL.body};if(o.after==null)o.after=120}const ppr=(o.style?`<w:pStyle w:val="${o.style}"/>`:'')+(o.keep?'<w:keepNext/>':'')+(o.pb?'<w:pageBreakBefore/>':'')+(o.after!=null||o.before!=null?`<w:spacing w:before="${o.before||0}" w:after="${o.after??120}"/>`:'')+(o.ind0?'<w:ind w:left="0" w:right="0"/>':o.ind?`<w:ind w:left="${o.ind}"/>`:'')+(o.align?`<w:jc w:val="${o.align}"/>`:'');
   return `<w:p>${ppr?`<w:pPr>${ppr}</w:pPr>`:''}${o.raw?c:wR(c,o)}</w:p>`}
 const wPs=(txt,o)=>String(txt||'').split(/\n\s*\n|\n/).filter(t=>t.trim()).map(t=>wP(t,{align:'both',...o})).join('');
 function wCell(c,w,o={}){const cc=typeof c==='object'&&c!==null&&!Array.isArray(c)?c:{t:c};const sh=cc.shade||o.shade;
-  return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${cc.span?`<w:gridSpan w:val="${cc.span}"/>`:''}${sh?`<w:shd w:val="clear" w:color="auto" w:fill="${sh}"/>`:''}<w:vAlign w:val="center"/></w:tcPr>${cc.raw?cc.raw:`<w:p><w:pPr><w:spacing w:before="30" w:after="30"/><w:jc w:val="${cc.align||o.align||'left'}"/></w:pPr>${wR(cc.t,{sz:o.sz||9,b:cc.b||o.b,color:cc.color})}</w:p>`}</w:tc>`}
+  return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${cc.span?`<w:gridSpan w:val="${cc.span}"/>`:''}${sh?`<w:shd w:val="clear" w:color="auto" w:fill="${sh}"/>`:''}<w:vAlign w:val="center"/></w:tcPr>${cc.raw?cc.raw:`<w:p><w:pPr>${DOCX_TPL?`<w:pStyle w:val="${DOCX_TPL.body}"/>`:''}<w:spacing w:before="30" w:after="30"/>${DOCX_TPL?'<w:ind w:left="0" w:right="0"/>':''}<w:jc w:val="${cc.align||o.align||'left'}"/></w:pPr>${wR(cc.t,{sz:o.sz||9,b:cc.b||o.b,color:cc.color})}</w:p>`}</w:tc>`}
 function wTable(rows,w,o={}){const head=o.head??1,bd=o.borders===false?'none':'single';const B=['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="${bd}" w:sz="4" w:space="0" w:color="8496B0"/>`).join('');
-  return `<w:tbl><w:tblPr><w:tblW w:w="${w.reduce((a,b)=>a+b,0)}" w:type="dxa"/>${o.center!==false?'<w:jc w:val="center"/>':''}<w:tblBorders>${B}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${w.map(x=>`<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>
+  return `<w:tbl><w:tblPr><w:tblW w:w="${w.reduce((a,b)=>a+b,0)}" w:type="dxa"/>${DOCX_TPL&&o.center!==false?`<w:tblInd w:w="${Math.round(DOCX_TPL.x0+(DOCX_TPL.w-w.reduce((a,b)=>a+b,0))/2)}" w:type="dxa"/>`:o.center!==false?'<w:jc w:val="center"/>':''}<w:tblBorders>${B}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${w.map(x=>`<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>
   ${rows.map((r,i)=>{let ci=0;return`<w:tr>${i<head?'<w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>':'<w:trPr><w:cantSplit/></w:trPr>'}${r.map(c=>{const span=(c&&c.span)||1;const cw=w.slice(ci,ci+span).reduce((a,b)=>a+b,0);ci+=span;return wCell(c,cw,{...o,b:i<head&&o.headBold!==false?true:o.b,shade:i<head&&o.headShade!==false?'DCE6F0':(o.zebra&&i%2===0?'F4F7FA':null),align:i<head?'center':(o.align)})}).join('')}</w:tr>`}).join('')}</w:tbl>${wP('',{after:60})}`}
 
 function buildDocxFromParts(body,media,hdr,ftr){
@@ -2293,15 +2306,22 @@ const sideSh=s=>s==='PS'?'PORT':s==='STB'?'STB':String(s||'');
 async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
   const sel=repSel();if(!sel.length){toast('No hay pasadas procesadas marcadas en el Resumen.');return}
   const r=repGet(),LL=LIM(),limName=LL?(LL.en||LL.sh):'—';
-  const media=[];let nid=1;
-  const addImg=async(bytes,ext,wcm,hcm,name)=>{const rid='rIdM'+media.length,file=`img${media.length+1}.${ext}`;media.push({rid,file,bytes});const id=nid++,cx=Math.round(wcm*360000),cy=Math.round(hcm*360000);
-    return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="${xe(name)}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${id}" name="${xe(name)}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`};
+  const tpl=r.useTpl?await tplGet():null,TPL=!!tpl;let TF=null;const dec=new TextDecoder();
+  if(TPL){TF=await unzipDocx(tpl.buf);const F=n=>TF.find(f=>f.name===n);if(!F('word/document.xml'))throw new Error('La plantilla no es un documento Word válido.');
+    const sty=F('word/styles.xml')?dec.decode(F('word/styles.xml').data):'';const sid=nm=>{const m=sty.match(new RegExp('<w:style [^>]*w:styleId="([^"]+)"[^>]*>\\s*<w:name w:val="'+nm+'"','i'));return m?m[1]:null};
+    const body=sid('No Spacing')||'Normal';const bst=(sty.match(new RegExp('<w:style [^>]*w:styleId="'+body+'"[\\s\\S]*?</w:style>'))||[''])[0];const iL=+((bst.match(/<w:ind [^>]*w:left="(-?\d+)"/)||[0,0])[1]),iR=+((bst.match(/<w:ind [^>]*w:right="(-?\d+)"/)||[0,0])[1]);
+    const dx=dec.decode(F('word/document.xml').data);const sp=dx.slice(dx.lastIndexOf('<w:sectPr'));const pw=+((sp.match(/<w:pgSz w:w="(\d+)"/)||[0,11906])[1]),mL=+((sp.match(/w:left="(\d+)"/)||[0,1701])[1]),mR=+((sp.match(/w:right="(\d+)"/)||[0,1701])[1]);
+    DOCX_TPL={h1:sid('heading 1')||'Heading1',h2:sid('heading 2')||'Heading2',body,x0:iL,w:pw-mL-mR-iL-iR};}
+  const media=[];let nid=TPL?900001:1;
+  const addImg=async(bytes,ext,wcm,hcm,name)=>{const rid=(TPL?'rIdUrn':'rIdM')+media.length,file=`${TPL?'urn_img':'img'}${media.length+1}.${ext}`;media.push({rid,file,bytes});const id=nid++,cx=Math.round(wcm*360000),cy=Math.round(hcm*360000);
+    return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="${xe(name)}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="${xe(name)}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`};
   // figura del programa: ancho lógico W (px) → ancho en el documento wcm; k = escala de letra
   const fig=async(d,W,H,k,wcm,name,view)=>{const cv=figCanvas(d,W,H,k,view);return addImg(await cvBytes(cv),'png',wcm,wcm*H/W,name)};
   const userImg=async(m,maxW,maxH,name)=>{let w=maxW,h=maxW*m.h/m.w;if(h>maxH){h=maxH;w=maxH*m.w/m.h}return addImg(dataBytes(m.data),m.data.startsWith('data:image/png')?'png':'jpeg',w,h,name)};
-  let figN={};const cap=(ch,txt)=>{figN[ch]=(figN[ch]||0)+1;return wP(`Figure ${ch}.${figN[ch]}.- ${txt}`,{style:'Caption'})};
-  let tabN=0;const tcap=txt=>wP(`Table ${++tabN}: ${txt}`,{style:'Caption',keep:true});
-  const FW=16.5;// cm de ancho útil para figuras
+  const capT=(lbl,num,txt,keep)=>`<w:p><w:pPr><w:pStyle w:val="${DOCX_TPL.body}"/>${keep?'<w:keepNext/>':''}<w:spacing w:before="60" w:after="${keep?80:240}"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:bCs/></w:rPr><w:t xml:space="preserve">${lbl} ${num}.-</w:t></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:rPr><w:u w:val="single"/></w:rPr><w:t xml:space="preserve">${xe(String(txt).replace(/[\s.\-:]+$/,''))}</w:t></w:r><w:r><w:t>.-</w:t></w:r></w:p>`;
+  let figN={};const cap=(ch,txt)=>{figN[ch]=(figN[ch]||0)+1;return TPL?capT('Figure',`${ch}.${figN[ch]}`,txt):wP(`Figure ${ch}.${figN[ch]}.- ${txt}`,{style:'Caption'})};
+  let tabN=0,tplCh=0;const tcap=txt=>TPL?capT('Table',`${tplCh}.${++tabN}`,txt,true):wP(`Table ${++tabN}: ${txt}`,{style:'Caption',keep:true});
+  const FW=TPL?15.5:16.5;// cm de ancho útil para figuras
   const LOGO=S.rep&&S.rep.logo;const logoRun=async(hcm,maxw)=>{if(!LOGO)return'';let h=hcm,w=hcm*LOGO.w/LOGO.h;if(w>maxw){w=maxw;h=maxw*LOGO.h/LOGO.w}return userImg(LOGO,w,h,'Logo')};
   // fecha y datos generales
   const firstShip=sel.map(p=>poolGet(p.ship)).find(g=>g&&g.date);const tdate=firstShip?enDate(firstShip.date.y,firstShip.date.mo,firstShip.date.d):'';
@@ -2311,9 +2331,10 @@ async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
   const hydMean=(()=>{for(const p of sel){const h=poolGet(p.hyd);if(h&&h.fixes.length){let a=0,b=0;for(const f of h.fixes){a+=f.lat;b+=f.lon}return{lat:a/h.fixes.length,lon:b/h.fixes.length}}}return null})();
   const modes=new Set(sel.map(p=>p.gps&&!p.gps.err?p.gps.mode:'none')),rc=new Set(sel.map(p=>!!p.res.rcorr));
   const groups=speedGroups(sel);
-  const B=[];const H1=t=>B.push(wP(t,{style:'Heading1'})),H2=t=>B.push(wP(t,{style:'Heading2'}));
-  const rd=enDateIso(r.repDate);let tocAt=-1;const heads=[];const h1=(t,pb)=>{heads.push([1,t]);B.push(wP(t,{style:'Heading1',pb}))},h2=t=>{heads.push([2,t]);H2(t)};
-  if(full){
+  const hT=(l,t,pb)=>{const T=String(t).replace(/^\s*(\d+\.)+\s*/,'').replace(/^Annex A\.\s*/,'ANNEX A – ').replace(/[\s.\-]+$/,'').toUpperCase();return `<w:p><w:pPr><w:pStyle w:val="${l===1?DOCX_TPL.h1:DOCX_TPL.h2}"/>${pb?'<w:pageBreakBefore/>':''}<w:rPr><w:u w:val="none"/></w:rPr></w:pPr><w:r><w:t xml:space="preserve">${xe(T)}</w:t></w:r><w:r><w:rPr><w:u w:val="none"/></w:rPr><w:t>.-</w:t></w:r></w:p>`};
+  const B=[];const H1=t=>B.push(TPL?hT(1,t):wP(t,{style:'Heading1'})),H2=t=>B.push(TPL?hT(2,t):wP(t,{style:'Heading2'}));
+  const rd=enDateIso(r.repDate);let tocAt=-1;const heads=[];const h1=(t,pb)=>{heads.push([1,t]);B.push(TPL?hT(1,t,pb):wP(t,{style:'Heading1',pb}))},h2=t=>{heads.push([2,t]);H2(t)};
+  if(full&&!TPL){
   // ---------- portada ----------
   const cover=[];
   if(LOGO)cover.push(wP(await logoRun(1.5,6),{raw:true,after:300}));
@@ -2404,24 +2425,24 @@ async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
   try{
     for(let i=0;i<sel.length;i++){const p=sel[i];p.view='avg';curId=p.id;charts.map=charts.dist=charts.trend=charts.spec=null;renderDetail();
       const dm=charts.map&&charts.map.d,dd=charts.dist&&charts.dist.d,dt=charts.trend&&charts.trend.d,ds=charts.spec&&charts.spec.d;
-      heads.push([2,`${n}.${i+st}. Test Nº${i+1} – ${p.name}.-`]);B.push(wP(heads[heads.length-1][1],{style:'Heading2',pb:!(pbFirst&&i===0)}));
+      heads.push([2,`${n}.${i+st}. Test Nº${i+1} – ${p.name}.-`]);B.push(TPL?hT(2,heads[heads.length-1][1],!(pbFirst&&i===0)):wP(heads[heads.length-1][1],{style:'Heading2',pb:!(pbFirst&&i===0)}));
       const L=levels(p),R=p.res;
       const ang=S.dwlMode==='deg'?S.dwlAng:Math.atan(dwlLen(p)/2/p.dcpa)*180/Math.PI;
       B.push(wTable([['d_CPA (m)','r (m)','DWL (m)','DWL angle (±°)','Window (UTC)','SOG DWL (kn)',...(S.showLim?['Min. margin (dB)','@ f (Hz)']:[])],
         [fmt(p.dcpa,1),L.r.map(x=>fmt(x,1)).join(' / '),fmt(dwlLen(p),0),fmt(ang,1),R.sync&&fin(R.sync.t0)?hmsStr(R.sync.t0+R.tini_eff)+' – '+hmsStr(R.sync.t0+R.tfin_eff):`${fmt(R.tini_eff,1)}–${fmt(R.tfin_eff,1)} s`,fin(sogDwl(p))?fmt(sogDwl(p),2):'—',...(S.showLim?[{t:L.worst?(L.worst.m>=0?'+':'')+fmt(L.worst.m,1):'—',b:true,color:L.worst&&L.worst.m<0?'C00000':'2E7D32'},L.worst?fmtLog(nomOf(L.worst.fc)):'—']:[])]],
         S.showLim?[1050,1500,900,1150,1900,1150,1100,888]:[1400,1900,1200,1500,2300,1338],{sz:9,align:'center'}));
-      const half=8.1;const cells=[];
+      const half=TPL?7.6:8.1;const cells=[];
       // mismo tamaño de zona de gráfica: misma reserva de leyenda y mismo margen derecho
       let dm2=dm&&{...dm,padR:58},dd2=dd;let mv=null;
       if(dm2){const pg=dm2.series.find(q=>q.type==='poly');const xs=[0],ys=[0];if(pg){xs.push(...pg.x);ys.push(...pg.y)}else{for(const q of dm2.series)if(q.type==='line'&&q.label){xs.push(...q.x);ys.push(...q.y)}}
         const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),sp=Math.max(x1-x0,y1-y0,20),pd=0.3*sp+10;mv={x:[x0-pd,x1+pd],y:[y0-pd,y1+pd]}}
-      const lr=(d,v)=>{if(!d)return 0;const ch=Object.create(Chart.prototype);Object.assign(ch,{d,view:v||null,yview:null,opt:{},hov:null,drag:null,pan:null});const cv=document.createElement('canvas');cv.width=470;cv.height=390;const o=FSC;FSC=1.45;let g;try{g=ch.render(cv.getContext('2d'),470,390,EXPORT_PAL,false)}finally{FSC=o}return g?g.legRows:0};
+      const lr=(d,v)=>{if(!d)return 0;const ch=Object.create(Chart.prototype);Object.assign(ch,{d,view:v||null,yview:null,opt:{},hov:null,drag:null,pan:null});const cv=document.createElement('canvas');cv.width=470;cv.height=TPL?330:390;const o=FSC;FSC=1.45;let g;try{g=ch.render(cv.getContext('2d'),470,TPL?330:390,EXPORT_PAL,false)}finally{FSC=o}return g?g.legRows:0};
       const mr=Math.max(lr(dm2,mv),lr(dd2));if(dm2)dm2={...dm2,minLegRows:mr};if(dd2)dd2={...dd2,minLegRows:mr};
-      if(dm2)cells.push({raw:wP(await fig(dm2,470,390,1.45,half,'Map',mv),{raw:true,align:'center',after:0})});
-      if(dd2)cells.push({raw:wP(await fig(dd2,470,390,1.45,half,'Distance'),{raw:true,align:'center',after:0})});
+      if(dm2)cells.push({raw:wP(await fig(dm2,470,TPL?330:390,1.45,half,'Map',mv),{raw:true,align:'center',after:0,ind0:true})});
+      if(dd2)cells.push({raw:wP(await fig(dd2,470,TPL?330:390,1.45,half,'Distance'),{raw:true,align:'center',after:0,ind0:true})});
       if(cells.length)B.push(wTable([cells],cells.length===2?[4819,4819]:[9638],{head:0,borders:false}).replace(/<w:p><w:pPr><w:spacing w:before="0" w:after="60"\/><\/w:pPr><\/w:p>$/,''));
-      if(dt)B.push(wP(await fig({...dt,boxSz:9.5},700,235,1.2,FW,'Trend'),{raw:true,align:'center',keep:true,after:20}));
-      if(ds)B.push(wP(await fig(ds,700,345,1.2,FW,'Source level'),{raw:true,align:'center',keep:true,after:20}));
+      if(dt)B.push(wP(await fig({...dt,boxSz:9.5},700,TPL?200:235,1.2,FW,'Trend'),{raw:true,align:'center',keep:true,after:20}));
+      if(ds)B.push(wP(await fig(ds,700,TPL?290:345,1.2,FW,'Source level'),{raw:true,align:'center',keep:true,after:20}));
       B.push(cap(n,`Test Nº${i+1} – ${p.name} (${fmt(vKn(p),1)} kn, ${sideEn(p.side).toLowerCase()}): transit map with data window, distance ship – hydrophone, URN trend and source level at 1 m in one-third octave bands.`));
     }
   }finally{curId=keepCur;passes.forEach(p=>{if(keepView.has(p.id))p.view=keepView.get(p.id)});renderDetail()}};
@@ -2446,6 +2467,56 @@ async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
   else if(LL&&S.showLim){const bad=groups.filter(g=>g.worst&&g.worst.m<0);
     if(!bad.length)B.push(wPs(`The results indicate that the vessel meets the requirements of ${limName} at all the tested speeds, with a minimum margin of ${fmt(Math.min(...groups.filter(g=>g.worst).map(g=>g.worst.m)),1)} dB.`));
     else B.push(wPs(`The results indicate that the vessel meets the requirements of ${limName} at ${groups.length-bad.length} of the ${groups.length} tested speeds. The limit is exceeded at ${bad.map(g=>`${fmt(g.v,1)} kn (${fmt(-g.worst.m,1)} dB in the ${fmtLog(nomOf(g.worst.fc))} Hz band)`).join(', ')}.`));}};
+  // ---------- anexo ----------
+  const annexSec=()=>{if(r.annex){h1('Annex A. One-third octave band levels.-',true);
+    const fcs=BANDS.filter(b=>b.fc>=S.fmin*0.89&&b.fc<=S.fmax*1.12);const Ls=sel.map(levels);const val=(L,fc)=>{const x=L.rows.find(q=>q.fc===fc);return x?x.sa:NaN};
+    const chunk=(arr,n)=>{const o=[];for(let i=0;i<arr.length;i+=n)o.push(arr.slice(i,i+n));return o};
+    for(const part of chunk(sel.map((p,i)=>i),8)){const cols=part.length+(S.showLim?2:1),cw=Math.floor(9638/cols);
+      B.push(tcap('Source level per run, dB re 1 µPa at 1 m.-'));
+      B.push(wTable([['f (Hz)',...part.map(i=>`Nº${i+1}\n${fmt(vKn(sel[i]),1)} kn ${sideSh(sel[i].side)}`),...(S.showLim?['Limit']:[])],...fcs.filter(b=>part.some(i=>fin(val(Ls[i],b.fc)))).map(b=>[String(nomOf(b.fc)),...part.map(i=>{const v=val(Ls[i],b.fc),l=limVal(b.fc);return{t:fmt(v,1),color:S.showLim&&v>l?'C00000':null}}),...(S.showLim?[fmt(limVal(b.fc),1)]:[])])],Array(cols).fill(cw),{sz:8,align:'center',zebra:true}));}
+    const cols=groups.length+(S.showLim?2:1),cw=Math.floor(9638/cols);
+    B.push(tcap('Source level per speed (energy average of both sides), dB re 1 µPa at 1 m.-'));
+    B.push(wTable([['f (Hz)',...groups.map(g=>g.label),...(S.showLim?['Limit']:[])],...fcs.filter(b=>groups.some(g=>g.rows.some(q=>q.fc===b.fc))).map(b=>[String(nomOf(b.fc)),...groups.map(g=>{const x=g.rows.find(q=>q.fc===b.fc),l=limVal(b.fc);return{t:x?fmt(x.sa,1):'',color:S.showLim&&x&&x.sa>l?'C00000':null}}),...(S.showLim?[fmt(limVal(b.fc),1)]:[])])],Array(cols).fill(cw),{sz:8,align:'center',zebra:true}));}
+  };
+  if(TPL){
+    const F=n=>TF.find(f=>f.name===n),enc=new TextEncoder();let doc=dec.decode(F('word/document.xml').data);
+    const txt=x=>(x.match(/<w:t(?: [^>]*)?>[^<]*<\/w:t>/g)||[]).map(t=>t.replace(/<[^>]+>/g,'')).join('');
+    const heads1=()=>[...doc.matchAll(/<w:p[ >][\s\S]*?<\/w:p>/g)].filter(m=>m[0].includes(`<w:pStyle w:val="${DOCX_TPL.h1}"/>`)).map(m=>({i:m.index,end:m.index+m[0].length,t:txt(m[0])}));
+    let H=heads1();const ri=H.findIndex(h=>/RESULT/i.test(h.t));if(ri<0)throw new Error('La plantilla no tiene un capítulo de título 1 «RESULTS OBTAINED».');
+    const n0=/DISTRIBUTION|REVISION/i.test(H[0].t)?0:1;const resCh=ri+n0;tplCh=resCh;tabN=0;
+    // tabla de condiciones de medida (filas «Trial at …»)
+    {const k=doc.indexOf('>Trial at ');if(k>0){const a=doc.lastIndexOf('<w:tbl>',k),b=doc.indexOf('</w:tbl>',k)+8;const t=doc.slice(a,b);const rows=t.match(/<w:tr[ >][\s\S]*?<\/w:tr>/g)||[];
+      if(rows.length>=4&&!/>Trial at /.test(rows[rows.length-1])){const iH=t.indexOf(rows[0])+rows[0].length,iT=t.indexOf(rows[rows.length-1]);
+        const setCells=(row,vals)=>{let j=0;return row.replace(/ w14:(paraId|textId)="[^"]*"/g,'').replace(/<w:tc>[\s\S]*?<\/w:tc>/g,tc=>{const v=vals[j++];if(v==null)return tc;const pm=tc.match(/<w:p[ >][\s\S]*?<\/w:p>/);if(!pm)return tc;
+          const ppr=(pm[0].match(/<w:pPr>[\s\S]*?<\/w:pPr>/)||[''])[0],rpr=(ppr.match(/<w:rPr>[\s\S]*?<\/w:rPr>/)||[''])[0];const f=tc.indexOf(pm[0]),l=tc.lastIndexOf('</w:p>')+6;
+          return tc.slice(0,f)+`<w:p>${ppr}${v===''?'':`<w:r>${rpr}<w:t xml:space="preserve">${xe(v)}</w:t></w:r>`}</w:p>`+tc.slice(l)})};
+        const kn=v=>fin(v)?(Math.abs(v-Math.round(v))<0.05?String(Math.round(v)):fmt(v,1)):'';
+        const body=sel.map((p,i)=>setCells(i===0?rows[1]:rows[2],[String(i+1),`Trial at ${kn(vKn(p))} knots - ${sideSh(p.side)}`,kn(vKn(p)),null])).join('');
+        doc=doc.slice(0,a)+t.slice(0,iH)+body+t.slice(iT)+doc.slice(b);}}}
+    // capítulo de resultados
+    B.length=0;
+    B.push(wPs(`Section ${resCh}.1 summarises the results of all the runs and the source levels obtained at each speed after averaging both sides. Sections ${resCh}.2 to ${resCh}.${sel.length+1} present each run: the transit map with the data window used for averaging, the distance between the vessel and the hydrophone buoy, the RMS trend of the acoustic signal and the source level at 1 m in one-third octave bands with the background noise and the limit curve.`));
+    await secAnalysis(resCh,'Summary of results',false,{sub:true,concl:false,runs:true});
+    await secRuns(resCh,false,{noH1:true,start:2});
+    const resXml=B.join('');B.length=0;
+    B.push(wPs(`The source levels of all the runs and the averages per speed are presented in Section ${resCh}.1.`));conclTxt();const conclXml=B.join('');B.length=0;
+    H=heads1();const r2=H.findIndex(h=>/RESULT/i.test(h.t));const ai=H.findIndex((h,k)=>k>r2&&/ANALYSIS|CONCLUSION/i.test(h.t));
+    const endBody=()=>doc.lastIndexOf('<w:sectPr');
+    let nCh=H.length;
+    if(ai>r2){const nx=H[ai+1];doc=doc.slice(0,H[r2].end)+resXml+doc.slice(H[ai].i,H[ai].end)+conclXml+(nx?'<w:p><w:r><w:br w:type="page"/></w:r></w:p>':'')+doc.slice(nx?nx.i:endBody());}
+    else{const nx=H[r2+1];doc=doc.slice(0,H[r2].end)+resXml+hT(1,'Analysis of the results and conclusions',true)+conclXml+(nx?'<w:p><w:r><w:br w:type="page"/></w:r></w:p>':'')+doc.slice(nx?nx.i:endBody());nCh++}
+    if(r.annex){tplCh=nCh+n0;tabN=0;annexSec();const ax=B.join('');B.length=0;const e=endBody();doc=doc.slice(0,e)+ax+doc.slice(e)}
+    // ficheros del paquete
+    const out=TF.filter(f=>f.name!=='word/document.xml');const put=(n,str)=>{const f=out.find(x=>x.name===n);if(f)f.data=enc.encode(str);else out.push({name:n,data:enc.encode(str)})};
+    put('word/document.xml',doc);
+    const relsN='word/_rels/document.xml.rels';let rels=F(relsN)?dec.decode(F(relsN).data):'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>';
+    rels=rels.replace('</Relationships>',media.map(m=>`<Relationship Id="${m.rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${m.file}"/>`).join('')+'</Relationships>');put(relsN,rels);
+    let ct=dec.decode(F('[Content_Types].xml').data);for(const [e,m] of [['png','image/png'],['jpeg','image/jpeg']])if(!new RegExp(`Extension="${e}"`,'i').test(ct))ct=ct.replace('<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">',`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="${e}" ContentType="${m}"/>`);put('[Content_Types].xml',ct);
+    if(F('word/settings.xml')){let st=dec.decode(F('word/settings.xml').data);if(!/<w:updateFields /.test(st)){st=/<w:zoom [^>]*\/>/.test(st)?st.replace(/(<w:zoom [^>]*\/>)/,'$1<w:updateFields w:val="true"/>'):st.replace(/(<w:settings[^>]*>)/,'$1<w:updateFields w:val="true"/>')}put('word/settings.xml',st)}
+    for(const m of media)out.push({name:'word/media/'+m.file,data:m.bytes});
+    const blob=zipStore(out,'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    await saveDocx(blob,`${tpl.name.replace(/\.docx$/i,'')}_URN_${(r.ship||'').replace(/[^\w-]+/g,'_')||'results'}.docx`.replace(/__+/g,'_'));return;
+  }
   if(full){h1('5. Results obtained.-',true);
     B.push(wPs(`Section 5.1 summarises the results of all the runs and the source levels obtained at each speed after averaging both sides. Sections 5.2 to 5.${sel.length+1} present each run: the transit map with the data window used for averaging, the distance between the vessel and the hydrophone buoy, the RMS trend of the acoustic signal and the source level at 1 m in one-third octave bands with the background noise and the limit curve.`));
     await secAnalysis(5,'Summary of results.-',false,{sub:true,concl:false,runs:true});
@@ -2467,16 +2538,7 @@ async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
     B.push(wTable(kv.map(([a,b])=>[{t:a,b:true,shade:'DCE6F0'},b]),[2600,7038],{head:0,sz:9.5}));
     runsTbl();
     await secAnalysis(1,'Summary of results.-',true);await secRuns(2,false);}
-  // ---------- anexo ----------
-  if(r.annex){heads.push([1,'Annex A. One-third octave band levels.-']);B.push(wP(heads[heads.length-1][1],{style:'Heading1',pb:true}));
-    const fcs=BANDS.filter(b=>b.fc>=S.fmin*0.89&&b.fc<=S.fmax*1.12);const Ls=sel.map(levels);const val=(L,fc)=>{const x=L.rows.find(q=>q.fc===fc);return x?x.sa:NaN};
-    const chunk=(arr,n)=>{const o=[];for(let i=0;i<arr.length;i+=n)o.push(arr.slice(i,i+n));return o};
-    for(const part of chunk(sel.map((p,i)=>i),8)){const cols=part.length+(S.showLim?2:1),cw=Math.floor(9638/cols);
-      B.push(tcap('Source level per run, dB re 1 µPa at 1 m.-'));
-      B.push(wTable([['f (Hz)',...part.map(i=>`Nº${i+1}\n${fmt(vKn(sel[i]),1)} kn ${sideSh(sel[i].side)}`),...(S.showLim?['Limit']:[])],...fcs.filter(b=>part.some(i=>fin(val(Ls[i],b.fc)))).map(b=>[String(nomOf(b.fc)),...part.map(i=>{const v=val(Ls[i],b.fc),l=limVal(b.fc);return{t:fmt(v,1),color:S.showLim&&v>l?'C00000':null}}),...(S.showLim?[fmt(limVal(b.fc),1)]:[])])],Array(cols).fill(cw),{sz:8,align:'center',zebra:true}));}
-    const cols=groups.length+(S.showLim?2:1),cw=Math.floor(9638/cols);
-    B.push(tcap('Source level per speed (energy average of both sides), dB re 1 µPa at 1 m.-'));
-    B.push(wTable([['f (Hz)',...groups.map(g=>g.label),...(S.showLim?['Limit']:[])],...fcs.filter(b=>groups.some(g=>g.rows.some(q=>q.fc===b.fc))).map(b=>[String(nomOf(b.fc)),...groups.map(g=>{const x=g.rows.find(q=>q.fc===b.fc),l=limVal(b.fc);return{t:x?fmt(x.sa,1):'',color:S.showLim&&x&&x.sa>l?'C00000':null}}),...(S.showLim?[fmt(limVal(b.fc),1)]:[])])],Array(cols).fill(cw),{sz:8,align:'center',zebra:true}));}
+  if(!TPL)annexSec();
   // ---------- índice (TOC con resultado precalculado) ----------
   if(full){const tocRes=heads.map(([l,t])=>wP(t,{style:'TOC'+l,after:l===1?40:20})).join('');
   B[tocAt]=wP('INDEX',{b:true,sz:13,color:'1F4E79',pb:true,after:200})+`<w:p><w:pPr><w:pStyle w:val="TOC1"/></w:pPr><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-2" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r></w:p>${tocRes}<w:p><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>`;}
@@ -2485,6 +2547,9 @@ async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
   const ftr=`<w:p><w:pPr><w:jc w:val="right"/></w:pPr>${wR('Page ',{sz:8.5})}${fld('PAGE')}${wR(' of ',{sz:8.5})}${fld('NUMPAGES')}</w:p>`;
   const blob=buildDocxFromParts(B.join(''),media,hdr,ftr);
   const name=`URN_${full?'REPORT':'RESULTS'}_${(r.ship||r.project||'vessel').replace(/[^\w-]+/g,'_')}_Rev${r.rev||0}.docx`;
+  await saveDocx(blob,name);
+}
+async function saveDocx(blob,name){
   if(window.showSaveFilePicker){try{const h=await showSaveFilePicker({suggestedName:name,types:[{description:'Documento Word',accept:{'application/vnd.openxmlformats-officedocument.wordprocessingml.document':['.docx']}}]});const w=await h.createWritable();await w.write(blob);await w.close();toast('Informe guardado: '+h.name,4500);return}catch(e){if(e.name==='AbortError')return}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Informe descargado: '+name,4500);
 }
