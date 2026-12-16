@@ -2,7 +2,7 @@
 
 # Procesador URN
 
-**Versión 1.9.6**
+**Versión 1.9.7**
 
 Herramienta web (un único `index.html`, sin instalación) para procesar medidas de **ruido radiado al agua (URN)** en pruebas de mar y obtener el **nivel de fuente a 1 m** por tercios de octava.
 
@@ -86,6 +86,7 @@ Los ficheros `.mat` en formato v7.3 (HDF5) no se pueden leer: guárdalos con `sa
 
 ## Historial de versiones
 
+- **1.9.7**: la tabla de pasadas del informe (5.1) incluye el SOG medio en la DWL de cada pasada.
 - **1.9.6**: el informe sigue las casillas del Resumen: «Mostrar fondo» (fondo de cada pasada en la figura de todas las pasadas) y «Mostrar fondo medio» (figura por velocidad). El formulario muestra las mismas dos casillas.
 - **1.9.5**: el fondo medio de la figura por velocidad usa una sola casilla, compartida entre el Resumen («Mostrar fondo medio») y el formulario del informe, para que el informe salga igual que la pantalla.
 - **1.9.4**: el fondo medio ya no puede quedar fuera de la gráfica (el eje vertical baja lo necesario); el formulario del informe indica qué pasadas no tienen ruido de fondo procesado y avisa si ninguna lo tiene.
