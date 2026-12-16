@@ -224,7 +224,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 
 <header class="top">
-  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.9.7</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
+  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYzZhODAiLz48cGF0aCBkPSJNMTIgMjBoNDBsLTUgOUgxN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMjcgMTNoMTF2N0gyN3oiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNCAzMWM1LTMgOS0zIDE0IDBzOSAzIDE0IDAgOS0zIDE0IDAgOSAzIDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlmZGNlYSIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjQgMzhhMTEgMTEgMCAwIDAgMTYgMCIgc3Ryb2tlLXdpZHRoPSIyLjgiLz48cGF0aCBkPSJNMTkgNDJhMTcgMTcgMCAwIDAgMjYgMCIgc3Ryb2tlLXdpZHRoPSIyLjQiIG9wYWNpdHk9Ii44Ii8+PHBhdGggZD0iTTE0IDQ2YTI0IDI0IDAgMCAwIDM2IDAiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iNTYiIHI9IjMuMiIgZmlsbD0iI2ZmZDE2NiIvPjwvc3ZnPg==" alt="" width="30" height="30">Procesador URN <span class="ver" id="app-ver">v1.9.8</span><small>ruido radiado al agua · nivel de fuente a 1 m</small></div>
   <div class="projbar">
     <span class="proj" id="projName" title="Proyecto actual"></span>
     <button class="btn sm" id="b-new" title="Empezar un proyecto vacío">Nuevo</button>
@@ -285,7 +285,7 @@ td.neg{color:var(--bad);font-weight:600} td.lo{color:var(--warn)}
 
 <script>
 'use strict';
-const APP_VERSION='1.9.7';
+const APP_VERSION='1.9.8';
 /* =====================================================================
    WORKER: lectura de ficheros (MAT v5/v7, UNV 58/58b, WAV), filtrado,
    RMS por bloques, tendencia, CPA y espectros de Welch.
@@ -2214,7 +2214,7 @@ function openReport(){
   const lthumb=()=>{const el=$('#rpth-logo'),L=S.rep&&S.rep.logo;el.innerHTML=L?`<span class="th"><img src="${L.data}" alt="Logo"><button class="btn sm" id="rp-logo-x" title="Quitar">×</button></span>`:'';if(L)$('#rp-logo-x').onclick=()=>{delete S.rep.logo;saveS();lthumb()}};lthumb();
   $('#rp-logo').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const m=await loadRepImg(f,800,true);S.rep=S.rep||{};S.rep.logo=m;saveS();lthumb()}catch(_){toast('No se pudo leer el logo')}e.target.value=''};
   b.querySelectorAll('[data-ri]').forEach(i=>i.onchange=async()=>{const k=i.dataset.ri;for(const f of i.files){try{REPIMG[k].push(await loadRepImg(f))}catch(e){toast('No se pudo leer '+f.name)}}i.value='';thumbs(k)});
-  const tname=async()=>{const t=await tplGet();const el=$('#rp-tpl-n');if(!el)return;el.innerHTML=t?`${esc(t.name)} <button class="btn sm" id="rp-tpl-x" title="Quitar plantilla">×</button>`:'(ninguna)';if(t)$('#rp-tpl-x').onclick=async()=>{await tplPut(null);tname()}};tname();
+  const tname=async()=>{const t=await tplGet();const el=$('#rp-tpl-n');if(!el)return;el.innerHTML=t?`✔ ${esc(t.name)} <button class="btn sm" id="rp-tpl-x" title="Quitar plantilla">×</button>`:`<span class="warn" style="display:inline-block;margin:0">No hay plantilla cargada en esta copia del programa (${location.protocol==='file:'?'archivo .html':esc(location.host)}): el informe saldrá con el formato propio. Cárgala aquí.</span>`;if(t)$('#rp-tpl-x').onclick=async()=>{await tplPut(null);tname()}};tname();
   $('#rp-tpl').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const buf=await f.arrayBuffer();const files=await unzipDocx(buf);if(!files.some(x=>x.name==='word/document.xml'))throw new Error('no es un documento Word');await tplPut({name:f.name,buf});S.rep=S.rep||{};S.rep.useTpl=true;saveS();const c=b.querySelector('[data-rc="useTpl"]');if(c)c.checked=true;tname();toast('Plantilla cargada: '+f.name)}catch(err){toast('No se pudo usar la plantilla: '+err.message,6000)}};
   $('#rp-go').onclick=async()=>{const bt=$('#rp-go');bt.disabled=true;bt.textContent='Generando…';try{await buildReport()}catch(e){console.error(e);toast('Error al generar el informe: '+e.message,6000)}finally{DOCX_TPL=false}bt.disabled=false;bt.textContent='Generar Word'};
 }
@@ -2315,7 +2315,8 @@ const sideSh=s=>s==='PS'?'PORT':s==='STB'?'STB':String(s||'');
 async function buildReport(){const full=(S.rep&&S.rep.kind)!=='res';
   const sel=repSel();if(!sel.length){toast('No hay pasadas procesadas marcadas en el Resumen.');return}
   const r=repGet(),LL=LIM(),limName=LL?(LL.en||LL.sh):'—';
-  const tpl=r.useTpl?await tplGet():null,TPL=!!tpl;let TF=null;const dec=new TextDecoder();
+  const tpl=r.useTpl?await tplGet():null,TPL=!!tpl;
+  if(r.useTpl&&!tpl)toast('No hay plantilla Word cargada en esta copia del programa: el informe se genera con el formato propio. Carga tu plantilla en «Plantilla Word».',8000);let TF=null;const dec=new TextDecoder();
   if(TPL){TF=await unzipDocx(tpl.buf);const F=n=>TF.find(f=>f.name===n);if(!F('word/document.xml'))throw new Error('La plantilla no es un documento Word válido.');
     const sty=F('word/styles.xml')?dec.decode(F('word/styles.xml').data):'';const sid=nm=>{const m=sty.match(new RegExp('<w:style [^>]*w:styleId="([^"]+)"[^>]*>\\s*<w:name w:val="'+nm+'"','i'));return m?m[1]:null};
     const body=sid('No Spacing')||'Normal';const bst=(sty.match(new RegExp('<w:style [^>]*w:styleId="'+body+'"[\\s\\S]*?</w:style>'))||[''])[0];const iL=+((bst.match(/<w:ind [^>]*w:left="(-?\d+)"/)||[0,0])[1]),iR=+((bst.match(/<w:ind [^>]*w:right="(-?\d+)"/)||[0,0])[1]);
